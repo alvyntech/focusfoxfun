@@ -17,6 +17,8 @@ expo-env.d.ts
 /android/
 
 # Credenciais
+/credentials.json
+/credentials/
 .env*
 !.env.example
 *.jks
