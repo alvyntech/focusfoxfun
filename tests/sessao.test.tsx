@@ -12,7 +12,15 @@ import Layout from '../app/_layout'
 import { mudarFoco } from './apoio/foco'
 import { escolher } from './apoio/preferencias'
 import { apertarVoltar, Platform, sistema } from './apoio/react-native'
-import { desmontarTudo, nomeDe, renderizar, textoDe, tocar, todos } from './apoio/renderizar'
+import {
+  desmontarTudo,
+  esperarOBanco,
+  nomeDe,
+  renderizar,
+  textoDe,
+  tocar,
+  todos,
+} from './apoio/renderizar'
 
 // O app sobre um SQLite de verdade. A abertura cifrada é de mentira, e a navegação é só a troca de tela.
 const aparelho = vi.hoisted(() => ({
@@ -75,17 +83,16 @@ beforeEach(async () => {
 })
 afterEach(desmontarTudo)
 
-const esperar = () => act(async () => new Promise<void>((seguir) => setTimeout(seguir, 15)))
 async function abrir(rota = aparelho.rota) {
   aparelho.rota = rota
   const app = await renderizar(<Layout />)
-  await esperar()
+  await esperarOBanco()
   return app
 }
 async function tocarE(app: TestInstance, ...nomes: string[]) {
   for (const nome of nomes) {
     await tocar(app, 'Pressable', nome)
-    await esperar()
+    await esperarOBanco()
   }
 }
 const botoes = (app: TestInstance) =>
@@ -224,7 +231,7 @@ describe('a sessão', () => {
       apertar()
       apertar()
     })
-    await esperar()
+    await esperarOBanco()
     expect(textoDe(app)).toContain(sessao.etapa(2, 3))
   })
 

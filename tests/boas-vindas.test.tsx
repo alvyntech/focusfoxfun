@@ -15,6 +15,7 @@ import { apertarVoltar, mudarMovimentoDoAparelho, Platform, sistema } from './ap
 import {
   achar,
   desmontarTudo,
+  esperarOBanco,
   estaMarcada,
   renderizar,
   textoDe,
@@ -79,15 +80,14 @@ beforeEach(async () => {
 
 afterEach(desmontarTudo)
 
-const esperar = () => act(async () => new Promise<void>((seguir) => setTimeout(seguir, 5)))
 async function abrir() {
   const app = await renderizar(<Layout />)
-  await esperar()
+  await esperarOBanco()
   return app
 }
 async function tocarE(app: TestInstance, nome: string) {
   await tocar(app, 'Pressable', nome)
-  await esperar()
+  await esperarOBanco()
 }
 const digitar = (app: TestInstance, texto: string) =>
   act(async () =>
