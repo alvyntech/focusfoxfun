@@ -1,0 +1,20 @@
+# Do Início, anota um Momento bom com a observação NOTA. Termina no Diário.
+appId: com.alvyntech.pipali
+---
+- runFlow: { file: tocar.yaml, env: { ALVO: Momento bom } }
+- assertVisible: Anotar no diário
+- runFlow: { file: tocar.yaml, env: { ALVO: Brincadeira } }
+- scrollUntilVisible:
+    element: { id: campo-observacao }
+    centerElement: true
+- tapOn: { id: campo-observacao }
+- inputText: ${NOTA}
+# Um toque fora do campo fecha o teclado, que no iPhone cobre o botão Salvar.
+- scrollUntilVisible:
+    element: Contexto
+    direction: UP
+- tapOn: Contexto
+- tapOn: Salvar
+- assertVisible: Registro salvo.
+- scrollUntilVisible:
+    element: .*${NOTA}.*

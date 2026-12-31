@@ -1,0 +1,22 @@
+# Terceiro roteiro, parte 1: na versão anterior, cria o que a atualização precisa manter.
+# Depois, instale a versão nova por cima, sem desinstalar, e rode atualizacao-depois.yaml.
+appId: com.alvyntech.pipali
+name: Atualização, antes
+---
+- runFlow: { file: partes/comecar.yaml, env: { FAIXA: 2 a 3 anos } }
+- runFlow:
+    file: partes/anotar-momento-bom.yaml
+    env: { NOTA: Riu com a pipa }
+- runFlow:
+    file: partes/perguntar.yaml
+    env: { PERGUNTA: Quem pode nos orientar }
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: 'English \(Canada\)' } }
+- scrollUntilVisible:
+    element: .*Appointment summary.*
+# Deixa uma sessão aberta na segunda brincadeira.
+- tapOn: Início(, aba .*)?
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Ver brincadeiras } }
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Começar agora } }
+- assertVisible: Brincadeira 1 de 3
+- tapOn: Próxima brincadeira
+- assertVisible: Brincadeira 2 de 3

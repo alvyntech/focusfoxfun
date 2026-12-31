@@ -1,0 +1,35 @@
+# Primeiro caminho do PRD: microaula, “Só li”, Momento bom e pergunta. Sem nada que convide a criança.
+appId: com.alvyntech.pipali
+name: Adulto com bebê
+---
+- runFlow: { file: partes/comecar.yaml, env: { FAIXA: Menos de 2 anos } }
+- assertNotVisible: .*(Juntos|brincadeira).*
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Ler a microaula } }
+- assertVisible: Passo 1 de 3
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Continuar } }
+- assertVisible: Passo 2 de 3
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Continuar } }
+- assertVisible: Passo 3 de 3
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Continuar } }
+- assertVisible: Para tentar hoje
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Só li } }
+- assertVisible: Olá, família!
+- assertNotVisible: Ideia de hoje
+- runFlow:
+    file: partes/anotar-momento-bom.yaml
+    env: { NOTA: Riu com a pipa }
+- runFlow:
+    file: partes/perguntar.yaml
+    env: { PERGUNTA: Quem pode nos orientar }
+# A folha leva a pergunta e a nota.
+- scrollUntilVisible:
+    element: Prévia
+- scrollUntilVisible:
+    element: .*Quem pode nos orientar.*
+- scrollUntilVisible:
+    element: .*Riu com a pipa.*
+# No fim do Início, onde Juntos apareceria.
+- tapOn: Início(, aba .*)?
+- scrollUntilVisible:
+    element: Nesta idade, só o adulto usa o app.*
+- assertNotVisible: .*(Juntos|brincadeira).*

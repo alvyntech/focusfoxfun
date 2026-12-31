@@ -1,0 +1,18 @@
+# Vai ao Resumo e acrescenta a primeira pergunta, PERGUNTA.
+appId: com.alvyntech.pipali
+---
+- tapOn: Resumo(, aba .*)?
+- scrollUntilVisible:
+    element: { id: campo-pergunta }
+    centerElement: true
+- tapOn: { id: campo-pergunta }
+- inputText: ${PERGUNTA}
+# Um toque fora do campo fecha o teclado, que pode cobrir o botão Adicionar.
+- scrollUntilVisible:
+    element: Nenhuma pergunta ainda.
+    direction: UP
+- tapOn: Nenhuma pergunta ainda.
+- runFlow: { file: tocar.yaml, env: { ALVO: Adicionar } }
+- extendedWaitUntil:
+    notVisible: Nenhuma pergunta ainda.
+    timeout: 10000
