@@ -106,6 +106,7 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
+| [Verificação do nome](docs/marca/verificacao-do-nome.md) | Marcas, lojas, domínios e pronúncia de "Pipali" |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |
 
 ## Privacidade neste repositório
