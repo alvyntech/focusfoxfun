@@ -13,6 +13,9 @@ import { inMemoryContext } from 'expo-router/build/testing-library/context-stubs
 import { createElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { conexaoDeTeste } from '@/data/banco/conexao-de-teste'
+import { migrar } from '@/data/banco/migrar'
+import { criarRepositorios } from '@/data/repositorios'
 import { TelaAjustes } from '@/features/ajustes/TelaAjustes'
 import { TelaDiario } from '@/features/diario/TelaDiario'
 import { TelaInicial } from '@/features/inicio/TelaInicial'
@@ -36,8 +39,12 @@ const router = vi.hoisted(() => ({
   replace: vi.fn(),
   navigate: vi.fn(),
 }))
+const aparelho = vi.hoisted(() => ({ repositorios: undefined as unknown }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco: vi.fn() }))
+vi.mock('@/features/banco/useRepositorios', () => ({
+  useRepositorios: () => aparelho.repositorios,
+}))
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 // Um banco sem nada guardado, só com as leituras das telas abaixo.
 const vazio = vi.hoisted(() => ({
@@ -59,7 +66,16 @@ vi.mock('expo-router/js-tabs', () => ({
   }),
 }))
 
-beforeEach(() => vi.clearAllMocks())
+// Vazio, como logo depois das boas-vindas.
+beforeEach(async () => {
+  vi.clearAllMocks()
+  const conexao = conexaoDeTeste()
+  await migrar(conexao)
+  aparelho.repositorios = criarRepositorios(conexao, {
+    novoId: () => 'id',
+    agora: () => new Date(2026, 2, 10, 12),
+  })
+})
 
 const raiz = fileURLToPath(new URL('..', import.meta.url))
 const abrir = (Tela: () => React.ReactNode) =>

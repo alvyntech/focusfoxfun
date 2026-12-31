@@ -45,6 +45,12 @@ As boas-vindas não são uma rota, e nelas não há `useRouter`, `useLeitura` ne
 
 `usePreferencias()`, de `preferencias/PreferenciasProvider.tsx`, lê e muda o idioma, o tema, o movimento e o texto maior. Vale na hora e antes de o banco abrir. Para o idioma, use `useIdioma()` e `useTextos()`, de `idioma/`. Nos testes de telas, troque o arquivo do aparelho pelo de `tests/apoio/preferencias.ts`.
 
+## Segurança
+
+Os telefones, as páginas e as datas ficam em [`src/domain/contatos.ts`](../domain/contatos.ts), um conjunto por região, e vão dentro do app. Confira cada um na página oficial antes de cada distribuição. A região é uma escolha do adulto: não siga o idioma nem o diário.
+
+`<AcaoExterna>`, de `seguranca/`, liga ou abre uma página. Se o aparelho não abrir, mostra o número ou o endereço para copiar.
+
 ## Ler e guardar no banco
 
 `useLeitura()`, de `banco/useLeitura.ts`, lê e relê sozinho quando a tela ganha foco e quando o app volta ao primeiro plano. As abas não desmontam: ler só em `useEffect` deixaria dados antigos ao voltar.

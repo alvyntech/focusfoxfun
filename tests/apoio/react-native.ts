@@ -32,6 +32,17 @@ export const sistema = {
   fontScale: 1,
   reduzirMovimento: false,
   anuncios: [] as string[],
+  /** Tudo o que o app mandou o aparelho abrir: páginas e ligações. */
+  linksAbertos: [] as string[],
+  /** Como um tablet que não liga, ou um aparelho sem navegador. */
+  naoAbreLinks: false,
+}
+
+export const Linking = {
+  openURL: async (url: string) => {
+    if (sistema.naoAbreLinks) throw new Error('Nenhum app abre este endereço')
+    sistema.linksAbertos.push(url)
+  },
 }
 
 export const Platform = { OS: 'ios' as 'ios' | 'android' }
