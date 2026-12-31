@@ -14,7 +14,7 @@ export const boasVindas: Textos['boasVindas'] = {
   },
   conforto: {
     titulo: 'À votre façon.',
-    descricao: 'Le son est désactivé au départ. Vous pouvez tout modifier plus tard dans Réglages.',
+    descricao: 'Vous pouvez tout modifier plus tard dans Réglages.',
     abrir: 'Ouvrir l’appli',
   },
   oQueNaoFaz:

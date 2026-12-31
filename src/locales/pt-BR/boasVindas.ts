@@ -11,7 +11,7 @@ export const boasVindas = {
   },
   conforto: {
     titulo: 'Do jeito de vocês.',
-    descricao: 'O som começa desligado. Você pode mudar tudo depois em Ajustes.',
+    descricao: 'Você pode mudar tudo depois em Ajustes.',
     abrir: 'Abrir o app',
   },
   oQueNaoFaz:

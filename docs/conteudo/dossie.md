@@ -27,7 +27,7 @@ Os 12 + 10 itens do app, com o texto exato em pt-BR e en-CA. O processo está no
 |  | pt-BR | en-CA |
 | --- | --- | --- |
 | 1 | “A criança” serve a avós e outros cuidadores. O inglês diz “your child” e supõe mãe ou pai. | Portuguese says “the child”, which fits grandparents and other caregivers. English says “your child”, which assumes a parent. |
-| 2 | O app não toca nenhum som. As palavras do quadro, como “Tum” e “Um som”, podem fazer esperar um. | The app plays no sound. Words in the picture area, such as “Boom” and “A sound”, may lead people to expect one. |
+| 2 | O som começa desligado e só existe em “Nosso tambor” e “Um som, uma pausa”, em resposta ao toque. As outras brincadeiras são sempre silenciosas. Quem revisa precisa ouvir os sons no app: eles não cabem aqui. | Sound starts off and only exists in “Our drum” and “A tune and a pause”, in response to a tap. The other activities are always silent. Reviewers need to hear the sounds in the app: they cannot be shown here. |
 | 3 | Os roteiros usam “toque” para a tela e também para gestos longe dela. Nem sempre fica claro qual dos dois. | The scripts mix tapping the screen with gestures away from it. It is not always clear which one is meant. |
 | 4 | As microaulas aparecem nas três faixas, inclusive abaixo de 2 anos. Ninguém conferiu se todas servem a bebês. | Mini lessons appear for all three age groups, including under 2. No one has checked that all of them suit babies. |
 
@@ -238,9 +238,9 @@ Impressão digital · Fingerprint en-CA: `f4c1a3a91a9b99b3e81700bda5d638ef3fb587
 | Palavra do quadro · Picture word 3 | Pá | Tap |
 | Ideia para depois · Idea for later | Inventem uma batida leve com os dedos na mesa ou no colo. | Make a gentle beat with your fingers on a table or your lap. |
 
-**Na tela.** Começa em silêncio. Depois do primeiro toque, cada toque mostra ondas de um lado ou do outro do tambor, com a palavra da vez. Não volta ao silêncio.
+**Na tela.** Começa em silêncio. Depois do primeiro toque, cada toque mostra ondas de um lado ou do outro do tambor, com a palavra da vez. Não volta ao silêncio. Com o som ligado, cada toque dá uma batida curta e baixa, com um tom para cada lado.
 
-**On the screen.** It starts quiet. After the first tap, each tap shows waves on one side of the drum or the other, with its word. It does not go back to quiet.
+**On the screen.** It starts quiet. After the first tap, each tap shows waves on one side of the drum or the other, with its word. It does not go back to quiet. With sound on, each tap plays a short, soft beat, with one tone per side.
 
 **Pontos a discutir, não aplicados · Points to discuss, not applied**
 
@@ -425,15 +425,15 @@ Impressão digital · Fingerprint en-CA: `bd4d1a4fde4cb5a253411f1b6ab75fc07fb752
 | Palavra do quadro · Picture word 2 | Um som | A sound |
 | Ideia para depois · Idea for later | Escolham uma música e façam uma pausa no meio de um gesto. | Pick a song and pause in the middle of an action. |
 
-**Na tela.** Cada toque alterna as duas cenas. Não termina.
+**Na tela.** Cada toque alterna as duas cenas. Não termina. Com o som ligado, a nota toca por menos de um segundo, e o toque da pausa a interrompe.
 
-**On the screen.** Each tap switches between the two scenes. It does not end.
+**On the screen.** Each tap switches between the two scenes. It does not end. With sound on, the note plays for less than a second, and the tap for the pause cuts it off.
 
 **Pontos a discutir, não aplicados · Points to discuss, not applied**
 
 |  | pt-BR | en-CA |
 | --- | --- | --- |
-| 1 | O quadro diz “Um som” sem tocar nada. O roteiro pede ao adulto para cantarolar, mas o convite, “Toquem na nota”, sugere que a nota soa. | The picture area says “A sound” but plays nothing. The script asks the adult to hum, but the invitation, “Tap the note”, suggests that the note makes a sound. |
+| 1 | Com o som desligado, o quadro diz “Um som” sem tocar nada. O roteiro pede ao adulto para cantarolar, mas o convite, “Toquem na nota”, sugere que a nota soa. | With sound off, the picture area says “A sound” but plays nothing. The script asks the adult to hum, but the invitation, “Tap the note”, suggests that the note makes a sound. |
 | 2 | A pausa pode ser lida como espera por uma resposta da criança. | The pause could be read as waiting for the child to respond. |
 
 **Revisão · Review**

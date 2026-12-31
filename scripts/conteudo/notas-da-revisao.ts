@@ -14,8 +14,8 @@ export const PONTOS_GERAIS: readonly Nota[] = [
     'Portuguese says “the child”, which fits grandparents and other caregivers. English says “your child”, which assumes a parent.',
   ],
   [
-    'O app não toca nenhum som. As palavras do quadro, como “Tum” e “Um som”, podem fazer esperar um.',
-    'The app plays no sound. Words in the picture area, such as “Boom” and “A sound”, may lead people to expect one.',
+    'O som começa desligado e só existe em “Nosso tambor” e “Um som, uma pausa”, em resposta ao toque. As outras brincadeiras são sempre silenciosas. Quem revisa precisa ouvir os sons no app: eles não cabem aqui.',
+    'Sound starts off and only exists in “Our drum” and “A tune and a pause”, in response to a tap. The other activities are always silent. Reviewers need to hear the sounds in the app: they cannot be shown here.',
   ],
   [
     'Os roteiros usam “toque” para a tela e também para gestos longe dela. Nem sempre fica claro qual dos dois.',
@@ -148,8 +148,8 @@ export const NOTAS: Record<string, NotasDoItem> = {
   },
   'nosso-tambor': {
     naTela: [
-      'Começa em silêncio. Depois do primeiro toque, cada toque mostra ondas de um lado ou do outro do tambor, com a palavra da vez. Não volta ao silêncio.',
-      'It starts quiet. After the first tap, each tap shows waves on one side of the drum or the other, with its word. It does not go back to quiet.',
+      'Começa em silêncio. Depois do primeiro toque, cada toque mostra ondas de um lado ou do outro do tambor, com a palavra da vez. Não volta ao silêncio. Com o som ligado, cada toque dá uma batida curta e baixa, com um tom para cada lado.',
+      'It starts quiet. After the first tap, each tap shows waves on one side of the drum or the other, with its word. It does not go back to quiet. With sound on, each tap plays a short, soft beat, with one tone per side.',
     ],
     pontos: [
       [
@@ -225,11 +225,14 @@ export const NOTAS: Record<string, NotasDoItem> = {
     ],
   },
   'um-som-uma-pausa': {
-    naTela: duasCenas,
+    naTela: [
+      `${duasCenas[0]} Com o som ligado, a nota toca por menos de um segundo, e o toque da pausa a interrompe.`,
+      `${duasCenas[1]} With sound on, the note plays for less than a second, and the tap for the pause cuts it off.`,
+    ],
     pontos: [
       [
-        'O quadro diz “Um som” sem tocar nada. O roteiro pede ao adulto para cantarolar, mas o convite, “Toquem na nota”, sugere que a nota soa.',
-        'The picture area says “A sound” but plays nothing. The script asks the adult to hum, but the invitation, “Tap the note”, suggests that the note makes a sound.',
+        'Com o som desligado, o quadro diz “Um som” sem tocar nada. O roteiro pede ao adulto para cantarolar, mas o convite, “Toquem na nota”, sugere que a nota soa.',
+        'With sound off, the picture area says “A sound” but plays nothing. The script asks the adult to hum, but the invitation, “Tap the note”, suggests that the note makes a sound.',
       ],
       [
         'A pausa pode ser lida como espera por uma resposta da criança.',

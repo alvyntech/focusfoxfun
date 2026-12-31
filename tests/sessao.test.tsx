@@ -9,6 +9,7 @@ import { migrar } from '@/data/banco/migrar'
 import { criarRepositorios, type Repositorios } from '@/data/repositorios'
 import { IDIOMAS } from '@/locales'
 import Layout from '../app/_layout'
+import { audio, silenciar } from './apoio/expo-audio'
 import { mudarFoco } from './apoio/foco'
 import { escolher } from './apoio/preferencias'
 import { apertarVoltar, Platform, sistema } from './apoio/react-native'
@@ -71,6 +72,7 @@ beforeEach(async () => {
   Platform.OS = 'ios'
   Object.assign(sistema, { fontScale: 1, anuncios: [] })
   mudarFoco(true)
+  silenciar()
   escolher()
   conexao = conexaoDeTeste()
   await migrar(conexao)
@@ -382,5 +384,36 @@ describe('o aviso da segunda sessão do dia', () => {
     await tocarE(app, juntos.comecar, sessao.pular, sessao.encerrar)
     await desmontarTudo()
     expect(avisa(await abrir('/juntos'))).toBe(false)
+  })
+})
+
+describe('o som', () => {
+  const NOTA = 'um-som-uma-pausa'
+  const tocarNaNota = (app: TestInstance) =>
+    tocarE(app, catalogo.find(({ id }) => id === NOTA)!.convite)
+
+  beforeEach(() => repositorios.sessoes.comecar([NOTA, ...ids(0, 1)]))
+
+  it('não existe enquanto o adulto não liga', async () => {
+    const app = await abrir('/sessao')
+    await tocarNaNota(app)
+    expect(audio).toMatchObject({ ouvido: [], modo: null, tocadores: 0 })
+  })
+
+  it('segue a escolha dos Ajustes, sem fechar a sessão', async () => {
+    await repositorios.ajustes.mudar({ som: true })
+    const app = await abrir('/sessao')
+    expect(audio.ouvido).toEqual([])
+    await tocarNaNota(app)
+    expect(audio.ouvido).toEqual(['nota'])
+
+    await repositorios.ajustes.mudar({ som: false })
+    await act(async () => mudarFoco(false))
+    await act(async () => mudarFoco(true))
+    await esperarOBanco()
+    expect(audio.tocadores).toBe(0)
+    await tocarNaNota(app)
+    await tocarNaNota(app)
+    expect(audio.ouvido).toEqual(['nota'])
   })
 })

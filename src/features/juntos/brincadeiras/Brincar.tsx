@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import { Figura } from '@/design-system/ilustracoes/Figura'
 import type { Brincadeira } from '@/domain/conteudo'
+import type { NomeDoSom } from '../som/useSons'
 import { FlorFechada, Planta, Sequencia, Som, Torre } from './desenhos'
 import { Escolher } from './Escolher'
 import { Estourar } from './Estourar'
@@ -11,6 +12,10 @@ import { Mudar, type Cena } from './Mudar'
 /** Um desenho para cada palavra, na mesma ordem. Um teste confere se nenhuma palavra sobra ou falta. */
 const cenas = (palavras: readonly string[], ...desenhos: readonly ReactNode[]): Cena[] =>
   desenhos.map((desenho, i) => ({ desenho, legenda: palavras[i]! }))
+
+/** Um som para cada cena, na mesma ordem. `null` é uma cena em silêncio. */
+const comSons = (lista: Cena[], ...sons: readonly (NomeDoSom | null)[]): Cena[] =>
+  lista.map((cena, i) => (sons[i] ? { ...cena, som: sons[i] } : cena))
 
 /**
  * O que cada brincadeira faz ao toque, pelo `id` do catálogo. São quatro interações: estourar, mudar, mover e
@@ -68,11 +73,16 @@ const PROPOSTAS: Record<string, (palavras: readonly string[], convite: string) =
   'nosso-tambor': (palavras, convite) => (
     <Mudar
       convite={convite}
-      cenas={cenas(
-        palavras,
-        <Som figura="tambor" ondas="nenhuma" />,
-        <Som figura="tambor" ondas="esquerda" />,
-        <Som figura="tambor" ondas="direita" />,
+      cenas={comSons(
+        cenas(
+          palavras,
+          <Som figura="tambor" ondas="nenhuma" />,
+          <Som figura="tambor" ondas="esquerda" />,
+          <Som figura="tambor" ondas="direita" />,
+        ),
+        null,
+        'tamborUmaMao',
+        'tamborOutraMao',
       )}
       // Depois do primeiro toque, todo toque é uma batida.
       voltaPara={1}
@@ -125,10 +135,14 @@ const PROPOSTAS: Record<string, (palavras: readonly string[], convite: string) =
   'um-som-uma-pausa': (palavras, convite) => (
     <Mudar
       convite={convite}
-      cenas={cenas(
-        palavras,
-        <Som figura="musica" ondas="nenhuma" />,
-        <Som figura="musica" ondas="duas" />,
+      cenas={comSons(
+        cenas(
+          palavras,
+          <Som figura="musica" ondas="nenhuma" />,
+          <Som figura="musica" ondas="duas" />,
+        ),
+        null,
+        'nota',
       )}
     />
   ),

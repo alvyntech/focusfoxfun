@@ -25,7 +25,7 @@ Este modelo descreve o protótipo. O que o app mostra hoje, com todos os itens, 
 
 ### Na tela
 
-O convite aparece no alto, com um desenho de blocos. Cada toque empilha um bloco. Com três blocos, o botão muda de “Empilhar” (*Stack*) para “Derrubar juntos” (*Knock it down*), e a torre recomeça. O texto para o adulto fica embaixo. No rodapé: “Sem compromisso. Vocês podem parar quando quiserem.” (*No pressure. You can stop whenever you like.*). Pausar, pular e encerrar estão sempre visíveis. O som começa desligado. Se o adulto ligar, cada toque emite um tom curto. A ideia para depois só aparece no fim da sessão, se esta for a última brincadeira feita.
+O convite aparece no alto, com um desenho de blocos. Cada toque empilha um bloco. Com três blocos, o botão muda de “Empilhar” (*Stack*) para “Derrubar juntos” (*Knock it down*), e a torre recomeça. O texto para o adulto fica embaixo. No rodapé: “Sem compromisso. Vocês podem parar quando quiserem.” (*No pressure. You can stop whenever you like.*). Pausar, pular e encerrar estão sempre visíveis. No app, esta brincadeira não tem som, nem com o ajuste ligado. A ideia para depois só aparece no fim da sessão, se esta for a última brincadeira feita.
 
 ### Sugestões de texto, não aplicadas
 

@@ -8,6 +8,7 @@ import { FalhaAoLer } from '@/features/banco/FalhaAoLer'
 import { useLeitura } from '@/features/banco/useLeitura'
 import { ControlesDeConforto } from '@/features/conforto/ControlesDeConforto'
 import { useTextos } from '@/features/idioma/useTextos'
+import { useTemJuntos } from '@/features/perfil/useTemJuntos'
 
 const lerSom = async ({ ajustes }: Repositorios) => (await ajustes.ler()).som
 
@@ -15,6 +16,7 @@ const lerSom = async ({ ajustes }: Repositorios) => (await ajustes.ler()).som
 export function CartaoDoConforto() {
   const { conforto, naoGuardou } = useTextos().ajustes
   const { dados, falhou, reler, escrever } = useLeitura(lerSom)
+  const temJuntos = useTemJuntos()
   const [escolhido, setEscolhido] = useState<boolean | null>(null)
   const [guardou, setGuardou] = useState(true)
 
@@ -34,6 +36,7 @@ export function CartaoDoConforto() {
         {conforto.titulo}
       </Texto>
       <ControlesDeConforto
+        temJuntos={temJuntos}
         som={escolhido ?? dados ?? false}
         aoMudarSom={(som) => void mudarSom(som)}
       />

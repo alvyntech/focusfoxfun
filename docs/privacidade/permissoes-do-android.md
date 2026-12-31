@@ -24,7 +24,11 @@ Só no piloto, com o `expo-notifications` ([ADR 0002](../adr/0002-notificacao-lo
 | `SYSTEM_ALERT_WINDOW` | Modelo do Expo | Serve às ferramentas de desenvolvimento, que desenham por cima da tela |
 | `VIBRATE` | Modelo do Expo | O app não vibra, e o lembrete do piloto é marcado sem vibração |
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` | `androidx.biometric`, trazida pelo `expo-secure-store` | A chave do diário não pede biometria ([ADR 0007](../adr/0007-chave-e-abertura-do-banco.md)). A biblioteca só a consulta com `requireAuthentication`, que o app não usa |
+| `MODIFY_AUDIO_SETTINGS` | `expo-audio` | Serve para mudar a saída de som do aparelho. Sem ela, o Android ignora esse pedido, e tocar um som não depende dela |
+| `ACCESS_NETWORK_STATE`, `WAKE_LOCK` | `androidx.media3`, trazida pelo `expo-audio` | Servem para ouvir pela rede e com a tela apagada. Os sons vão dentro do app e só tocam com ele aberto |
 | 16 permissões do número no ícone, como `READ_APP_BADGE` e as da Samsung, Huawei e Sony | `ShortcutBadger`, trazida pelo `expo-notifications`, só no piloto | O lembrete não põe número no ícone. A lista está no plugin |
+
+O `expo-audio` também pediria o microfone e o serviço de áudio em segundo plano. As opções dele no `app.json` desligam os dois nos dois builds.
 
 ## O build de desenvolvimento
 

@@ -96,6 +96,15 @@ describe('permissões do Android', () => {
     )
   })
 
+  it('tira o que o tocador de som traz pelo Gradle', () => {
+    expect(retiradasDoRelease(projeto)).toEqual(
+      expect.arrayContaining([
+        'android.permission.ACCESS_NETWORK_STATE',
+        'android.permission.WAKE_LOCK',
+      ]),
+    )
+  })
+
   it('o build de desenvolvimento continua com internet, para falar com o Metro', () => {
     expect(pedidas(ler('android/app/src/main/AndroidManifest.xml'))).toContain(
       'android.permission.INTERNET',
@@ -135,6 +144,12 @@ describe('imagem na lista de recentes', () => {
 
 it('não pede Face ID, que o app não usa', () => {
   expect(ler('ios/Pipali/Info.plist')).not.toContain('NSFaceIDUsageDescription')
+})
+
+it('o som não pede microfone nem toca em segundo plano', () => {
+  const manifesto = ler('android/app/src/main/AndroidManifest.xml')
+  expect(manifesto).not.toMatch(/RECORD_AUDIO|FOREGROUND_SERVICE|expo\.modules\.audio/)
+  expect(ler('ios/Pipali/Info.plist')).not.toMatch(/NSMicrophoneUsageDescription|UIBackgroundModes/)
 })
 
 // Sem isto, o iPhone mostraria a folha de compartilhar e o teclado em inglês para quem usa português.

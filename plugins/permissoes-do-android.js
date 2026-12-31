@@ -14,6 +14,9 @@ const DISPENSADAS = [
   'android.permission.VIBRATE',
   'android.permission.USE_BIOMETRIC',
   'android.permission.USE_FINGERPRINT',
+  'android.permission.MODIFY_AUDIO_SETTINGS',
+  'android.permission.ACCESS_NETWORK_STATE',
+  'android.permission.WAKE_LOCK',
   // Do ShortcutBadger 1.1.22, que vem com o expo-notifications no piloto e põe um número no ícone do app.
   'com.sec.android.provider.badge.permission.READ',
   'com.sec.android.provider.badge.permission.WRITE',

@@ -127,6 +127,13 @@ it('desligar também vale na hora e ao reabrir', async () => {
   expect(titulo(depois).color).toBe(CORES.claro.texto)
 })
 
+it('abaixo de 2 anos, sem Juntos, não há som para ligar', async () => {
+  await repositorios.perfil.guardar({ apelido: 'Lia', faixa: 'abaixo_de_2' })
+  const app = await abrir()
+  expect(textoDe(app)).toContain('Animações')
+  expect(textoDe(app)).not.toContain(textos.conforto.ajudaDoSom)
+})
+
 it('o app não liga animações quando o aparelho pede menos movimento', async () => {
   const app = await abrir()
   await act(async () => mudarMovimentoDoAparelho(true))

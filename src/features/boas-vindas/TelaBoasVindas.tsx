@@ -19,7 +19,7 @@ import { ESPACO, TOQUE_MINIMO } from '@/design-system/tokens'
 import { useAnuncioNoIOS } from '@/design-system/useAnuncioNoIOS'
 import { useCores } from '@/design-system/useCores'
 import type { FaixaEtaria } from '@/domain/faixa-etaria'
-import type { Perfil } from '@/domain/perfil'
+import { temJuntos, type Perfil } from '@/domain/perfil'
 import { ControlesDeConforto } from '@/features/conforto/ControlesDeConforto'
 import { CartaoDoIdioma } from '@/features/idioma/CartaoDoIdioma'
 import { useTextos } from '@/features/idioma/useTextos'
@@ -50,6 +50,7 @@ export function TelaBoasVindas({ aoTerminar, aoTrazerCopia }: Props) {
   const textos = boasVindas[passo]
   const progresso = boasVindas.passo(posicao + 1, PASSOS.length)
   const guardando = situacao === 'guardando'
+  const comJuntos = faixa !== null && temJuntos(faixa)
 
   // A tela troca inteira sem o leitor saber. Ele ouve onde está e o novo título.
   useAnuncioNoIOS(`${progresso}. ${textos.titulo}`)
@@ -73,7 +74,7 @@ export function TelaBoasVindas({ aoTerminar, aoTrazerCopia }: Props) {
     ocupado.current = true
     setSituacao('guardando')
     try {
-      await aoTerminar({ apelido, faixa, som })
+      await aoTerminar({ apelido, faixa, som: som && comJuntos })
     } catch {
       ocupado.current = false
       setSituacao('falhou')
@@ -147,7 +148,7 @@ export function TelaBoasVindas({ aoTerminar, aoTrazerCopia }: Props) {
         {passo === 'conforto' && (
           <>
             <Cartao>
-              <ControlesDeConforto som={som} aoMudarSom={setSom} />
+              <ControlesDeConforto temJuntos={comJuntos} som={som} aoMudarSom={setSom} />
             </Cartao>
             {situacao === 'falhou' && <MensagemDeErro texto={comum.naoGuardou} />}
             <Botao
