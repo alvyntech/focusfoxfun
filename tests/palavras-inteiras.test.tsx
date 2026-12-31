@@ -1,19 +1,20 @@
-import { act } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-import { listarMicroaulas } from '@/conteudo'
+import { listarBrincadeiras, listarMicroaulas } from '@/conteudo'
 import { conexaoDeTeste } from '@/data/banco/conexao-de-teste'
 import { migrar } from '@/data/banco/migrar'
 import { criarRepositorios } from '@/data/repositorios'
 import { FAIXAS_ETARIAS } from '@/domain/faixa-etaria'
+import { temJuntos } from '@/domain/perfil'
 import { TelaInicial } from '@/features/inicio/TelaInicial'
+import { TelaJuntos } from '@/features/juntos/TelaJuntos'
 import { TelaMicroaulas } from '@/features/microaulas/TelaMicroaulas'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 import { larguraDe, medir } from './apoio/medir'
 import { ComPerfil } from './apoio/perfil'
 import { escolher } from './apoio/preferencias'
 import { sistema } from './apoio/react-native'
-import { achar, desmontarTudo, renderizar, textoDe, todos } from './apoio/renderizar'
+import { desmontarTudo, esperarOBanco, renderizar, textoDe, todos } from './apoio/renderizar'
 
 const aparelho = vi.hoisted(() => ({ repositorios: undefined as unknown }))
 vi.mock('expo-router', async () => ({
@@ -41,12 +42,13 @@ afterEach(async () => {
 })
 
 it.each([
-  ['Início', TelaInicial],
-  ['Microaulas', TelaMicroaulas],
+  ['Início', TelaInicial, listarMicroaulas, FAIXAS_ETARIAS],
+  ['Microaulas', TelaMicroaulas, listarMicroaulas, FAIXAS_ETARIAS],
+  ['Juntos', TelaJuntos, listarBrincadeiras, FAIXAS_ETARIAS.filter(temJuntos)],
 ])(
-  'com a letra em 2x e 320 px de largura, os títulos das microaulas não se partem em %s',
-  async (_, Tela) => {
-    for (const faixa of FAIXAS_ETARIAS) {
+  'com a letra em 2x e 320 px de largura, os títulos não se partem em %s',
+  async (_, Tela, listar, faixas) => {
+    for (const faixa of faixas) {
       const tela = await renderizar(
         <PreferenciasProvider>
           <ComPerfil perfil={{ apelido: null, faixa }}>
@@ -54,8 +56,8 @@ it.each([
           </ComPerfil>
         </PreferenciasProvider>,
       )
-      await act(async () => new Promise<void>((seguir) => setTimeout(seguir, 5)))
-      const titulos = listarMicroaulas(faixa, 'pt-BR')
+      await esperarOBanco()
+      const titulos = listar(faixa, 'pt-BR')
         .map(({ titulo }) => titulo)
         .filter((titulo) => textoDe(tela).includes(titulo))
       expect(titulos.length).toBeGreaterThan(0)
@@ -63,10 +65,12 @@ it.each([
         ...{ largura: 320, altura: 568, fontScale: 2 },
       })
       for (const titulo of titulos) {
-        const no = achar(tela, 'Text', titulo)
-        const { esquerda, direita } = caixa(no)
-        for (const palavra of titulo.split(' '))
-          expect(larguraDe(palavra, no, 2), palavra).toBeLessThanOrEqual(direita - esquerda + 0.1)
+        // Em Juntos, o mesmo título aparece no trio e no catálogo.
+        for (const no of todos(tela, 'Text').filter((texto) => textoDe(texto) === titulo)) {
+          const { esquerda, direita } = caixa(no)
+          for (const palavra of titulo.split(' '))
+            expect(larguraDe(palavra, no, 2), palavra).toBeLessThanOrEqual(direita - esquerda + 0.1)
+        }
       }
       await desmontarTudo()
     }

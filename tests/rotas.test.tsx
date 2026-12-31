@@ -32,13 +32,14 @@ import NaoEncontrada from '../app/+not-found'
 import { unstable_settings } from '../app/_layout'
 import { ComPerfil } from './apoio/perfil'
 import { Platform } from './apoio/react-native'
-import { renderizar, textoDe, tocar, todos } from './apoio/renderizar'
+import { esperarOBanco, renderizar, textoDe, tocar, todos } from './apoio/renderizar'
 
 const router = vi.hoisted(() => ({
   canGoBack: vi.fn(),
   back: vi.fn(),
   replace: vi.fn(),
   navigate: vi.fn(),
+  dismissTo: vi.fn(),
 }))
 const aparelho = vi.hoisted(() => ({ repositorios: undefined as unknown }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
@@ -47,16 +48,11 @@ vi.mock('@/features/banco/useRepositorios', () => ({
   useRepositorios: () => aparelho.repositorios,
 }))
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
-// Um banco sem nada guardado, só com as leituras das telas abaixo.
-const vazio = vi.hoisted(() => ({
-  microaulas: { ideiaDeHoje: async () => null, leituras: async () => [] },
-  sessoes: { emAndamento: async () => null },
-}))
-vi.mock('@/features/banco/useRepositorios', () => ({ useRepositorios: () => vazio }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
 vi.mock('expo-router', async () => ({
   ...(await import('./apoio/foco')),
+  Stack: { Screen: () => null },
   DefaultTheme: { colors: {} },
   Redirect: ({ href }: { href: string }) => createElement('Redirect', { href }),
   useRouter: () => router,
@@ -79,14 +75,17 @@ beforeEach(async () => {
 })
 
 const raiz = fileURLToPath(new URL('..', import.meta.url))
-const abrir = (Tela: () => React.ReactNode) =>
-  renderizar(
+async function abrir(Tela: () => React.ReactNode) {
+  const tela = await renderizar(
     <PreferenciasProvider>
       <ComPerfil>
         <Tela />
       </ComPerfil>
     </PreferenciasProvider>,
   )
+  await esperarOBanco()
+  return tela
+}
 
 const arquivos = readdirSync(`${raiz}app`, { recursive: true, encoding: 'utf8' })
   .filter((arquivo) => arquivo.endsWith('.tsx'))
@@ -243,16 +242,10 @@ it('o início abre com a microaula, a tela B', async () => {
   ])
 })
 
-it('a sessão abre a partir de Juntos', async () => {
-  await tocar(await abrir(TelaJuntos), 'Pressable', 'Abrir a sessão')
-  expect(router.navigate).toHaveBeenCalledExactlyOnceWith('/sessao')
-})
-
 describe.each([
   ['Ajustes', TelaAjustes],
   ['Segurança', TelaSeguranca],
   ['Exportar tudo', TelaExportar],
-  ['Sessão', TelaSessao],
 ])('%s', (titulo, Tela) => {
   it.each([
     [true, 'back'],
@@ -264,4 +257,10 @@ describe.each([
     await tocar(tela, 'Pressable', 'Voltar')
     expect(router[acao]).toHaveBeenCalledOnce()
   })
+})
+
+it('um link para a sessão, sem nenhuma aberta, leva à preparação, sem empilhar outras abas', async () => {
+  const tela = await abrir(TelaSessao)
+  expect(textoDe(tela)).toBe('')
+  expect(router.dismissTo).toHaveBeenCalledExactlyOnceWith('/juntos')
 })
