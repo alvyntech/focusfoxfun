@@ -89,6 +89,7 @@ Cada pull request passa por essas verificações e pelo bundle de iOS e Android 
 | [`src/features/`](src/features/README.md) | Telas, componentes e hooks, uma pasta por funcionalidade |
 | [`src/domain/`](src/domain/README.md) | Regras puras. Não importa React, Expo nem o banco, e o lint barra |
 | [`src/data/`](src/data/README.md) | O banco e os repositórios, a partir da [#17](../../issues/17) |
+| [`src/design-system/`](src/design-system/README.md) | Cores, textos, componentes e ilustrações que todas as telas usam |
 | `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
 
 ### Identificador provisório
@@ -97,7 +98,7 @@ O nome Pipali ainda depende da [#11](../../issues/11). Até lá, `com.alvyntech.
 
 ## Tecnologia
 
-Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)). Ainda vão entrar o SQLite local cifrado e o PDF gerado no aparelho. O conteúdo vai ficar separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
+Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)), com componentes próprios, sem biblioteca de estilo ([ADR 0005](docs/adr/0005-estilos-sem-biblioteca.md)). Ainda vão entrar o SQLite local cifrado e o PDF gerado no aparelho. O conteúdo vai ficar separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
 
 ## Documentação
 
