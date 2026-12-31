@@ -1,7 +1,7 @@
 // Troca o React Native nos testes de componentes (veja vitest.config.mts). Cada peça vira um elemento
 // com o mesmo nome e as mesmas props, o bastante para conferir estilos, papéis e toques sem simulador.
 // Não mede layout: a palavra final é do aparelho. Acrescente aqui a peça que uma tela nova usar.
-import { createElement, useSyncExternalStore } from 'react'
+import { createElement, useState, useSyncExternalStore } from 'react'
 
 import { peca, type Props } from './peca'
 
@@ -32,6 +32,8 @@ export const sistema = {
   fontScale: 1,
   reduzirMovimento: false,
   anuncios: [] as string[],
+  /** Quantas animações começaram. */
+  animacoes: 0,
 }
 
 export const Platform = { OS: 'ios' as 'ios' | 'android' }
@@ -89,3 +91,24 @@ export const BackHandler = {
 }
 /** O Voltar do Android. Devolve `false` quando ninguém trata e o sistema sai do app. */
 export const apertarVoltar = () => escutasDoVoltar.toReversed().some((escuta) => escuta())
+
+/** Um valor animado que já chega ao destino. */
+class ValorAnimado {
+  constructor(public valor: number) {}
+  setValue(valor: number) {
+    this.valor = valor
+  }
+  interpolate(faixas: object) {
+    return { ...faixas, de: this }
+  }
+}
+export const useAnimatedValue = (inicial: number) => useState(() => new ValorAnimado(inicial))[0]
+export const Animated = {
+  View: peca('View'),
+  timing: (valor: ValorAnimado, { toValue }: { toValue: number }) => ({
+    start: () => {
+      sistema.animacoes += 1
+      valor.setValue(toValue)
+    },
+  }),
+}
