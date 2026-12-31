@@ -4,6 +4,8 @@ Ponto de partida das [issues](https://github.com/alvyntech/pipali/issues), escri
 
 Os épicos E1 a E7 são as issues #1 a #7. As tarefas T01 a T42 são as issues #8 a #49, na mesma ordem.
 
+**Em 31/12/2026**, todas as telas de T06 a T29, T41 e T42 têm código e testes automatizados na main. Nenhuma foi aberta em aparelho, compilada nem revisada por pessoa. O que falta em cada issue está no [board](https://github.com/orgs/alvyntech/projects/12) e no comentário mais recente dela.
+
 Revisto em 31/12/2026 com as [perguntas e respostas sobre a v1](perguntas-v1.md). Os termos estão no [glossário](../GLOSSARY.md).
 
 ## Repositório

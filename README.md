@@ -6,13 +6,13 @@ Pipali é um projeto de app para famílias com crianças de 0 a 5 anos que aguar
 
 O primeiro mercado é Ontário, no Canadá, com atenção às famílias recém-chegadas: a interface pode ficar em português e o resumo da consulta, em inglês.
 
-**Situação:** o protótipo está pronto. O app para iOS e Android está no começo: por enquanto, tem a navegação e telas provisórias. As brincadeiras e microaulas são exemplos, sem revisão profissional nem de pessoas autistas. Pipali é um nome em teste.
+**Situação:** o protótipo está pronto, e o app para iOS e Android também: todas as telas da v1 existem e passam pelos testes automatizados. Nada foi ainda aberto em um aparelho de verdade, e nenhum build foi compilado. O catálogo tem 12 brincadeiras e 10 microaulas, mas nenhuma tem a revisão profissional e de pessoa autista que o piloto exige. Pipali é um nome em teste.
 
 [Protótipo](docs/prototype/README.md) · [PRD](docs/prd-pipali.md) · [Board](https://github.com/orgs/alvyntech/projects/12) · [Issues](../../issues) · [In English](#in-english) · [En français](#en-français)
 
 ![Telas Início, Juntos, Diário e Resumo do protótipo, com dados fictícios](docs/design/media/telas-do-prototipo.png)
 
-## O que a v1 vai fazer
+## O que o app faz
 
 | Parte | Para quê |
 |---|---|
@@ -21,6 +21,7 @@ O primeiro mercado é Ontário, no Canadá, com atenção às famílias recém-c
 | **Diário** | Sono, alimentação, banheiro, momentos difíceis e momentos bons, em dois toques |
 | **Resumo para a consulta** | Uma página em PDF com os últimos 14 dias e as perguntas da família |
 | **Segurança** | Contatos oficiais de Ontário, com fonte e data, mesmo sem internet |
+| **Ajustes** | Som, movimento, tamanho do texto, tema, idioma e região, perfil e o que fazer com os dados: levar uma cópia cifrada para outro aparelho, exportar tudo em um arquivo legível ou apagar tudo |
 
 Abaixo de 2 anos, só o adulto usa o app, com microaulas e diário.
 
@@ -111,7 +112,7 @@ O `eas.json` tem três perfis, `desenvolvimento`, `piloto` e `publico`, cada um 
 
 ## Tecnologia
 
-Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)), com componentes próprios, sem biblioteca de estilo ([ADR 0005](docs/adr/0005-estilos-sem-biblioteca.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). Ainda vai entrar o PDF gerado no aparelho. O conteúdo fica separado do código, em [arquivos por idioma](src/conteudo/README.md), com a versão de cada item. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
+Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)), com componentes próprios, sem biblioteca de estilo ([ADR 0005](docs/adr/0005-estilos-sem-biblioteca.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). O PDF do resumo é gerado no aparelho, sem rede. O conteúdo fica separado do código, em [arquivos por idioma](src/conteudo/README.md), com a versão de cada item. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
 
 ## Documentação
 
@@ -138,11 +139,11 @@ Não coloque nome, foto, relato ou documento de nenhuma criança em issues, capt
 
 ## In English
 
-**Pipali is a planned family app with short play ideas, mini lessons and a private journal for parents and caregivers of children aged 0 to 5 who are waiting for a developmental or autism assessment, or for services, starting in Ontario, Canada.** Families will be able to bring a one-page summary to their next appointment. No account, no ads, and data stays on the device. Pipali does not screen or diagnose, and it does not replace health professionals. A working [HTML prototype](docs/prototype/README.md) is available in English, French and Portuguese. The iOS and Android app is at an early stage and only has navigation and placeholder screens.
+**Pipali is a family app with short play ideas, mini lessons and a private journal for parents and caregivers of children aged 0 to 5 who are waiting for a developmental or autism assessment, or for services, starting in Ontario, Canada.** Families can bring a one-page PDF summary to their next appointment, and take an encrypted copy of their data to a new device, export it, or erase everything, all without an account. No ads, no telemetry, and data stays on the device. Pipali does not screen or diagnose, and it does not replace health professionals. A working [HTML prototype](docs/prototype/README.md) is available in English, French and Portuguese, and the iOS and Android app has every v1 screen built and passing automated tests. Nothing has been compiled or opened on a real device yet, and none of the 12 play ideas or 10 mini lessons has the professional and autistic-reviewer sign-off the pilot requires.
 
 ## En français
 
-**Pipali est un projet d’appli pour les familles d’enfants de 0 à 5 ans en attente d’une évaluation du développement ou de services, d’abord en Ontario.** Elle proposera de courts jeux à deux, des mini-leçons et un journal conservé sur l’appareil. Pipali ne fait ni dépistage ni diagnostic et ne remplace pas les professionnels de la santé. Un [prototype HTML](docs/prototype/README.md) est disponible en français, en anglais et en portugais. L’application iOS et Android en est à ses débuts : navigation et écrans provisoires seulement.
+**Pipali est une appli pour les familles d’enfants de 0 à 5 ans en attente d’une évaluation du développement ou de services, d’abord en Ontario.** Elle propose de courts jeux à deux, des mini-leçons et un journal conservé sur l’appareil, un résumé d’une page pour le rendez-vous, une copie chiffrée pour changer d’appareil et l’effacement complet des données. Pipali ne fait ni dépistage ni diagnostic et ne remplace pas les professionnels de la santé. Un [prototype HTML](docs/prototype/README.md) est disponible en français, en anglais et en portugais, et l’application iOS et Android a tous les écrans de la v1, avec des tests automatisés qui passent. Rien n’a encore été compilé ni ouvert sur un appareil réel, et aucune des 12 activités ni des 10 mini-leçons n’a encore l’approbation professionnelle et autiste exigée par le projet pilote. Le français canadien de l’app elle-même n’a pas encore été relu par une personne native.
 
 ---
 
