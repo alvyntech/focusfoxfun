@@ -16,7 +16,7 @@ import { usePerfil } from '@/features/perfil/usePerfil'
 import Layout from '../app/_layout'
 import { disco, escolher } from './apoio/preferencias'
 import { Platform, sistema } from './apoio/react-native'
-import { achar, desmontarTudo, renderizar, textoDe, tocar, todos } from './apoio/renderizar'
+import { achar, ate, desmontarTudo, renderizar, textoDe, tocar, todos } from './apoio/renderizar'
 
 // O app inteiro sobre um SQLite e uma cifra de verdade. Só a navegação e os arquivos são de mentira.
 const aparelho = vi.hoisted(() => ({
@@ -90,12 +90,6 @@ beforeEach(async () => {
 afterEach(desmontarTudo)
 
 const esperar = () => act(async () => new Promise<void>((seguir) => setTimeout(seguir, 10)))
-
-/** O banco e a cifra respondem em outra volta do laço de eventos. */
-async function ate(app: TestInstance, texto: string) {
-  for (let volta = 0; volta < 300 && !textoDe(app).includes(texto); volta++) await esperar()
-  expect(textoDe(app)).toContain(texto)
-}
 
 async function abrirApp(Tela: () => ReactNode, texto: string) {
   aparelho.Telas = Tela
