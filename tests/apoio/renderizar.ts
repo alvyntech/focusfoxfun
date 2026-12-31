@@ -12,9 +12,12 @@ export async function renderizar(elemento: ReactElement) {
 export type Estilo = Record<string, unknown>
 
 /** Junta os estilos em um objeto só, como o React Native faz. */
-export function estiloDe(no: TestInstance): Estilo {
-  const juntar = (estilo: unknown): Estilo =>
-    Array.isArray(estilo) ? Object.assign({}, ...estilo.map(juntar)) : ((estilo || {}) as Estilo)
+export function estiloDe(no: TestInstance, pressed = false): Estilo {
+  const juntar = (estilo: unknown): Estilo => {
+    if (typeof estilo === 'function') return juntar(estilo({ pressed }))
+    if (Array.isArray(estilo)) return Object.assign({}, ...estilo.map(juntar))
+    return (estilo || {}) as Estilo
+  }
   return juntar(no.props.style)
 }
 
@@ -23,3 +26,34 @@ export const textoDe = (no: TestInstance): string =>
 
 export const todos = (no: TestInstance, ...tipos: string[]) =>
   no.queryAll(({ type }) => tipos.includes(type))
+
+const raizDe = (no: TestInstance): TestInstance => (no.parent ? raizDe(no.parent) : no)
+
+/** O que o leitor de tela diz primeiro: o rótulo, o texto que o Android liga ao campo ou o que está dentro. */
+export function nomeDe(no: TestInstance): string {
+  const { accessibilityLabel, accessibilityLabelledBy } = no.props
+  if (typeof accessibilityLabel === 'string') return accessibilityLabel
+  if (typeof accessibilityLabelledBy !== 'string') return textoDe(no)
+  return todos(raizDe(no), 'Text')
+    .filter(({ props }) => props.nativeID === accessibilityLabelledBy)
+    .map(textoDe)
+    .join('')
+}
+
+/** Se a opção está marcada. O papel muda no iPhone, então olha os dois estados. */
+export function estaMarcada({ props }: TestInstance) {
+  const estado = props.accessibilityState as { checked?: boolean; selected?: boolean } | undefined
+  return estado?.checked ?? estado?.selected
+}
+
+export function achar(no: TestInstance, tipo: string, texto: string) {
+  const achado = todos(no, tipo).find((item) => nomeDe(item) === texto || textoDe(item) === texto)
+  if (!achado) throw new Error(`Não achei ${tipo} com “${texto}”`)
+  return achado
+}
+
+export async function tocar(no: TestInstance, tipo: string, texto: string) {
+  const alvo = achar(no, tipo, texto)
+  if (alvo.props.disabled) return
+  await act(async () => (alvo.props.onPress as () => void)())
+}

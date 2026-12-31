@@ -10,10 +10,13 @@ export default defineConfig({
       // O React Native de verdade só roda no aparelho.
       'react-native': caminho('./tests/apoio/react-native.ts'),
       'react-native-safe-area-context': caminho('./tests/apoio/react-native-safe-area-context.ts'),
+      'react-native-svg': caminho('./tests/apoio/react-native-svg.ts'),
     },
   },
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
+    // Para os ícones também usarem o react-native-svg de teste.
+    server: { deps: { inline: ['lucide-react-native'] } },
   },
 })
