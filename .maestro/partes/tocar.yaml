@@ -1,0 +1,7 @@
+# Rola até ALVO e toca. Para o que fica dentro de uma tela que rola. ALVO é uma expressão regular.
+appId: com.alvyntech.pipali
+---
+- scrollUntilVisible:
+    element: ${ALVO}
+    centerElement: true
+- tapOn: ${ALVO}

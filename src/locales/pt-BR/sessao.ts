@@ -13,24 +13,6 @@ export const sessao = {
   terminamos: 'Terminamos',
   naoGuardou: 'Não foi possível salvar agora. A brincadeira continua aberta. Tente de novo.',
   indisponivel: 'Esta brincadeira não está disponível agora. Vocês podem pular ou encerrar.',
-  /** O que se vê em cada brincadeira. O convite e o roteiro vêm do conteúdo. */
-  brincar: {
-    bolha: { nome: (numero: number) => `Bolha ${numero}`, inteira: 'Inteira', estourada: 'Ploc' },
-    torre: { noChao: 'Blocos no chão', um: 'Um bloco', dois: 'Dois blocos', tres: 'Uma torre' },
-    flor: { fechada: 'Fechada', aberta: 'Aberta' },
-    bola: { deUmLado: 'Deste lado', doOutro: 'Do outro lado' },
-    raposa: { aVista: 'Aqui está', escondida: 'Cadê?' },
-    tambor: { silencio: 'Em silêncio', umaMao: 'Tum', outraMao: 'Pá' },
-    figuras: { bola: 'Bola', livro: 'Livro' },
-    tempo: { sol: 'Sol', chuva: 'Chuva' },
-    jardim: { broto: 'Um broto', crescendo: 'Crescendo', planta: 'Uma planta' },
-    pipa: { embaixo: 'Aqui embaixo', emCima: 'Lá em cima' },
-    musica: { pausa: 'Uma pausa', som: 'Um som' },
-    ordem: {
-      lanche: 'Primeiro o lanche, depois o livro',
-      livro: 'Primeiro o livro, depois o lanche',
-    },
-  },
   fim: {
     titulo: 'Agora, longe da tela',
     descricao: 'A sessão acabou. Pode guardar o aparelho.',

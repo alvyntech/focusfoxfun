@@ -196,7 +196,7 @@ describe('a sessão', () => {
 
   it('não mostra abas, menu, diário nem um jeito de começar outra sessão, nem no fim', async () => {
     const app = await comecar()
-    const daCrianca = [1, 2, 3].map(sessao.brincar.bolha.nome)
+    const daCrianca = ['Bolha 1', 'Bolha 2', 'Bolha 3']
     expect(botoes(app)).toEqual([
       ...[sessao.pausar, sessao.encerrar, ...daCrianca],
       ...[sessao.pular, sessao.proxima],

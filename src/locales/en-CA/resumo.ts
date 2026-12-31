@@ -12,6 +12,8 @@ export const resumo: Textos['resumo'] = {
     editar: 'Edit question',
     apagar: 'Delete question',
     confirmar: 'Delete this question?',
+    adicionada: 'Question added.',
+    atualizada: 'Question updated.',
     apagada: 'Question deleted.',
     vazio: 'No questions yet.',
   },

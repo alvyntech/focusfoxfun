@@ -99,6 +99,7 @@ it('o app só tem as rotas previstas', () => {
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
       ...['ajustes', 'apagar-tudo', 'exportar', 'guardar-copia', 'microaula/[id]'],
       ...['novo-registro', 'registro/[id]', 'seguranca', 'sessao', 'trazer-copia'],
+      'mensagem-da-semana', // Só no pacote do piloto.
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -150,6 +151,7 @@ describe('por link', () => {
     ['/microaula/um-livro-do-jeito-de-voces', 'microaula/[id]'],
     ['/guardar-copia', 'guardar-copia'],
     ['/trazer-copia', 'trazer-copia'],
+    ['/mensagem-da-semana?ate=2027-01-16', 'mensagem-da-semana'],
     ['/nao-existe', '+not-found'],
   ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
 

@@ -15,6 +15,7 @@ export interface PartesDoApagamento {
   apagarChave(): Promise<void>
   apagarBanco(): Promise<void>
   apagarTemporarios(): Promise<void>
+  cancelarLembrete(): Promise<void>
 }
 
 /**
@@ -27,6 +28,14 @@ export async function pedirApagamento(partes: PartesDoApagamento): Promise<void>
   if (!(await partes.marcado())) throw new Error('O pedido de apagar não foi guardado')
 }
 
+const PASSOS = [
+  'fecharBanco',
+  'apagarChave',
+  'apagarBanco',
+  'apagarTemporarios',
+  'cancelarLembrete',
+] as const
+
 /** `sobrou`: a marca fica, e a próxima chamada tenta tudo de novo. */
 export type FimDoApagamento = 'sem-pedido' | 'apagou' | 'sobrou'
 
@@ -35,7 +44,7 @@ export async function terminarApagamento(partes: PartesDoApagamento): Promise<Fi
 
   let sobrou = false
   // A chave sai antes do arquivo: a partir daí, o que ainda estiver no disco não abre mais.
-  for (const passo of ['fecharBanco', 'apagarChave', 'apagarBanco', 'apagarTemporarios'] as const) {
+  for (const passo of PASSOS) {
     try {
       await partes[passo]()
     } catch {

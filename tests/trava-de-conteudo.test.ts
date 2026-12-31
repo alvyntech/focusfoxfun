@@ -2,33 +2,11 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { calcularImpressao, exigirConteudoLiberado, lerCatalogo } from '../scripts/conteudo/trava'
-import {
-  textoParaRevisao,
-  type Brincadeira,
-  type Catalogo,
-  type Microaula,
-} from '../src/domain/conteudo'
+import { exigirConteudoLiberado } from '../scripts/conteudo/trava'
+import type { Microaula } from '../src/domain/conteudo'
+import { catalogoAprovado } from './apoio/catalogo-aprovado'
 
 const raiz = fileURLToPath(new URL('..', import.meta.url))
-
-/** O catálogo do repositório com aprovações fictícias, só na memória. */
-function catalogoAprovado(): Catalogo {
-  const catalogo = lerCatalogo()
-  for (const idioma of ['pt-BR', 'en-CA'] as const) {
-    for (const tipo of ['brincadeiras', 'microaulas'] as const) {
-      const { itens } = catalogo[idioma][tipo] as { itens: (Brincadeira | Microaula)[] }
-      for (const item of itens) {
-        const impressao = calcularImpressao(textoParaRevisao(tipo, idioma, item))
-        item.revisoes = {
-          profissional: { por: 'ficticio-p', data: '2000-01-01', impressao },
-          pessoaAutista: { por: 'ficticio-a', data: '2000-01-01', impressao },
-        }
-      }
-    }
-  }
-  return catalogo
-}
 
 /** Carrega o metro.config.js em outro processo, como fazem o Expo, o Xcode e o Gradle. */
 function carregarMetro(pacote: string | undefined, extra: Record<string, string> = {}) {
@@ -76,18 +54,20 @@ describe('build', () => {
     expect(stderr).toContain('Pacote desconhecido')
   })
 
-  it('no EAS, só o build de desenvolvimento aceita rascunho', () => {
+  it('no EAS, cada perfil tem o nome do pacote dele, e só o de desenvolvimento aceita rascunho', () => {
     const eas = JSON.parse(readFileSync(`${raiz}/eas.json`, 'utf8')) as {
       build: Record<string, { developmentClient?: boolean; env?: { PIPALI_PACOTE?: string } }>
+      submit: Record<string, { android?: { track?: string } }>
     }
-    const pacotes = Object.values(eas.build).map(({ developmentClient, env }) => [
-      developmentClient === true,
-      env?.PIPALI_PACOTE,
+    const perfis = Object.entries(eas.build).map(([nome, { developmentClient, env }]) => [
+      ...[nome, env?.PIPALI_PACOTE, developmentClient === true],
     ])
-    expect(pacotes).toEqual([
-      [true, 'desenvolvimento'],
-      [false, 'piloto'],
-      [false, 'publico'],
+    expect(perfis).toEqual([
+      ['desenvolvimento', 'desenvolvimento', true],
+      ['piloto', 'piloto', false],
+      ['publico', 'publico', false],
     ])
+    // O envio do piloto nunca vai direto para a loja aberta.
+    expect(eas.submit.piloto?.android?.track).toBe('internal')
   })
 })

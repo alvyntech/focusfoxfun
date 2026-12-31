@@ -2,8 +2,8 @@ import FolderDown from 'lucide-react-native/icons/folder-down'
 import KeyRound from 'lucide-react-native/icons/key-round'
 import Share from 'lucide-react-native/icons/share-2'
 import Smartphone from 'lucide-react-native/icons/smartphone'
-import { useState } from 'react'
-import { Platform, View } from 'react-native'
+import { useRef, useState, type ComponentRef } from 'react'
+import { Platform, View, type TextInput } from 'react-native'
 
 import { criarCopia } from '@/data/copia/copia'
 import { Botao } from '@/design-system/Botao'
@@ -26,6 +26,8 @@ export function TelaGuardarCopia() {
   const banco = useBanco()
   const { copia: textos } = useTextos()
   const { guardar } = textos
+  const campoDaSenha = useRef<ComponentRef<typeof TextInput>>(null)
+  const campoRepetido = useRef<ComponentRef<typeof TextInput>>(null)
   const [senha, setSenha] = useState('')
   const [repetida, setRepetida] = useState('')
   const [visivel, setVisivel] = useState(false)
@@ -40,7 +42,11 @@ export function TelaGuardarCopia() {
   async function criar() {
     const encontrado = conferirSenhaNova(senha, repetida)
     setProblema(encontrado)
-    if (encontrado) return
+    if (encontrado) {
+      // O erro fica acima do botão. O foco leva quem não vê até o campo que precisa mudar.
+      const campo = encontrado === 'curta' ? campoDaSenha : campoRepetido
+      return campo.current?.focus()
+    }
     setSituacao('criando')
     try {
       const agora = new Date()
@@ -114,6 +120,7 @@ export function TelaGuardarCopia() {
       </Cartao>
 
       <CampoDeSenha
+        ref={campoDaSenha}
         rotulo={guardar.senha}
         valor={senha}
         aoMudar={(valor) => {
@@ -125,6 +132,7 @@ export function TelaGuardarCopia() {
         erro={curta ? guardar.senhaCurta : undefined}
       />
       <CampoDeSenha
+        ref={campoRepetido}
         rotulo={guardar.repetir}
         valor={repetida}
         aoMudar={(valor) => {
