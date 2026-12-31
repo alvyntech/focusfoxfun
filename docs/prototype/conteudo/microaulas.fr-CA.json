@@ -1,0 +1,167 @@
+{
+  "versao": 1,
+  "locale": "fr-CA",
+  "status": "prototipo",
+  "itens": [
+    {
+      "id": 0,
+      "arte": "bloom",
+      "titulo": "Suivre sa curiosité",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Observez un moment. Qu’est-ce que votre enfant explore en ce moment ?",
+        "Approchez-vous sans interrompre le jeu. Si votre enfant fait tourner une roue, essayez avec une autre.",
+        "Dites quelques mots comme « ça tourne ! ». Laissez votre enfant poursuivre le jeu à sa façon."
+      ],
+      "tarefa": "Participer à un jeu choisi par mon enfant."
+    },
+    {
+      "id": 1,
+      "arte": "bubbles",
+      "titulo": "Laisser du temps",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Choisissez une chose que votre enfant aime faire avec vous.",
+        "À une pause naturelle, restez près de votre enfant en silence. Évitez de répéter la question.",
+        "Il peut y avoir un geste, une expression ou rien du tout. Suivez le rythme de votre enfant."
+      ],
+      "tarefa": "Laisser une pause dans une conversation aujourd’hui."
+    },
+    {
+      "id": 2,
+      "arte": "book",
+      "titulo": "Un livre à votre façon",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Laissez votre enfant choisir la page, même la dernière.",
+        "Commentez un détail qui l’intéresse sans demander de le répéter.",
+        "Revenir à la même page ou fermer le livre fait aussi partie de la lecture."
+      ],
+      "tarefa": "Explorer une page ensemble."
+    },
+    {
+      "id": 3,
+      "arte": "ball",
+      "titulo": "Deux vrais choix",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Prenez deux choses que vous pouvez offrir maintenant.",
+        "Montrez les deux et nommez-les. Attendez sans insister.",
+        "Si vous remarquez un choix, proposez l’objet pour vérifier. Acceptez aussi un refus."
+      ],
+      "tarefa": "Proposer deux choix pendant le jeu."
+    },
+    {
+      "id": 4,
+      "arte": "blocks",
+      "titulo": "Chacun son tour",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Choisissez un geste simple, comme tapoter la table.",
+        "Faites le geste une fois et dites « à ton tour ». Attendez.",
+        "Si votre enfant invente un autre geste, essayez de l’imiter. Regarder est aussi un choix."
+      ],
+      "tarefa": "Faire un geste à tour de rôle."
+    },
+    {
+      "id": 5,
+      "arte": "fox",
+      "titulo": "Imiter une idée",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Remarquez un son ou un mouvement que votre enfant fait déjà.",
+        "Faites quelque chose de semblable à côté, sans demander un contact visuel.",
+        "Si le geste change, vous pouvez changer aussi. Arrêtez si votre enfant s’éloigne."
+      ],
+      "tarefa": "Accompagner un mouvement spontané."
+    },
+    {
+      "id": 6,
+      "arte": "music",
+      "titulo": "Une chanson avec des pauses",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Choisissez un air connu ou une suite de gestes.",
+        "Arrêtez-vous un instant avant un passage familier.",
+        "Si votre enfant participe, suivez son idée. Si votre enfant préfère écouter, continuez sans pression."
+      ],
+      "tarefa": "Faire une pause dans une chanson."
+    },
+    {
+      "id": 7,
+      "arte": "joy",
+      "titulo": "Raconter un moment",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Choisissez un petit moment, comme ouvrir une fenêtre.",
+        "Décrivez ce qui se passe en quelques mots. « Voilà le soleil ! »",
+        "Laissez votre enfant montrer ce qu’il remarque. Vous pouvez aussi simplement observer."
+      ],
+      "tarefa": "Décrire un moment du quotidien en quelques mots."
+    },
+    {
+      "id": 8,
+      "arte": "rain",
+      "titulo": "Une pause est aussi un choix",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Remarquez si votre enfant détourne la tête, repousse un objet ou veut partir.",
+        "Arrêtez le jeu et laissez de l’espace. Vous pouvez dire « on arrête ».",
+        "Laissez votre enfant choisir la suite, maintenant ou un autre jour."
+      ],
+      "tarefa": "Respecter une pause sans demander un autre tour."
+    },
+    {
+      "id": 9,
+      "arte": "kite",
+      "titulo": "Annoncer un changement",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Choisissez un changement familier, comme ranger le livre avant de sortir.",
+        "Montrez la suite. « On ferme le livre et on prend nos souliers. »",
+        "Laissez le temps de finir. Si le plan change, expliquez la nouvelle suite."
+      ],
+      "tarefa": "Annoncer la prochaine étape d’une routine."
+    }
+  ]
+}

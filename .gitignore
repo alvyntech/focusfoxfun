@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+/ios/
+/android/
+*.log
+.env*
+!.env.example
+.DS_Store
+
+# Configuração local do Claude Code
+.claude/settings.local.json

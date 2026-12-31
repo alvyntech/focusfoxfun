@@ -1,0 +1,211 @@
+{
+  "versao": 1,
+  "locale": "fr-CA",
+  "status": "prototipo",
+  "itens": [
+    {
+      "id": 0,
+      "arte": "bubbles",
+      "titulo": "Des bulles dans l’air",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Touchez une bulle et faites « pop ». Attendez. Si votre enfant semble intéressé, recommencez. Regarder suffit aussi.",
+      "convite": "Touchez les bulles",
+      "longe_da_tela": "Faites semblant de faire des bulles avec les mains. Laissez votre enfant décider de continuer ou non."
+    },
+    {
+      "id": 1,
+      "arte": "blocks",
+      "titulo": "Une tour à deux",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Placez un premier bloc. Dites « mon tour » et proposez le suivant à votre enfant. Si votre enfant veut tous les placer, suivez son idée.",
+      "convite": "Touchez pour empiler",
+      "longe_da_tela": "Empilez des coussins au sol et faites tomber la tour ensemble."
+    },
+    {
+      "id": 2,
+      "arte": "bloom",
+      "titulo": "Une fleur s’ouvre",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Fermez la main comme un bouton de fleur. Ouvrez lentement les doigts en touchant la fleur. Votre enfant peut choisir le rythme ou regarder.",
+      "convite": "Ouvrez et fermez la fleur",
+      "longe_da_tela": "Ouvrez et fermez les mains comme deux fleurs dans un jardin."
+    },
+    {
+      "id": 3,
+      "arte": "ball",
+      "titulo": "La balle roule",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Faites traverser la balle. Marquez une pause avant de proposer le retour. Votre enfant peut inventer une autre direction.",
+      "convite": "Faites rouler la balle",
+      "longe_da_tela": "Assoyez-vous au sol et faites rouler une balle souple entre vous."
+    },
+    {
+      "id": 4,
+      "arte": "fox",
+      "titulo": "Où est le renard?",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Cachez le renard et demandez « où est-il ? ». Attendez un peu. Laissez-le visible si votre enfant préfère.",
+      "convite": "Cachez et retrouvez le renard",
+      "longe_da_tela": "Cachez votre visage dans vos mains et réapparaissez doucement si votre enfant en a envie."
+    },
+    {
+      "id": 5,
+      "arte": "rhythm",
+      "titulo": "Notre tambour",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Touchez une fois et attendez. Imitez le rythme de votre enfant. Vous pouvez aussi jouer en silence.",
+      "convite": "Touchez le tambour",
+      "longe_da_tela": "Inventez un rythme doux avec les doigts sur la table ou sur vos genoux."
+    },
+    {
+      "id": 6,
+      "arte": "book",
+      "titulo": "Balle ou livre ?",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Montrez les deux images. Observez un regard, un son ou un geste et nommez ce qui attire son attention. Votre enfant peut aussi ne rien choisir.",
+      "convite": "Choisissez une image",
+      "longe_da_tela": "Proposez deux objets familiers. Si votre enfant en choisit un, explorez-le ensemble."
+    },
+    {
+      "id": 7,
+      "arte": "joy",
+      "titulo": "Soleil et pluie",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Inventez un geste pour le soleil et un autre pour la pluie. Imitez le geste de votre enfant et voyez ce qui suit.",
+      "convite": "Changez le temps",
+      "longe_da_tela": "Regardez par la fenêtre. Faites un geste qui évoque le ciel du jour."
+    },
+    {
+      "id": 8,
+      "arte": "plant",
+      "titulo": "Un petit jardin",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "À chaque toucher, mimez la croissance de la plante avec la main. Faites une pause pour voir si votre enfant veut essayer.",
+      "convite": "Faites pousser le jardin",
+      "longe_da_tela": "Faites semblant d’être de petites graines et étirez-vous comme des arbres."
+    },
+    {
+      "id": 9,
+      "arte": "kite",
+      "titulo": "Vole, cerf-volant !",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Suivez le cerf-volant avec la main. Dites « en haut » et « en bas » au fil du jeu. Suivez les idées de votre enfant.",
+      "convite": "Faites voler le cerf-volant",
+      "longe_da_tela": "Faites de votre main un cerf-volant et parcourez un ciel imaginaire."
+    },
+    {
+      "id": 10,
+      "arte": "music",
+      "titulo": "Un air et une pause",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Fredonnez un petit air familier ou faites les gestes. Laissez à votre enfant le temps de continuer, de changer ou d’arrêter.",
+      "convite": "Touchez la note",
+      "longe_da_tela": "Choisissez une chanson et faites une pause au milieu d’un geste."
+    },
+    {
+      "id": 11,
+      "arte": "meal",
+      "titulo": "D’abord et ensuite",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Regardez les images dans l’ordre. Inventez une histoire, comme « d’abord la collation, puis le livre ». Vous pouvez les inverser.",
+      "convite": "Inversez les images",
+      "longe_da_tela": "Choisissez deux choses à faire maintenant. Nommez ce qui vient en premier et ce qui suit."
+    }
+  ]
+}

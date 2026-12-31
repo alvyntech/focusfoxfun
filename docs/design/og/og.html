@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Fonte da imagem de compartilhamento (1280×640). Ver README.md desta pasta para gerar o PNG. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Pipali · Imagem de compartilhamento</title>
+<style>
+@font-face{font-family:Inter;src:url(../../prototype/assets/inter.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:640px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:#252044;background:linear-gradient(108deg,#e9f9ff 22%,#bdebff)}
+#cena svg.park{position:absolute;left:262px;top:122px;width:1162px;height:518px;-webkit-mask:linear-gradient(90deg,transparent 5%,#000 27%);mask:linear-gradient(90deg,transparent 5%,#000 27%)}
+.texto{position:absolute;left:72px;top:64px;width:560px}
+.marca{display:flex;align-items:center;gap:14px;font-size:52px;font-weight:790;letter-spacing:-.05em;line-height:1}
+.marca img{width:84px;height:84px;margin-left:-6px}
+h1{margin-top:52px;font-size:82px;line-height:1.02;font-weight:780;letter-spacing:-.055em}
+h1 em{font-style:normal;color:#6237e9}
+p{margin-top:26px;width:430px;font-size:27px;line-height:1.4;font-weight:480;letter-spacing:-.018em;color:#435678}
+.casa{position:absolute;left:72px;bottom:58px;width:150px}
+</style></head><body>
+<div id="defs"></div><div id="cena"></div>
+<div class="texto">
+ <div class="marca"><img src="../../prototype/marca/simbolo.svg" alt="">Pipali</div>
+ <h1>Um tempo<br>só de <em>vocês.</em></h1>
+ <p>Brincadeiras curtas, microaulas e um diário para a família que espera uma avaliação.</p>
+</div>
+<img class="casa" src="../../prototype/assets/alvyn-tech.svg" alt="Alvyn Tech">
+<script src="../../prototype/src/arte.js"></script>
+<script>
+document.querySelector('#defs').innerHTML=gallery()
+document.querySelector('#cena').innerHTML=scene()
+// Ajustes só desta composição: o lado esquerdo fica livre para o texto.
+const cena=document.querySelector('#cena'),todos=q=>[...cena.querySelectorAll(q)]
+todos('.distance > g:not(.clouds)').slice(0,3).forEach(e=>e.remove())
+todos('.clouds > *').filter((_,i)=>i===1||i===3).forEach(e=>e.remove())
+const aves=todos('path').find(e=>e.getAttribute('d').startsWith('M85 93'))
+aves.setAttribute('d',aves.getAttribute('d').replace(/^M85 93[^M]*/,''))
+const pipa=cena.querySelector('.sky-kite')
+pipa.parentNode.setAttribute('transform','translate(287 86) rotate(21)')
+cena.querySelector('.thread').setAttribute('d','M287 90Q262 192 353 257')
+const [cauda,lacoA,lacoB]=pipa.children
+cauda.setAttribute('d','M0 83C-34 102-30 128 0 134S40 160 16 186')
+lacoA.setAttribute('transform','translate(20 48) scale(.85)')
+lacoB.setAttribute('transform','translate(124 84) scale(.85)')
+</script>
+</body></html>

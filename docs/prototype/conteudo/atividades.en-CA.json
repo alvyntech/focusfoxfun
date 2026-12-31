@@ -1,0 +1,211 @@
+{
+  "versao": 1,
+  "locale": "en-CA",
+  "status": "prototipo",
+  "itens": [
+    {
+      "id": 0,
+      "arte": "bubbles",
+      "titulo": "Bubbles in the air",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Tap a bubble and say “pop”. Wait. If your child seems interested, offer another turn. Watching is fine too.",
+      "convite": "Tap the bubbles",
+      "longe_da_tela": "Make pretend bubbles with your hands. Let your child decide whether to keep going."
+    },
+    {
+      "id": 1,
+      "arte": "blocks",
+      "titulo": "A tower for two",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Place the first block. Say “my turn” and offer your child the next turn. Follow their lead if they want to place them all.",
+      "convite": "Tap to stack",
+      "longe_da_tela": "Stack cushions on the floor and knock the tower down together."
+    },
+    {
+      "id": 2,
+      "arte": "bloom",
+      "titulo": "A flower opens",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Close your hand like a flower bud. As you tap, slowly open your fingers. Let your child set the pace or just watch.",
+      "convite": "Open and close the flower",
+      "longe_da_tela": "Open and close your hands like two flowers in a garden."
+    },
+    {
+      "id": 3,
+      "arte": "ball",
+      "titulo": "Roll it back",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Show the ball moving across. Pause before offering to send it back. Your child might have a different direction in mind.",
+      "convite": "Roll the ball",
+      "longe_da_tela": "Sit on the floor and roll a soft ball back and forth."
+    },
+    {
+      "id": 4,
+      "arte": "fox",
+      "titulo": "Where’s the fox?",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Tap to hide the fox and ask “where did it go?”. Pause briefly. Keep the fox in view if your child prefers.",
+      "convite": "Hide and find the fox",
+      "longe_da_tela": "Hide your face behind your hands and slowly peek out if your child likes the game."
+    },
+    {
+      "id": 5,
+      "arte": "rhythm",
+      "titulo": "Our drum",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Tap once and wait. Copy the rhythm your child makes. This can be a quiet game too.",
+      "convite": "Tap the drum",
+      "longe_da_tela": "Make a gentle beat with your fingers on a table or your lap."
+    },
+    {
+      "id": 6,
+      "arte": "book",
+      "titulo": "Ball or book?",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Show both pictures. Notice a glance, sound or gesture. Name what caught your child’s attention. No choice is fine too.",
+      "convite": "Choose a picture",
+      "longe_da_tela": "Offer two familiar objects. If your child chooses one, explore it together."
+    },
+    {
+      "id": 7,
+      "arte": "joy",
+      "titulo": "Sun and rain",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Make up one gesture for sun and another for rain. Copy your child’s gesture and see what they do next.",
+      "convite": "Change the weather",
+      "longe_da_tela": "Look out the window. Make a gesture that matches today’s sky."
+    },
+    {
+      "id": 8,
+      "arte": "plant",
+      "titulo": "A little garden",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Each time you tap, show the plant growing with your hand. Pause to see whether your child wants a turn.",
+      "convite": "Grow the garden",
+      "longe_da_tela": "Pretend to be tiny seeds and stretch up into trees."
+    },
+    {
+      "id": 9,
+      "arte": "kite",
+      "titulo": "Fly a kite",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Follow the kite with your hand. Say “up high” and “down low” as it moves. Follow your child’s ideas.",
+      "convite": "Fly the kite",
+      "longe_da_tela": "Let your hand be a kite and explore an imaginary sky."
+    },
+    {
+      "id": 10,
+      "arte": "music",
+      "titulo": "A tune and a pause",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Hum a short familiar tune or just do the actions. Pause to give your child space to continue, change it or stop.",
+      "convite": "Tap the note",
+      "longe_da_tela": "Pick a song and pause in the middle of an action."
+    },
+    {
+      "id": 11,
+      "arte": "meal",
+      "titulo": "First and then",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Look at the two pictures in order. Tell a short story like “first a snack, then a book”. Switch them if you like.",
+      "convite": "Swap the order",
+      "longe_da_tela": "Choose two things to do now. Talk about what comes first and what comes next."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <title>Pipali</title>
+  <g transform="translate(212 219) scale(.60)"><g id="linha">
+   <path d="M423 678C382 757 289 751 209 707C101 649 85 529 174 514C287 494 297 760 77 899" stroke="#5227C9" stroke-width="45" fill="none" stroke-linecap="round"/>
+   <path fill="#FF7A1A" d="M204 750 164 675Q150 648 174 640L275 612Q299 605 294 632L275 718L310 797Q320 820 296 826L197 852Q169 858 176 833Z"/>
+ </g>
+ <g transform="rotate(24 625 333)">
+  <path fill="#6C3BFF" d="M606 29Q592 32 580 43L276 300Q255 320 271 340L596 748Q604 758 606 758V393H565a88 88 0 1 1 0-97h41Z"/>
+  <path fill="#00C2D1" d="M644 29Q658 32 670 43L974 300Q995 320 979 340L654 748Q646 758 644 758V362H542a53 53 0 1 1 0-35h102Z"/>
+  <path fill="#4924B8" d="M271 340 421 357Q426 374 438 390L578 725Z"/>
+  <path fill="#009DBB" d="M644 711 825 335 979 340 654 748 644 758Z"/>
+ </g>
+</g></svg>

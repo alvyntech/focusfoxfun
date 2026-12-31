@@ -1,0 +1,211 @@
+{
+  "versao": 1,
+  "locale": "pt-BR",
+  "status": "prototipo",
+  "itens": [
+    {
+      "id": 0,
+      "arte": "bubbles",
+      "titulo": "Bolhas no ar",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Toque em uma bolha e faça “ploc”. Espere. Se a criança mostrar interesse, ofereça outra vez. Ela pode só observar.",
+      "convite": "Toquem nas bolhas",
+      "longe_da_tela": "Façam bolhas imaginárias com as mãos. Deixem que a criança decida se quer mais."
+    },
+    {
+      "id": 1,
+      "arte": "blocks",
+      "titulo": "Uma torre a dois",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Coloque o primeiro bloco. Diga “minha vez” e ofereça a próxima à criança. Se ela quiser colocar todos, acompanhe.",
+      "convite": "Toquem para empilhar",
+      "longe_da_tela": "Empilhem almofadas no chão e derrubem a torre juntos."
+    },
+    {
+      "id": 2,
+      "arte": "bloom",
+      "titulo": "Flor que se abre",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Feche a mão como um botão de flor. Ao tocar, abra os dedos bem devagar. Deixe a criança escolher o ritmo ou só assistir.",
+      "convite": "Abram e fechem a flor",
+      "longe_da_tela": "Abram e fechem as mãos como duas flores no jardim."
+    },
+    {
+      "id": 3,
+      "arte": "ball",
+      "titulo": "Bola vai e vem",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Mostre a bola indo para o outro lado. Espere um gesto antes de oferecer a volta. A criança pode inventar outra direção.",
+      "convite": "Façam a bola rolar",
+      "longe_da_tela": "Sentem no chão e rolem uma bola macia de um para o outro."
+    },
+    {
+      "id": 4,
+      "arte": "fox",
+      "titulo": "Cadê a raposa?",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Toque para esconder a raposa e pergunte “cadê?”. Faça uma pausa curta. Se a criança preferir, deixe a raposa à vista.",
+      "convite": "Escondam e revelem a raposa",
+      "longe_da_tela": "Esconda o seu rosto nas mãos e reapareça devagar, se a criança quiser."
+    },
+    {
+      "id": 5,
+      "arte": "rhythm",
+      "titulo": "Nosso tambor",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Toque uma vez e espere. Copie o ritmo que a criança fizer. Vocês também podem fazer tudo em silêncio.",
+      "convite": "Toquem o tambor",
+      "longe_da_tela": "Inventem uma batida leve com os dedos na mesa ou no colo."
+    },
+    {
+      "id": 6,
+      "arte": "book",
+      "titulo": "Bola ou livro?",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Mostre as duas figuras. Perceba um olhar, som ou gesto e diga o nome do que chamou a atenção. Tudo bem se não houver escolha.",
+      "convite": "Escolham uma figura",
+      "longe_da_tela": "Ofereça dois objetos conhecidos. Se a criança escolher, brinquem com ele."
+    },
+    {
+      "id": 7,
+      "arte": "joy",
+      "titulo": "Sol e chuva",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Inventem um gesto para o sol e outro para a chuva. Você pode copiar o gesto da criança e esperar para ver o que vem depois.",
+      "convite": "Mudem o tempo",
+      "longe_da_tela": "Olhem pela janela. Façam o gesto que combina com o céu de hoje."
+    },
+    {
+      "id": 8,
+      "arte": "plant",
+      "titulo": "Pequeno jardim",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "A cada toque, mostre com a mão a planta crescendo. Espere para ver se a criança quer fazer a próxima parte.",
+      "convite": "Façam o jardim crescer",
+      "longe_da_tela": "Virem sementes bem pequenas e se estiquem até virar árvores."
+    },
+    {
+      "id": 9,
+      "arte": "kite",
+      "titulo": "Voa, pipa!",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Acompanhe a pipa com a mão. Fale “lá em cima” e “aqui embaixo” enquanto ela se move. Siga as ideias da criança.",
+      "convite": "Façam a pipa voar",
+      "longe_da_tela": "Façam de conta que a mão é uma pipa e passeiem pelo céu imaginário."
+    },
+    {
+      "id": 10,
+      "arte": "music",
+      "titulo": "Um som, uma pausa",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Cantarole um trechinho conhecido ou faça apenas os gestos. Pare e dê espaço para a criança continuar, mudar ou encerrar.",
+      "convite": "Toquem na nota",
+      "longe_da_tela": "Escolham uma música e façam uma pausa no meio de um gesto."
+    },
+    {
+      "id": 11,
+      "arte": "meal",
+      "titulo": "Antes e depois",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "faixas": [
+        "2_a_3",
+        "4_a_5"
+      ],
+      "para_o_adulto": "Mostre a sequência das duas figuras. Conte uma pequena história, por exemplo, “primeiro o lanche, depois o livro”. Invertam se quiserem.",
+      "convite": "Troquem a ordem",
+      "longe_da_tela": "Escolham duas coisas para fazer agora. Contem qual vem primeiro e qual vem depois."
+    }
+  ]
+}

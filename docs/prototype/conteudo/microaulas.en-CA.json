@@ -1,0 +1,167 @@
+{
+  "versao": 1,
+  "locale": "en-CA",
+  "status": "prototipo",
+  "itens": [
+    {
+      "id": 0,
+      "arte": "bloom",
+      "titulo": "Follow their curiosity",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Watch for a moment. What is your child exploring right now?",
+        "Move close without interrupting. If they spin a wheel, try spinning another one.",
+        "Make a short comment like “it spins!”. Leave space for them to continue in their own way."
+      ],
+      "tarefa": "Join in a game my child has chosen."
+    },
+    {
+      "id": 1,
+      "arte": "bubbles",
+      "titulo": "Give them time",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Choose something your child likes doing with you.",
+        "At a natural break, stay nearby in silence. Try not to repeat the question.",
+        "You may notice a gesture, a change of expression or no movement. Go at your child’s pace."
+      ],
+      "tarefa": "Leave a pause in a conversation today."
+    },
+    {
+      "id": 2,
+      "arte": "book",
+      "titulo": "Read it your way",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Let your child choose the page, even if it is the last one.",
+        "Comment on a detail that caught their attention without asking them to repeat it.",
+        "Going back to the same page or closing the book can be part of reading together."
+      ],
+      "tarefa": "Explore one page together."
+    },
+    {
+      "id": 3,
+      "arte": "ball",
+      "titulo": "Two real choices",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Find two things you can offer right now.",
+        "Show both items and name them. Give your child time without insisting.",
+        "If you notice a choice, offer that object to check. Accept a refusal too."
+      ],
+      "tarefa": "Offer two choices at playtime."
+    },
+    {
+      "id": 4,
+      "arte": "blocks",
+      "titulo": "Taking turns",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Pick a simple action like tapping the table with your fingers.",
+        "Do it once and say “your turn”. Pause.",
+        "If your child invents a different action, try copying it. They might prefer to watch."
+      ],
+      "tarefa": "Take turns with a gesture."
+    },
+    {
+      "id": 5,
+      "arte": "fox",
+      "titulo": "Copy an idea",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Notice a sound or movement your child is already making.",
+        "Try something similar beside them without asking for eye contact.",
+        "If they change their movement, you can change too. Stop if they move away."
+      ],
+      "tarefa": "Join in a spontaneous movement."
+    },
+    {
+      "id": 6,
+      "arte": "music",
+      "titulo": "A song with space",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Pick a familiar song or a series of gestures.",
+        "Pause for a moment before a familiar part.",
+        "If your child joins in, follow along. If they prefer listening, continue without pressure."
+      ],
+      "tarefa": "Try a pause in a song."
+    },
+    {
+      "id": 7,
+      "arte": "joy",
+      "titulo": "Describe a moment",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Pick a small moment, like opening a window.",
+        "Describe what is happening in a few words. “Here comes the sun!”",
+        "Give your child room to show what else they noticed. You can simply watch."
+      ],
+      "tarefa": "Describe an everyday moment in a few words."
+    },
+    {
+      "id": 8,
+      "arte": "rain",
+      "titulo": "A break is a choice too",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Notice if your child turns away, pushes an object aside or wants to leave.",
+        "Pause the activity and make space. You might say “let’s stop”.",
+        "Let your child suggest what comes next, now or another day."
+      ],
+      "tarefa": "Welcome a break without asking for another turn."
+    },
+    {
+      "id": 9,
+      "arte": "kite",
+      "titulo": "Preview a change",
+      "revisao": {
+        "profissional": null,
+        "pessoa_autista": null,
+        "data": null
+      },
+      "passos": [
+        "Pick a familiar change, like putting a book away before heading out.",
+        "Show what comes next. “Let’s close the book and get our shoes.”",
+        "Give them time to finish. If the plan changes, explain what will happen instead."
+      ],
+      "tarefa": "Preview the next part of a routine."
+    }
+  ]
+}

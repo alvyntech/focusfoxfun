@@ -1,0 +1,30 @@
+@keyframes rise{from{opacity:0;transform:translateY(9px)}}
+@keyframes openSheet{from{opacity:0;transform:translateY(22px) scale(.985)}}
+@keyframes lift{0%{transform:translate(-42px,44px) rotate(-12deg)}55%{transform:translate(5px,-3px) rotate(5deg)}85%{transform:rotate(-2deg)}}
+@keyframes trace{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}
+@keyframes wink{0%,88%,100%{transform:scaleY(1)}93%{transform:scaleY(.09)}}
+@keyframes wag{35%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes sprout{0%{transform:scale(.7);opacity:0}75%{transform:scale(1.04)}}
+@keyframes sun{0%,100%{transform:scale(1)}50%{transform:scale(.68) rotate(18deg)}}
+@keyframes drift{from{transform:translateX(-14px)}}
+@keyframes pop{from{transform:scale(1);opacity:1}to{transform:scale(1.13);opacity:0}}
+@keyframes tap{from{transform:translateY(4px) scale(.9)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .greeting .hello,.homegrid>*,article,.portrait>.pic,.script,.playfield,.drift .pic{animation:rise .35s var(--ease) both}
+ .homegrid>:nth-child(2){animation-delay:70ms}.homegrid>:nth-child(3){animation-delay:125ms}
+ dialog[open]{animation:openSheet .24s var(--ease)}
+ .park .sky-kite{animation:lift 1.75s var(--ease) both;transform-origin:0 -15px}
+ .park .thread{stroke-dasharray:320;animation:trace .82s ease both}
+ .park .eyes{transform-box:fill-box;transform-origin:center;animation:wink 1.6s ease 2}
+ .park .f-tail,.park .ear,.park .foxhead{animation:wag 2.1s ease-in-out 2}
+ .park .ear{animation-duration:1.4s}
+ .park .lights path{transform-box:fill-box;transform-origin:center;animation: sun 1.5s ease-in-out 2}
+ .clouds{animation:drift 4s ease-out both}
+ .sprig{transform-box:fill-box;transform-origin:center bottom;animation:sprout .8s .2s var(--ease) both}
+ .steps .past:last-child,.steps .past:has(+i:not(.past)){transform-origin:left;animation:grow .32s var(--ease)}
+ .soap.burst{animation:pop .18s ease-out both}
+ .toy.touched:not(.toy3,.toy9),.choose[aria-pressed=true],.tower i:last-child{animation:tap .23s var(--ease)}
+}
+[data-motion=off] *,[data-motion=off] *::after,[data-motion=off] *::before{animation:none!important;transition:none!important;scale:none!important}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scale:none!important}}
