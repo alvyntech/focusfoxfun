@@ -35,7 +35,7 @@ Trocar uma não muda as outras. O que a família escreveu nunca é traduzido.
 
 ## Acrescentar textos
 
-Cada funcionalidade mexe só no próprio arquivo, para que trabalhos em paralelo não se cruzem. Os arquivos das telas previstas já existem, com os textos do protótipo. Alguns ainda não são usados: ajuste ou tire o que não servir quando fizer a tela.
+Cada funcionalidade mexe só no próprio arquivo, para que trabalhos em paralelo não se cruzem.
 
 1. Escreva em `pt-BR/<funcionalidade>.ts`, `en-CA/` e `fr-CA/`. Faltando uma chave, o projeto não compila.
 2. Só para um arquivo novo: use o nome do arquivo no `export` e acrescente a linha, em ordem alfabética, no `index.ts` das três pastas.
@@ -43,7 +43,6 @@ Cada funcionalidade mexe só no próprio arquivo, para que trabalhos em paralelo
 
 - `comum.ts` tem as palavras que várias telas repetem, como Salvar e Cancelar. Para mudar uma, veja quem usa.
 - Texto com número ou nome é uma função, com o plural dentro: `dias: (n: number) => (n === 1 ? '1 dia' : n + ' dias')`.
-- `emBreve` é o aviso das telas provisórias. Tire a chave dos três idiomas quando a tela ficar pronta.
 - As palavras são as do [glossário](../../docs/GLOSSARY.md).
 
 Os textos que só o piloto usa ficam em `piloto/`, um arquivo por idioma, fora de `Textos`. Assim eles não vão no pacote público.
