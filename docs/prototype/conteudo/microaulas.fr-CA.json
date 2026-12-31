@@ -17,7 +17,7 @@
         "Approchez-vous sans interrompre le jeu. Si votre enfant fait tourner une roue, essayez avec une autre.",
         "Dites quelques mots comme « ça tourne ! ». Laissez votre enfant poursuivre le jeu à sa façon."
       ],
-      "tarefa": "Participer à un jeu choisi par mon enfant."
+      "ideia": "Participer à un jeu choisi par mon enfant."
     },
     {
       "id": 1,
@@ -33,7 +33,7 @@
         "À une pause naturelle, restez près de votre enfant en silence. Évitez de répéter la question.",
         "Il peut y avoir un geste, une expression ou rien du tout. Suivez le rythme de votre enfant."
       ],
-      "tarefa": "Laisser une pause dans une conversation aujourd’hui."
+      "ideia": "Laisser une pause dans une conversation aujourd’hui."
     },
     {
       "id": 2,
@@ -49,7 +49,7 @@
         "Commentez un détail qui l’intéresse sans demander de le répéter.",
         "Revenir à la même page ou fermer le livre fait aussi partie de la lecture."
       ],
-      "tarefa": "Explorer une page ensemble."
+      "ideia": "Explorer une page ensemble."
     },
     {
       "id": 3,
@@ -65,7 +65,7 @@
         "Montrez les deux et nommez-les. Attendez sans insister.",
         "Si vous remarquez un choix, proposez l’objet pour vérifier. Acceptez aussi un refus."
       ],
-      "tarefa": "Proposer deux choix pendant le jeu."
+      "ideia": "Proposer deux choix pendant le jeu."
     },
     {
       "id": 4,
@@ -81,7 +81,7 @@
         "Faites le geste une fois et dites « à ton tour ». Attendez.",
         "Si votre enfant invente un autre geste, essayez de l’imiter. Regarder est aussi un choix."
       ],
-      "tarefa": "Faire un geste à tour de rôle."
+      "ideia": "Faire un geste à tour de rôle."
     },
     {
       "id": 5,
@@ -97,7 +97,7 @@
         "Faites quelque chose de semblable à côté, sans demander un contact visuel.",
         "Si le geste change, vous pouvez changer aussi. Arrêtez si votre enfant s’éloigne."
       ],
-      "tarefa": "Accompagner un mouvement spontané."
+      "ideia": "Accompagner un mouvement spontané."
     },
     {
       "id": 6,
@@ -113,7 +113,7 @@
         "Arrêtez-vous un instant avant un passage familier.",
         "Si votre enfant participe, suivez son idée. Si votre enfant préfère écouter, continuez sans pression."
       ],
-      "tarefa": "Faire une pause dans une chanson."
+      "ideia": "Faire une pause dans une chanson."
     },
     {
       "id": 7,
@@ -129,7 +129,7 @@
         "Décrivez ce qui se passe en quelques mots. « Voilà le soleil ! »",
         "Laissez votre enfant montrer ce qu’il remarque. Vous pouvez aussi simplement observer."
       ],
-      "tarefa": "Décrire un moment du quotidien en quelques mots."
+      "ideia": "Décrire un moment du quotidien en quelques mots."
     },
     {
       "id": 8,
@@ -145,7 +145,7 @@
         "Arrêtez le jeu et laissez de l’espace. Vous pouvez dire « on arrête ».",
         "Laissez votre enfant choisir la suite, maintenant ou un autre jour."
       ],
-      "tarefa": "Respecter une pause sans demander un autre tour."
+      "ideia": "Respecter une pause sans demander un autre tour."
     },
     {
       "id": 9,
@@ -161,7 +161,7 @@
         "Montrez la suite. « On ferme le livre et on prend nos souliers. »",
         "Laissez le temps de finir. Si le plan change, expliquez la nouvelle suite."
       ],
-      "tarefa": "Annoncer la prochaine étape d’une routine."
+      "ideia": "Annoncer la prochaine étape d’une routine."
     }
   ]
 }

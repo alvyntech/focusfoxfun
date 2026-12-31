@@ -21,8 +21,8 @@ function settings(){
 }
 function safety(){
  return `<div class="narrow stack"><div class="card stack">${pic('fox',82)}<h2>${t('safetyTitle')}</h2><p>${t('safetyCopy')}</p>${note(t('info'),'info')}</div>
- <div class="card stack"><h2>${t('emergency')}</h2><div class="pair">${['ont','br'].map((region,i)=>`<div class="call">${t(region)}<h2>${t('call')} ${i?'192 · SAMU':'911'}</h2></div>`).join('')}</div><p>${t('elsewhere')}</p><p>${t('nonurgent')}</p></div>
- <div class="card stack"><h3>${t('sources')}</h3><small>${t('sourcesHint')}</small>${[[t('development'),'www.ontario.ca/page/early-child-development'],['Ontario · 911','www.ontario.ca/page/emergency-rooms'],['Health811','www.ontario.ca/page/your-health?lang=en'],['SAMU 192','www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192']].map(([k,u])=>`<a href="https://${u}" target="_blank" rel="noopener noreferrer">${k} ↗</a>`).join('')}</div></div>`
+ <div class="card stack"><h2>${t('emergency')}</h2><small>${t('region')}</small><div class="actions">${['ont','other'].map(r=>chip('region:'+r,t(r),region===r)).join('')}</div>${region==='ont'?`<div class="call">${t('ont')}<h2>${t('call')} 911</h2></div><p>${t('nonurgent')}</p>`:`<p>${t('elsewhere')}</p>`}</div>
+ ${region==='ont'?`<div class="card stack"><h3>${t('sources')}</h3><small>${t('sourcesHint')}</small>${[[t('development'),'www.ontario.ca/page/early-child-development'],['Ontario · 911','www.ontario.ca/page/emergency-rooms'],['Health811','www.ontario.ca/page/your-health?lang=en']].map(([k,u])=>`<a href="https://${u}" target="_blank" rel="noopener noreferrer">${k} ↗</a>`).join('')}</div>`:''}</div>`
 }
 function catalog(){
  return `<div class="stack"><div class="line"><div><h2>${t('pickGroup')}</h2><p>${t('pickHelp')}</p></div>${btn('mix',ic('shuffle')+t('mix'),'textbtn')}</div>
@@ -35,8 +35,8 @@ function library(){
 function reader(){
  const l=lessons()[lesson]
  return `<div class="reader stack"><div class="line">${iconBtn(page?'prev':'go:aulas','arrow-left',t('back'))}${pill(t('forAdult')+' · 3 min','','book-open')}${iconBtn('go:aulas','x',t('close'))}</div>
- <article class="card stack">${dots(page,4)}<div class="portrait">${page===3?storybook():pic(l.arte,128)}</div><small>${page===3?t('task'):t('step')+' '+(page+1)+' / 3'}</small>
- <h1>${page===3?t('try'):l.titulo}</h1><p>${l.passos[page]||l.tarefa}</p>
+ <article class="card stack">${dots(page,4)}<div class="portrait">${page===3?storybook():pic(l.arte,128)}</div><small>${page===3?t('optional'):t('step')+' '+(page+1)+' / 3'}</small>
+ <h1>${page===3?t('try'):l.titulo}</h1><p>${l.passos[page]||l.ideia}</p>
  ${page===3?btn('will',ic('heart')+t('will'),'primary')+btn('readOnly',t('readOnly'),'textbtn'):arrow('next','next','primary')}</article><small>${t('exampleText')}</small></div>`
 }
 function session(){
@@ -63,8 +63,7 @@ function playfield(i){
 }
 function farewell(){
  const a=acts()[game.done.at(-1)??game.ids[game.at]]
- return `<div class="reader stack"><div class="finalsky">${scene()}</div><h1>${t('away')}</h1><p>${t('offNote')}</p><div class="card stack"><h3>${t('offIdea')}</h3><p>${a.longe_da_tela}</p></div><b>${t('how')}</b>
- <div class="actions">${['easy','medium','hard'].map(k=>chip('rate:'+k,t(k),game.rating===k)).join('')}</div>${btn('return',ic('house')+t('return'),'primary')}</div>`
+ return `<div class="reader stack"><div class="finalsky">${scene()}</div><h1>${t('away')}</h1><p>${t('offNote')}</p><div class="card stack"><h3>${t('offIdea')}</h3><p>${a.longe_da_tela}</p></div>${btn('return',ic('house')+t('return'),'primary')}</div>`
 }
 function quick(){
  return `<div class="quick card"><div class="sectionhead"><h2>${t(route==='hoje'?'quick':'record')}</h2>${route==='hoje'?arrow('go:diario','journalLink'):''}</div>
@@ -87,11 +86,11 @@ function editLog(){
 }
 function summary(l=pdfLang){
  const range=e=>e.date>=day(-13)&&e.date<=day()
- const logs=ordered().filter(range),ss=p.sessions.filter(range)
- const qs=p.questions.trim().split('\n').map(s=>s.trim()).filter(Boolean)
+ const logs=ordered().filter(range)
+ const qs=p.questions.map(q=>q.text.trim()).filter(Boolean)
  const count=topics.map((_,id)=>topic(id,l)+' ('+logs.filter(e=>e.id===id).length+')')
- const secs=[[t('counts',l),[count.slice(0,3).join('   ·   '),count.slice(3).join('   ·   '),...(eligible()?[t('sessionCount',l)+' ('+ss.length+')   ·   '+t('played',l)+' ('+ss.reduce((n,s)=>n+s.done.length,0)+')']:[])]],
- [t('question',l),qs.length?qs:[t('noq',l)]],
+ const secs=[[t('question',l),qs.length?qs:[t('noq',l)]],
+ [t('counts',l),[count.slice(0,3).join('   ·   '),count.slice(3).join('   ·   ')]],
  [t('logList',l),logs.length?logs.map(e=>[format(e.date,l,{day:'numeric',month:'short'}),e.time,topic(e.id,l),details(e,l)].filter(Boolean).join('   ·   ')):[t('logEmpty',l)]]]
  return {l,title:t('report',l),sub:[p.nick,t(ages[p.age],l),format(day(-13),l)+' — '+format(day(),l)].filter(Boolean).join('   ·   '),secs}
 }
@@ -101,7 +100,11 @@ function preview(){
  return `<div class="actions">${btn('pdf',ic(layout.printOnly?'printer':'download',18)+t(layout.printOnly?'print':'pdf'),'primary')}${iconBtn('zoom','zoom-in',t('zoom'),'bubble')}</div>
  ${layout.cut?note(t('cut')):''}${layout.printOnly?note(t('printPDF')):''}${paperSVG(layout)}${btn('text',ic('file-down')+t('text'),'textbtn')}`
 }
+function questionList(){
+ return `<div class="stack questions"><b>${t('question')}</b><small>${t('ask')}</small>${p.questions.map(q=>`<div class="ask"><textarea rows="2" name="question" data-uid="${q.uid}" maxlength="300" aria-label="${t('question')}">${esc(q.text)}</textarea>${iconBtn('dropq:'+q.uid,'trash-2',t('eraseQuestion'))}</div>`).join('')}
+ <form class="stack" data-form="question">${field(t('newQuestion'),`<textarea rows="2" name="text" placeholder="${t('askExample')}" maxlength="300" required></textarea>`)}${submit(t('addQuestion'),'plus','secondary')}</form></div>`
+}
 function report(){
- return `<div class="split"><div class="card stack"><h2>${t('report')}</h2><p>${t('period')} · ${format(day(-13))} – ${format(day())}</p>${field(t('question'),`<textarea rows="6" name="questions" placeholder="${t('askExample')}" maxlength="2000">${esc(p.questions)}</textarea>`,t('ask'))}${field(t('reportlang'),select('pdfLang',languages.map((a,i)=>[i,a]),pdfLang),t('qHint'))}${note(t('historyOnly'))}</div>
+ return `<div class="split"><div class="card stack"><h2>${t('report')}</h2><p>${t('period')} · ${format(day(-13))} – ${format(day())}</p>${questionList()}${field(t('reportlang'),select('pdfLang',languages.map((a,i)=>[i,a]),pdfLang),t('qHint'))}${note(t('historyOnly'))}</div>
  <div class="card stack" id="report">${preview()}</div></div>`
 }

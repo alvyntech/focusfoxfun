@@ -25,19 +25,18 @@ function pageLayout(r){
  add(40,51,20,r.title,true)
  add(40,75,11.5,r.sub);rule(92)
  let room=Math.floor((766-105-r.secs.length*36)/15)
- let desired=r.secs.map(([,xs])=>xs.reduce((z,t)=>z+fitText(t,3).length,0))
- let budgets=desired.map(()=>1)
- for(let i=0;room>budgets.reduce((a,b)=>a+b,0)&&i<100;i++){
-  const a=i%budgets.length
-  if(budgets[a]<desired[a])budgets[a]++
- }
+ // Perguntas primeiro, em até meia página. Depois as contagens e, no que sobrar, os registros mais recentes.
+ const most=[5,3,3]
+ let desired=r.secs.map(([,xs],i)=>xs.reduce((z,t)=>z+fitText(t,most[i]).length,0))
+ let budgets=[Math.min(desired[0],Math.floor(room/2)),desired[1]]
+ budgets.push(Math.max(1,Math.min(desired[2],room-budgets[0]-budgets[1])))
  let y=111
  for(const [i,[h,xs]] of r.secs.entries()){
   add(40,y+4,13,h,true)
   let remaining=budgets[i]
   y+=24
   for(let j=0;j<xs.length;j++){
-   const lines=fitText(xs[j],Math.max(1,Math.min(3,remaining-(j<xs.length-1?1:0))))
+   const lines=fitText(xs[j],Math.max(1,Math.min(most[i],remaining-(j<xs.length-1?1:0))))
    if(lines.at(-1)?.endsWith('…'))cut=true
    if(remaining===1&&j<xs.length-1){
     add(42,y,10.5,'+ '+(xs.length-j)+' '+t('moreItems',r.l));y+=15;cut=true;break

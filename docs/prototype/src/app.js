@@ -24,12 +24,12 @@ const sample=()=>{
  ['Esperamos o ônibus.','We waited for the bus.','On a attendu le bus.']]
  return {nick:'Lia',age:1,logs:[[4,0,'10:15',[0],0],[1,-1,'12:30',[1,2],1],[0,-1,'07:30',[2]],[2,-2,'09:10',[0,1]],[3,-4,'16:00',[0,2],2],[0,-7,'20:00',[0]],[4,-9,'11:40',[1]],[2,-15,'13:00',[1,0]]].map(([id,n,time,picks,note],i)=>({uid:i+1,id,date:day(n),time,picks,note:notes[note]?.[lang]||''})),
  sessions:[-2,-5,-10].map((n,i)=>({date:day(n),ids:[i,i+1,i+2],done:[i,i+1,i+2],skips:[]})),
- read:[3],task:null,attempts:[],questions:['Quem pode orientar a família enquanto esperamos?\nO que vale anotar até a próxima consulta?','Who can support our family while we wait?\nWhat should we note before our next visit?','Qui peut nous accompagner pendant l’attente ?\nQue peut-on noter avant le prochain rendez-vous ?'][lang]}
+ read:[3],idea:null,questions:['Quem pode orientar a família enquanto esperamos?\nO que vale anotar até a próxima consulta?','Who can support our family while we wait?\nWhat should we note before our next visit?','Qui peut nous accompagner pendant l’attente ?\nQue peut-on noter avant le prochain rendez-vous ?'][lang].split('\n').map((text,uid)=>({uid,text}))}
 }
-const blank=()=>({age:null,nick:'',logs:[],sessions:[],read:[],task:null,attempts:[],questions:''})
+const blank=()=>({age:null,nick:'',logs:[],sessions:[],read:[],idea:null,questions:[]})
 const startEmpty=location.hash==='#novo'||location.pathname.endsWith('onboarding.html')
 let p=startEmpty?blank():sample(),step=0,draft={}, route='',filter=-1, lesson=0, page=0, pick=[0,1,2], game=null, response=0, editor, timer
-let theme='auto',sound=false,motion=true,big=false
+let theme='auto',region='ont',sound=false,motion=true,big=false
 let compare=params.has('variant'),variant=Math.max('ABC'.indexOf(params.get('variant')),0)
 const media=matchMedia('(prefers-color-scheme: dark)'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function skin(){
@@ -39,7 +39,7 @@ function skin(){
  d.dataset.big=big?'yes':'no';d.lang=langs[lang]
 }
 const eligible=()=>p.age===1||p.age===2
-const acts=()=>content.atividades[lang],lessons=()=>content.microaulas[lang]
+const acts=()=>content.brincadeiras[lang],lessons=()=>content.microaulas[lang]
 const daily=()=>lessons().find(l=>!p.read.includes(l.id))||lessons()[0]
 const name=()=>esc(p.nick)||t('child')
 const logo=()=>`<div class="logo ${brand.length>8?'wide':''}"><img src="${assets.logo}" alt="">${brand}</div>`
@@ -101,7 +101,7 @@ function home(){
  <p>${first?t(done?'another':'intro'):t('outline')}</p>
  <div class="actions">${first?btn('start',ic('play',18)+t('start'),'primary')+btn('go:juntos',ic('shuffle',17)+t('change'),'textbtn'):arrow('lesson:'+l.id,'watch','primary')}</div></div></div>`
  const lil=`<div class="lessonCard card">${storybook()}<div>${pill(first?t('daily'):t('juntos'),'',first?'book-open':'blocks')}<h2>${first?l.titulo:t('hero')}</h2><small>${ic('clock',15)} ${first?'3 min':t('time')}</small>${arrow(first?'lesson:'+l.id:'go:juntos',first?'watch':'pickAll')}</div></div>`
- const task=p.task?.date===day()?`<div class="card task"><div class="line">${pic('plant',50)}<div class="fill"><h3>${t('try')}</h3><p>${lessons()[p.task.id].tarefa}</p></div>${btn('did',ic('check',16)+t('did'),'secondary')}${iconBtn('removeTask','x',t('removeTask'))}</div></div>`:''
+ const idea=p.idea?.date===day()?`<div class="card idea"><div class="line">${pic('plant',50)}<div class="fill"><h3>${t('idea')}</h3><p>${lessons()[p.idea.id].ideia}</p></div>${btn('did',ic('check',16)+t('did'),'secondary')}${iconBtn('removeIdea','x',t('removeIdea'))}</div></div>`:''
  const opts=compare?`<div class="variants">${times(3,i=>chip('layout:'+i,'ABC'[i],i===variant))}${iconBtn('hideVariants','x',t('close'))}</div>`:''
- return `<div class="homegrid">${variant===2?quick()+hero:hero}${task}${variant!==2&&play?'<div class="duo">'+lil+quick()+'</div>':variant===2?(play?lil:''):quick()}${play?summaryBtn():note(t('underNote'),'heart')}<small class="foot">${t('safeDemo')}</small></div>${opts}`
+ return `<div class="homegrid">${variant===2?quick()+hero:hero}${idea}${variant!==2&&play?'<div class="duo">'+lil+quick()+'</div>':variant===2?(play?lil:''):quick()}${play?summaryBtn():note(t('underNote'),'heart')}<small class="foot">${t('safeDemo')}</small></div>${opts}`
 }

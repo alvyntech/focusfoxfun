@@ -17,7 +17,7 @@
         "Chegue perto sem interromper. Se ela gira uma roda, experimente girar outra.",
         "Faça um comentário curto, como “girou!”. Deixe espaço para ela continuar do jeito dela."
       ],
-      "tarefa": "Entrar em uma brincadeira escolhida pela criança."
+      "ideia": "Entrar em uma brincadeira escolhida pela criança."
     },
     {
       "id": 1,
@@ -33,7 +33,7 @@
         "Durante uma pausa natural, fique por perto em silêncio. Evite repetir a pergunta.",
         "Um gesto, uma expressão ou nenhum movimento são possíveis. Siga o ritmo da criança."
       ],
-      "tarefa": "Fazer uma pausa em uma conversa de hoje."
+      "ideia": "Fazer uma pausa em uma conversa de hoje."
     },
     {
       "id": 2,
@@ -49,7 +49,7 @@
         "Comente um detalhe que chamou a atenção dela, sem pedir que repita.",
         "Voltar à mesma página ou fechar o livro também faz parte da leitura."
       ],
-      "tarefa": "Explorar uma página juntos."
+      "ideia": "Explorar uma página juntos."
     },
     {
       "id": 3,
@@ -65,7 +65,7 @@
         "Mostre as duas e diga os nomes. Espere sem insistir.",
         "Se perceber uma escolha, confirme oferecendo o objeto. Aceite também a recusa."
       ],
-      "tarefa": "Oferecer duas opções na hora de brincar."
+      "ideia": "Oferecer duas opções na hora de brincar."
     },
     {
       "id": 4,
@@ -81,7 +81,7 @@
         "Faça uma vez e diga “sua vez”. Faça uma pausa.",
         "Se a criança inventar outra ação, tente imitá-la. Ela também pode preferir observar."
       ],
-      "tarefa": "Alternar um gesto com a criança."
+      "ideia": "Alternar um gesto com a criança."
     },
     {
       "id": 5,
@@ -97,7 +97,7 @@
         "Experimente fazer algo parecido ao lado dela, sem pedir contato visual.",
         "Se ela mudar o movimento, você pode mudar também. Pare se ela se afastar."
       ],
-      "tarefa": "Acompanhar um movimento espontâneo."
+      "ideia": "Acompanhar um movimento espontâneo."
     },
     {
       "id": 6,
@@ -113,7 +113,7 @@
         "Interrompa por um instante antes de uma parte conhecida.",
         "Se a criança participar, siga com ela. Se preferir ouvir, continue sem cobrar."
       ],
-      "tarefa": "Experimentar uma pausa em uma música."
+      "ideia": "Experimentar uma pausa em uma música."
     },
     {
       "id": 7,
@@ -129,7 +129,7 @@
         "Descreva o que está acontecendo com poucas palavras. “Entrou sol!”",
         "Deixe a criança mostrar o que mais notou. Vocês podem só observar."
       ],
-      "tarefa": "Comentar uma cena cotidiana em poucas palavras."
+      "ideia": "Comentar uma cena cotidiana em poucas palavras."
     },
     {
       "id": 8,
@@ -142,10 +142,10 @@
       },
       "passos": [
         "Observe se a criança vira o rosto, afasta um objeto ou quer sair.",
-        "Pare a atividade e dê espaço. Você pode dizer “vamos parar”.",
+        "Pare a brincadeira e dê espaço. Você pode dizer “vamos parar”.",
         "Deixe a próxima ideia partir da criança, agora ou em outro dia."
       ],
-      "tarefa": "Acolher uma pausa sem pedir mais uma rodada."
+      "ideia": "Acolher uma pausa sem pedir mais uma rodada."
     },
     {
       "id": 9,
@@ -161,7 +161,7 @@
         "Mostre o que vem depois. “Vamos fechar o livro e pegar os sapatos.”",
         "Dê tempo para terminar. Se o plano mudar, conte o novo combinado."
       ],
-      "tarefa": "Anunciar a próxima etapa de uma rotina."
+      "ideia": "Anunciar a próxima etapa de uma rotina."
     }
   ]
 }

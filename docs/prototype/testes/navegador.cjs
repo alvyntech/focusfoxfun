@@ -27,7 +27,7 @@ async function run(){
  }
  inspect('hoje')
  for(let i=0;i<5;i++){click('log:'+i);inspect('registro'+i);click('close')}
- for(const p of ['juntos','aulas','diario','resumo','ajustes','apoio','hoje']){click('go:'+p);inspect(p)}
+ for(const p of ['juntos','aulas','diario','resumo','ajustes','apoio','hoje']){click('go:'+p);inspect(p);if(p==='apoio'){click('region:other');inspect('outro lugar');click('region:ont')}}
  click('start');inspect('bolhas')
  if([...doc.querySelectorAll('#play button')].some(el=>el.offsetWidth<88||el.offsetHeight<88))issues.push('bolha')
  click('advance');inspect('torre');click('finish');inspect('fim');click('return')

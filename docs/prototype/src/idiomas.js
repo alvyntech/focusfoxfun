@@ -53,7 +53,7 @@ intro Três brincadeiras curtas para fazer em dupla, no ritmo de vocês.|Three s
 group 3 brincadeiras|3 activities|3 jeux
 time Cerca de 8 min|About 8 min|Environ 8 min
 start Começar agora|Start now|Commencer
-change Trocar atividades|Change activities|Changer les jeux
+change Trocar brincadeiras|Change activities|Changer les jeux
 forAdult Para o adulto|For grown-ups|Pour l’adulte
 daily Microaula do dia|Today’s mini lesson|Mini-leçon du jour
 watch Abrir microaula|Open mini lesson|Ouvrir la mini-leçon
@@ -65,8 +65,9 @@ prepare Para a próxima consulta|For your next appointment|Pour le prochain rend
 recent Registros dos últimos 14 dias e perguntas da família.|The past 14 days of entries and your family’s questions.|Les notes des 14 derniers jours et les questions de la famille.
 summaryLink Ver resumo|View summary|Voir le résumé
 try Para tentar hoje|Try this today|À essayer aujourd’hui
+idea Ideia de hoje|Today’s idea|L’idée du jour
 did Fizemos|We tried it|On a essayé
-removeTask Tirar de hoje|Remove for today|Retirer pour aujourd’hui
+removeIdea Tirar de hoje|Remove for today|Retirer pour aujourd’hui
 noTask Sem compromisso. Vocês podem parar quando quiserem.|No pressure. You can stop whenever you like.|Sans pression. Vous pouvez arrêter à tout moment.
 pickGroup Escolha três brincadeiras|Choose three activities|Choisissez trois jeux
 pickHelp Toque em uma escolha para liberar a vaga. A ordem dos toques define a sequência.|Tap a choice to remove it. The order you pick is the order you’ll play.|Touchez un choix pour le retirer. L’ordre de sélection donne l’ordre des jeux.
@@ -77,20 +78,16 @@ pause Fazer uma pausa|Take a break|Faire une pause
 paused Podemos esperar.|We can wait.|On peut attendre.
 resume Retomar|Resume|Reprendre
 finish Encerrar a sessão|End this session|Terminer la séance
-skip Pular atividade|Skip activity|Passer ce jeu
-advance Próxima atividade|Next activity|Jeu suivant
+skip Pular brincadeira|Skip activity|Passer ce jeu
+advance Próxima brincadeira|Next activity|Jeu suivant
 end Terminamos|All done|On a fini
-parents Para quem acompanha|For the grown-up|Pour l’adulte
+parents Para o adulto|For the grown-up|Pour l’adulte
 act Brincadeira|Activity|Jeu
 away Agora, longe da tela|Time to put the screen away|Place au jeu sans écran
-offIdea Uma ideia para continuar|An idea for later|Une idée pour la suite
+offIdea Uma ideia para depois|An idea for later|Une idée pour plus tard
 offNote A sessão acabou. Pode guardar o aparelho. A ideia abaixo é opcional.|This session is over. You can put the device away. Here’s an optional idea.|La séance est terminée. Vous pouvez ranger l’appareil. Voici une idée facultative.
 endInfo Vocês podem parar por aqui ou levar a brincadeira para fora da tela.|You can stop here or carry on away from the screen.|Vous pouvez arrêter ici ou continuer sans écran.
 return Voltar ao início|Back home|Retour à l’accueil
-how Como foi para vocês? (opcional)|How did it go for you? (optional)|Comment ça s’est passé ? (facultatif)
-easy Leve|Easy|Facile
-medium Mais ou menos|So-so|Ça dépend
-hard Difícil|Hard|Difficile
 another Vocês já fizeram uma sessão hoje. Tudo bem deixar para outro dia.|You’ve had a session today. It’s fine to leave this for another day.|Vous avez déjà fait une séance aujourd’hui. Vous pouvez la remettre à un autre jour.
 clear Limpar seleção|Clear selection|Effacer la sélection
 ball Bola|Ball|Balle
@@ -111,9 +108,9 @@ step Passo|Step|Étape
 read Uma ideia por vez. Escolha o que combina com o dia de vocês.|One idea at a time. Pick what fits your day.|Une idée à la fois. Choisissez ce qui vous convient aujourd’hui.
 readOnly Só li|Just read|J’ai lu
 will Vou tentar hoje|I’ll try today|Je vais essayer aujourd’hui
-tried Experimentamos hoje|We tried it today|On a essayé aujourd’hui
+ideaGone A ideia saiu da tela inicial.|The idea is off your home screen.|L’idée n’est plus sur l’écran d’accueil.
 viewed Lida|Read|Lue
-task Tarefa opcional|Optional activity|Activité facultative
+optional Opcional|Optional|Facultatif
 trial A ideia ficou na tela inicial.|The idea is on your home screen.|L’idée est sur l’écran d’accueil.
 exampleText Conteúdo de exemplo, ainda sem revisão profissional e de pessoas autistas.|Sample content, pending review by professionals and autistic people.|Exemple de contenu en attente d’une révision par des spécialistes et des personnes autistes.
 logtitle Anotar no diário|Add an entry|Ajouter une note
@@ -131,9 +128,10 @@ safetyTitle Quando procurar um profissional|When to seek professional help|Quand
 safetyCopy Se tiver dúvidas sobre a saúde ou o desenvolvimento da criança, fale com a equipe de saúde ou o pediatra. Não espere pelo fim da fila para tirar uma dúvida.|If you have questions about your child’s health or development, talk to a health care provider or paediatrician. You can ask while you wait for a service.|Pour toute question sur la santé ou le développement de votre enfant, parlez à votre équipe de soins ou au pédiatre, même en attendant un service.
 emergency Em uma emergência médica|In a medical emergency|En cas d’urgence médicale
 ont Ontário, Canadá|Ontario, Canada|Ontario, Canada
-br Brasil|Brazil|Brésil
+other Outro lugar|Somewhere else|Ailleurs
+region Contatos de ajuda|Help contacts|Contacts d’aide
 call Ligue|Call|Appelez le
-elsewhere Em outro local, use o número de emergência da sua região.|Elsewhere, use your local emergency number.|Ailleurs, utilisez le numéro d’urgence de votre région.
+elsewhere Use o número de emergência do lugar onde você está. Para dúvidas sem urgência, procure o serviço de saúde local.|Use the emergency number for where you are. For non-urgent questions, contact your local health service.|Utilisez le numéro d’urgence de l’endroit où vous êtes. Pour les questions non urgentes, communiquez avec le service de santé local.
 nonurgent Para dúvidas de saúde sem urgência em Ontário, ligue para o Health811, no 811.|For non-urgent health questions in Ontario, call Health811 at 811.|Pour des questions de santé non urgentes en Ontario, appelez Santé811 au 811.
 sources Fontes oficiais|Official sources|Sources officielles
 sourcesHint Consulta em 25/12/2026. Os links abrem na internet.|Checked December 25, 2026. Links open online.|Consultées le 25 décembre 2026. Les liens ouvrent un site Web.
@@ -144,7 +142,7 @@ wcopy Ideias de brincadeiras e um diário para a família enquanto vocês aguard
 create Personalizar|Personalize|Personnaliser
 sample Explorar exemplo|Explore the demo|Explorer la démo
 meet Quem está com você?|Who’s with you?|Qui est avec vous ?
-why A idade define quais experiências aparecem. O apelido fica só nesta aba.|Age determines which activities appear. The nickname stays in this tab.|L’âge détermine les activités proposées. Le surnom reste dans cet onglet.
+why A idade define quais experiências aparecem. O apelido fica só nesta aba.|Age determines which activities appear. The nickname stays in this tab.|L’âge détermine les jeux proposés. Le surnom reste dans cet onglet.
 comfort Do jeito de vocês.|Make it yours.|À votre façon.
 comfortCopy O som começa desligado. Você pode mudar tudo depois em Ajustes.|Sound starts off. Change these preferences in Settings at any time.|Le son est désactivé au départ. Vous pouvez tout modifier dans Réglages.
 enter Abrir o app|Open the app|Ouvrir l’appli
@@ -153,8 +151,8 @@ privacy Privacidade e dados|Privacy and data|Confidentialité et données
 memory As mudanças ficam em memória até você recarregar ou fechar esta aba. Nada é enviado. A exportação gera um arquivo legível. Guarde-o com cuidado.|Changes stay in memory until you reload or close this tab. Nothing is sent. Exports are readable files. Store them with care.|Les modifications restent en mémoire jusqu’à la fermeture ou au rechargement de l’onglet. Rien n’est envoyé. Les fichiers exportés sont lisibles. Gardez-les en lieu sûr.
 allData Exportar tudo em JSON|Export all data as JSON|Tout exporter en JSON
 wipe Apagar tudo|Delete everything|Tout supprimer
-confirm Apagar os dados desta sessão?|Delete this session’s data?|Supprimer les données de cette session ?
-confirmText O perfil, os registros, as perguntas e as atividades desta aba serão apagados. Os arquivos baixados não mudam.|This clears the profile, entries, questions and activities in this tab. Downloaded files stay as they are.|Le profil, les notes, les questions et les activités de cet onglet seront effacés. Les fichiers téléchargés ne changent pas.
+confirm Apagar os dados desta aba?|Delete the data in this tab?|Supprimer les données de cet onglet ?
+confirmText O perfil, os registros, as perguntas e as brincadeiras desta aba serão apagados. Os arquivos baixados não mudam.|This clears the profile, entries, questions and activities in this tab. Downloaded files stay as they are.|Le profil, les notes, les questions et les jeux de cet onglet seront effacés. Les fichiers téléchargés ne changent pas.
 last Confirmar exclusão|Confirm deletion|Confirmer la suppression
 final Apagar agora|Delete now|Supprimer maintenant
 warning Não é possível desfazer.|This cannot be undone.|Cette action est irréversible.
@@ -163,7 +161,11 @@ design Comparar telas iniciais|Compare home layouts|Comparer les accueils
 period Últimos 14 dias|Last 14 days|14 derniers jours
 report Resumo para a consulta|Appointment summary|Résumé pour le rendez-vous
 question Perguntas da família|Family questions|Questions de la famille
-ask Escreva uma pergunta por linha|Write one question per line|Écrivez une question par ligne
+ask Elas ficam aqui até você apagar.|They stay here until you delete them.|Elles restent ici jusqu’à ce que vous les supprimiez.
+newQuestion Nova pergunta|New question|Nouvelle question
+addQuestion Adicionar|Add|Ajouter
+eraseQuestion Apagar pergunta|Delete question|Supprimer la question
+questionGone Pergunta apagada.|Question deleted.|Question supprimée.
 askExample O que gostaria de perguntar ao pediatra?|What would you like to ask your paediatrician?|Que voulez-vous demander au pédiatre ?
 qHint As perguntas e notas ficam no idioma em que foram escritas.|Questions and notes stay in their original language.|Les questions et les notes gardent leur langue d’origine.
 reportlang Idioma do resumo|Summary language|Langue du résumé
@@ -178,8 +180,6 @@ moreItems outros itens no texto completo.|more items in the full text.|autres é
 source Anotações da família. Sem avaliação clínica.|Family notes. No clinical assessment.|Notes de la famille. Sans évaluation clinique.
 noq Nenhuma pergunta registrada.|No questions added.|Aucune question ajoutée.
 counts Registros por tema|Entries by topic|Notes par thème
-sessionCount Sessões Juntos encerradas|Together sessions ended|Séances Ensemble terminées
-played Brincadeiras feitas|Activities completed|Jeux réalisés
 logList Observações em ordem de data|Dated entries|Notes par date
 historyOnly As contagens mostram apenas o que a família registrou.|Counts reflect only what the family recorded.|Les nombres indiquent seulement ce que la famille a noté.
 member Perfil atualizado.|Profile updated.|Profil mis à jour.

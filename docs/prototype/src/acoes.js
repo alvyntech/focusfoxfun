@@ -19,7 +19,8 @@ function openProfile(){
 }
 function finish(){
  if(!game||route!=='sessao')return
- p.sessions.push(game);go('fim',true)
+ if(game.done.length)p.sessions.push(game)
+ go('fim',true)
 }
 function refresh(action){
  const y=scrollY
@@ -68,7 +69,7 @@ function handle(action,b){
   refresh(action);break
  case 'start':
   if(!eligible()||pick.length!==3)return go('juntos')
-  response=0;game={date:day(),ids:[...pick],at:0,done:[],skips:[],rating:null};return go('sessao')
+  response=0;game={date:day(),ids:[...pick],at:0,done:[],skips:[]};return go('sessao')
  case 'touch':case 'more':{
   if(!eligible()||!game||route!=='sessao')return
   const i=game.ids[game.at]
@@ -85,16 +86,21 @@ function handle(action,b){
   if(game.at===2)return finish()
   game.at++;response=0;draw(true);break
  case 'finish':return finish()
- case 'rate':game.rating=game.rating===k?null:k;refresh(action);break
  case 'return':game=null;return go('hoje',true)
  case 'lesson':lesson=n;page=0;return go('aula')
  case 'prev':case 'next':page+=a==='prev'?-1:1;draw(true);break
  case 'readOnly':case 'will':
   if(!p.read.includes(lesson))p.read.push(lesson)
-  if(a==='will'){p.task={date:day(),id:lesson};go('hoje',true);toast(t('trial'))}
+  if(a==='will'){p.idea={date:day(),id:lesson};go('hoje',true);toast(t('trial'))}
   else go('aulas',true)
   break
- case 'did':case 'removeTask':if(a==='did'){p.attempts.push(p.task);toast(t('tried'))}p.task=null;draw();break
+ case 'did':case 'removeIdea':p.idea=null;draw();toast(t('ideaGone'));break
+ case 'region':region=k;refresh(action);break
+ case 'dropq':{
+  const q=p.questions.find(x=>x.uid===n)
+  return show(t('eraseQuestion')+'?',`<div class="stack"><p>${esc(q.text)}</p>${btn('dropq2:'+n,t('erase'),'danger')}${btn('close',t('cancel'),'textbtn')}</div>`)
+ }
+ case 'dropq2':p.questions=p.questions.filter(x=>x.uid!==n);hide();draw();return toast(t('questionGone'))
  case 'log':editor={id:n,date:day(),time:new Date().toTimeString().slice(0,5),picks:[],note:''};return editLog()
  case 'edit':editor=structuredClone(p.logs.find(x=>x.uid===n));return editLog()
  case 'picklog':
@@ -107,13 +113,13 @@ function handle(action,b){
  case 'zoom':return show(t('preview'),paperSVG(pageLayout(summary())),true)
  case 'pdf':{const r=pageLayout(summary());return r.printOnly?window.print():download(makePDF(r),'pdf','application/pdf')}
  case 'text':return download(plainReport(summary()),'txt','text/plain;charset=utf-8')
- case 'export':return download(JSON.stringify({version:1,...p,age:t(ages[p.age]),settings:{lang:langs[lang],pdfLang:langs[pdfLang],theme,sound,motion,big},logs:p.logs.map(e=>({...e,topic:topic(e.id),details:details(e)})),activities:acts().map(a=>a.titulo),lessons:lessons().map(a=>a.titulo)},null,2),'json','application/json')
+ case 'export':return download(JSON.stringify({version:2,...p,idea:p.idea?.date===day()?p.idea:null,questions:p.questions.map(q=>q.text),age:t(ages[p.age]),settings:{region,lang:langs[lang],pdfLang:langs[pdfLang],theme,sound,motion,big},logs:p.logs.map(e=>({...e,topic:topic(e.id),details:details(e)})),plays:acts().map(a=>a.titulo),lessons:lessons().map(a=>a.titulo)},null,2),'json','application/json')
  case 'wipe':case 'wipe2':{
   const last=a==='wipe2'
   return show(t(last?'last':'confirm'),`<div class="stack"><p>${t(last?'warning':'confirmText')}</p>${btn(last?'eraseAll':'wipe2',t(last?'final':'next'),'danger')}${btn('close',t('cancel'),'secondary')}</div>`)
  }
  case 'eraseAll':
-  p=blank();sound=big=compare=false;motion=true;theme='auto';game=editor=null;pick=[0,1,2];lesson=page=response=variant=0;lang=pdfLang=0;$('#toast').hidden=true;return go('inicio',true)
+  p=blank();sound=big=compare=false;motion=true;theme='auto';region='ont';game=editor=null;pick=[0,1,2];lesson=page=response=variant=0;lang=pdfLang=0;$('#toast').hidden=true;return go('inicio',true)
  }
 }
 document.addEventListener('click',e=>{
@@ -123,7 +129,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  const el=e.target
  if(el.name==='nick')draft.nick=el.value.trim()
- if(el.name==='questions'){p.questions=el.value;$('#report').innerHTML=preview()}
+ if(el.name==='question'){p.questions.find(q=>q.uid===+el.dataset.uid).text=el.value;$('#report').innerHTML=preview()}
 })
 document.addEventListener('change',e=>{
  const el=e.target
@@ -132,6 +138,11 @@ document.addEventListener('change',e=>{
 })
 document.addEventListener('submit',e=>{
  e.preventDefault()
+ if(e.target.dataset.form==='question'){
+  const text=new FormData(e.target).get('text').trim()
+  if(text)p.questions.push({uid:Math.max(-1,...p.questions.map(q=>q.uid))+1,text})
+  draw();return $('[name=text]').focus()
+ }
  if(e.target.dataset.form!=='log')return
  Object.assign(editor,Object.fromEntries(new FormData(e.target)))
  if(editor.uid)p.logs=p.logs.map(x=>editor.uid===x.uid?editor:x)

@@ -13,7 +13,7 @@ const preamble=(title,css)=>`<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="${data('marca/mini.svg','image/svg+xml')}">
 <style>${fontcss(css)}</style></head>`
-const bundles=Object.fromEntries(['atividades','microaulas'].map(type=>[type,['pt-BR','en-CA','fr-CA'].map(l=>JSON.parse(read('conteudo/'+type+'.'+l+'.json')).itens)]))
+const bundles=Object.fromEntries(['brincadeiras','microaulas'].map(type=>[type,['pt-BR','en-CA','fr-CA'].map(l=>JSON.parse(read('conteudo/'+type+'.'+l+'.json')).itens)]))
 const js=files=>`<script>'use strict';(()=>{
 const assets=${JSON.stringify(assets)};
 const content=${JSON.stringify(files.includes('src/app.js')?bundles:{}).replaceAll('<','\\u003c')};

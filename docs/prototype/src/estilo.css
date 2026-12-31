@@ -371,3 +371,5 @@ aside{gap:42px}
  aside,.topmobile,.tabbar,.topbar,.split>:first-child,#report>:not(.paper),dialog,#toast{display:none!important}
  .paper{width:210mm;height:296mm;border:0}
 }
+
+.ask{display:flex;align-items:flex-start;gap:6px}.ask textarea{flex:1}

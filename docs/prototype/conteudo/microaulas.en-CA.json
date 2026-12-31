@@ -17,7 +17,7 @@
         "Move close without interrupting. If they spin a wheel, try spinning another one.",
         "Make a short comment like “it spins!”. Leave space for them to continue in their own way."
       ],
-      "tarefa": "Join in a game my child has chosen."
+      "ideia": "Join in a game my child has chosen."
     },
     {
       "id": 1,
@@ -33,7 +33,7 @@
         "At a natural break, stay nearby in silence. Try not to repeat the question.",
         "You may notice a gesture, a change of expression or no movement. Go at your child’s pace."
       ],
-      "tarefa": "Leave a pause in a conversation today."
+      "ideia": "Leave a pause in a conversation today."
     },
     {
       "id": 2,
@@ -49,7 +49,7 @@
         "Comment on a detail that caught their attention without asking them to repeat it.",
         "Going back to the same page or closing the book can be part of reading together."
       ],
-      "tarefa": "Explore one page together."
+      "ideia": "Explore one page together."
     },
     {
       "id": 3,
@@ -65,7 +65,7 @@
         "Show both items and name them. Give your child time without insisting.",
         "If you notice a choice, offer that object to check. Accept a refusal too."
       ],
-      "tarefa": "Offer two choices at playtime."
+      "ideia": "Offer two choices at playtime."
     },
     {
       "id": 4,
@@ -81,7 +81,7 @@
         "Do it once and say “your turn”. Pause.",
         "If your child invents a different action, try copying it. They might prefer to watch."
       ],
-      "tarefa": "Take turns with a gesture."
+      "ideia": "Take turns with a gesture."
     },
     {
       "id": 5,
@@ -97,7 +97,7 @@
         "Try something similar beside them without asking for eye contact.",
         "If they change their movement, you can change too. Stop if they move away."
       ],
-      "tarefa": "Join in a spontaneous movement."
+      "ideia": "Join in a spontaneous movement."
     },
     {
       "id": 6,
@@ -113,7 +113,7 @@
         "Pause for a moment before a familiar part.",
         "If your child joins in, follow along. If they prefer listening, continue without pressure."
       ],
-      "tarefa": "Try a pause in a song."
+      "ideia": "Try a pause in a song."
     },
     {
       "id": 7,
@@ -129,7 +129,7 @@
         "Describe what is happening in a few words. “Here comes the sun!”",
         "Give your child room to show what else they noticed. You can simply watch."
       ],
-      "tarefa": "Describe an everyday moment in a few words."
+      "ideia": "Describe an everyday moment in a few words."
     },
     {
       "id": 8,
@@ -145,7 +145,7 @@
         "Pause the activity and make space. You might say “let’s stop”.",
         "Let your child suggest what comes next, now or another day."
       ],
-      "tarefa": "Welcome a break without asking for another turn."
+      "ideia": "Welcome a break without asking for another turn."
     },
     {
       "id": 9,
@@ -161,7 +161,7 @@
         "Show what comes next. “Let’s close the book and get our shoes.”",
         "Give them time to finish. If the plan changes, explain what will happen instead."
       ],
-      "tarefa": "Preview the next part of a routine."
+      "ideia": "Preview the next part of a routine."
     }
   ]
 }
