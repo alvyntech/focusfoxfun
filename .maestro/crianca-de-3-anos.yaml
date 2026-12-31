@@ -1,0 +1,40 @@
+# Segundo caminho do PRD: faz uma brincadeira, pula outra, encerra, revê o diário e escolhe o idioma do resumo.
+appId: com.alvyntech.pipali
+name: Adulto e criança de 3 anos
+---
+- runFlow: { file: partes/comecar.yaml, env: { FAIXA: 2 a 3 anos } }
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Ver brincadeiras } }
+# Tira a primeira e põe outra no fim. “Uma torre a dois” passa a ser a primeira.
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: 'Bolhas no ar, 1 de 3' } }
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: 'Cadê a raposa\?' } }
+- scrollUntilVisible:
+    element: Começar agora
+    direction: UP
+- tapOn: Começar agora
+- assertVisible: Brincadeira 1 de 3
+- scrollUntilVisible:
+    element: Uma torre a dois
+- tapOn: Próxima brincadeira
+- assertVisible: Brincadeira 2 de 3
+- tapOn: Pular brincadeira
+- assertVisible: Brincadeira 3 de 3
+- tapOn: Encerrar a sessão
+- assertVisible: Agora, longe da tela
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Voltar ao início } }
+- assertVisible: Olá, família!
+- runFlow:
+    file: partes/anotar-momento-bom.yaml
+    env: { NOTA: Riu com a pipa }
+- runFlow:
+    file: partes/perguntar.yaml
+    env: { PERGUNTA: Quem pode nos orientar }
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: 'English \(Canada\)' } }
+# A folha muda de idioma, e o que a família escreveu continua como estava. A tela segue em português.
+- scrollUntilVisible:
+    element: Prévia
+- scrollUntilVisible:
+    element: .*Appointment summary.*
+- scrollUntilVisible:
+    element: .*Quem pode nos orientar.*
+- scrollUntilVisible:
+    element: .*Riu com a pipa.*

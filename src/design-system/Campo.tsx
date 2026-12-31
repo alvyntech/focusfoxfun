@@ -17,6 +17,8 @@ type Props = {
   ajuda?: string
   erro?: string
   variasLinhas?: boolean
+  /** Para os roteiros de .maestro/ acharem o campo. No iPhone, o nome dele é igual ao texto acima. */
+  testID?: string
   /** O resto do teclado: tipo, preenchimento automático, tecla de envio. */
   teclado?: Pick<
     TextInputProps,
@@ -40,6 +42,7 @@ export function Campo({
   ajuda,
   erro,
   variasLinhas = false,
+  testID,
   teclado,
 }: Props) {
   const cores = useCores()
@@ -56,6 +59,7 @@ export function Campo({
       <TextInput
         {...teclado}
         ref={ref}
+        testID={testID}
         // No Android, um accessibilityLabel no campo pode ser lido no lugar do que a pessoa escreveu.
         {...(Platform.OS === 'android'
           ? { accessibilityLabelledBy: idDoRotulo }
