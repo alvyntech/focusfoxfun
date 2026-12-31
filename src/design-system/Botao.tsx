@@ -5,6 +5,7 @@ import { Icone } from './Icone'
 import { Texto } from './Texto'
 import { ESPACO, RAIO, TOQUE_MINIMO, type Cor } from './tokens'
 import { useCores } from './useCores'
+import { useLetra } from './useLetra'
 
 type Aparencia = { fundo?: Cor; pressionado: Cor; texto: Cor; borda?: Cor }
 
@@ -48,6 +49,7 @@ export function Botao({
   dica,
 }: Props) {
   const cores = useCores()
+  const { grande } = useLetra()
   const parado = desativado || ocupado
   const { fundo, pressionado, texto, borda }: Aparencia = parado ? DESATIVADO : APARENCIAS[tipo]
 
@@ -65,6 +67,7 @@ export function Botao({
       onPress={aoTocar}
       style={({ pressed }) => [
         estilos.botao,
+        grande && estilos.emColuna,
         fundo && { backgroundColor: cores[fundo] },
         borda && { borderWidth: 1, borderColor: cores[borda] },
         pressed && { backgroundColor: cores[pressionado] },
@@ -92,5 +95,6 @@ const estilos = StyleSheet.create({
     paddingHorizontal: ESPACO.g,
     borderRadius: RAIO.botao,
   },
+  emColuna: { flexDirection: 'column', gap: ESPACO.pp },
   rotulo: { flexShrink: 1, textAlign: 'center' },
 })

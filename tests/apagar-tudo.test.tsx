@@ -7,6 +7,7 @@ import { conexaoDeTeste } from '@/data/banco/conexao-de-teste'
 import { migrar } from '@/data/banco/migrar'
 import { criarCopia } from '@/data/copia/copia'
 import { criarRepositorios } from '@/data/repositorios'
+import { nomeDaExportacao } from '@/domain/exportacao'
 import type { sistema as Sistema } from './apoio/react-native'
 import { achar, renderizar, textoDe, tocar, todos } from './apoio/renderizar'
 
@@ -41,6 +42,7 @@ const PREFERENCIAS = `${PASTA}/pipali.preferencias.json`
 const MARCA = `${PASTA}/pipali.apagando`
 const BOAS_VINDAS = 'Passo 1 de 3'
 const CACHE = `${CASA}/Library/Caches`
+const EXPORTACAO = `${CACHE}/exportacao/${nomeDaExportacao('2026-03-10', '15:30')}`
 
 vi.mock('@/features/copia/arquivos', () => ({ escolherArquivo }))
 vi.mock('@/data/copia/memoria', async () => {
@@ -268,7 +270,7 @@ async function appComDiario() {
   for (const caminho of [
     `${CACHE}/copias/pipali-2026-03-10.pipali`,
     `${CACHE}/Print/resumo.pdf`,
-    `${CACHE}/exportacao/pipali-2026-03-10.json`,
+    EXPORTACAO,
     `${CASA}/tmp/app-Inbox/antiga.pipali`,
     `${BANCO}-wal`,
   ]) {
@@ -316,12 +318,13 @@ it('explica, oferece a cópia antes e só apaga depois de dois toques', async ()
 
 it('em Ajustes, o toque só abre a tela', async () => {
   await appComDiario()
-  const antes = guardado()
   const { TelaAjustes } = await import('@/features/ajustes/TelaAjustes')
   const { default: Layout } = await import('../app/_layout')
   aparelho.Telas = TelaAjustes
   const ajustes = await renderizar(<Layout />)
   await ate(ajustes, 'Ver como apagar tudo')
+  // Só agora: ao abrir, o app já tira a exportação que ficou da vez anterior.
+  const antes = guardado()
   await tocar(ajustes, 'Pressable', 'Ver como apagar tudo')
   expect(router.navigate).toHaveBeenLastCalledWith('/apagar-tudo')
   expect(guardado()).toEqual(antes)
@@ -358,10 +361,7 @@ it.each([
   ['o banco não sair', () => aparelho.presos.add(BANCO)],
   ['o -wal não sair', () => aparelho.presos.add(`${BANCO}-wal`)],
   ['um PDF não sair', () => aparelho.presos.add(`${CACHE}/Print/resumo.pdf`)],
-  [
-    'uma exportação não sair',
-    () => aparelho.presos.add(`${CACHE}/exportacao/pipali-2026-03-10.json`),
-  ],
+  ['uma exportação não sair', () => aparelho.presos.add(EXPORTACAO)],
 ])('se %s, avisa que falta e termina ao tentar de novo', async (_, estragar) => {
   const app = await appComDiario()
   const antiga = chave()

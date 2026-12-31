@@ -23,7 +23,7 @@ A tela de falha usa a mesma rotina para tirar um diário que não abre ([ADR 000
 
 - A pasta do banco inteira, menos a marca: o banco, o `-journal`, o `-wal`, o `-shm` e `pipali.preferencias.json`, com o idioma, o tema, o movimento e o texto maior. Depois de cada abertura o app relê as preferências, e a tela volta ao padrão sem reiniciar.
 - O cache do app, para onde vão a cópia compartilhada, o resumo em PDF e a exportação em JSON. No iPhone, também a pasta `tmp`, para onde o sistema copia o arquivo escolhido em **Trazer uma cópia**.
-- O sistema também escreve nessas pastas temporárias e pode não deixar apagar o que é dele. Isso só conta como falha se sobrar um `.pipali`, um `.pdf` ou um `pipali….json`. A exportação legível ([#34](https://github.com/alvyntech/pipali/issues/34)) precisa usar um nome assim.
+- O sistema também escreve nessas pastas temporárias e pode não deixar apagar o que é dele. Isso só conta como falha se sobrar um `.pipali`, um `.pdf` ou um `pipali….json`. A exportação legível ([#34](https://github.com/alvyntech/pipali/issues/34)) usa um nome assim, e o de um arquivo novo também precisa seguir a regra.
 
 **Opções consideradas**
 

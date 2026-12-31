@@ -2,8 +2,6 @@ import type { Textos } from '..'
 
 export const ajustes: Textos['ajustes'] = {
   titulo: 'Réglages',
-  emBreve:
-    'C’est ici que vous modifierez aussi le son, le mouvement, le texte et le thème. Cette partie est encore en construction.',
   idioma: {
     titulo: 'Langue',
     pergunta: 'Langue de l’appli',
@@ -17,6 +15,7 @@ export const ajustes: Textos['ajustes'] = {
     animacoes: 'Animations',
     reduzidoNoAparelho: 'La réduction des animations est activée sur votre appareil.',
     textoMaior: 'Texte agrandi',
+    somaAoAparelho: 'Agrandit le texte au-delà du réglage de l’appareil.',
     tema: 'Thème',
     temas: {
       sistema: 'De l’appareil',

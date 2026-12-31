@@ -1,7 +1,5 @@
 export const ajustes = {
   titulo: 'Ajustes',
-  emBreve:
-    'Aqui você também vai mudar som, movimento, texto e tema. Esta parte ainda está em construção.',
   idioma: {
     titulo: 'Idioma',
     pergunta: 'Idioma do app',
@@ -15,6 +13,7 @@ export const ajustes = {
     animacoes: 'Animações',
     reduzidoNoAparelho: 'O aparelho está com movimento reduzido.',
     textoMaior: 'Texto maior',
+    somaAoAparelho: 'Aumenta a letra além do que o aparelho já usa.',
     tema: 'Tema',
     temas: {
       sistema: 'Do aparelho',

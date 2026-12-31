@@ -1,4 +1,6 @@
-// À parte de expo-arquivos.ts porque o vi.mock troca o arquivo, e não o nome do pacote.
-export const shareAsync = (): never => {
-  throw new Error('Só funciona no aparelho. Use vi.mock neste teste.')
-}
+// Troca o expo-sharing nos testes (veja vitest.config.mts).
+
+/** A folha do sistema, de mentira. Recebe o endereço do arquivo e termina quando ela fecha. */
+export const folha = { abrir: async (_uri: string, _opcoes?: object): Promise<void> => {} }
+
+export const shareAsync = (uri: string, opcoes?: object) => folha.abrir(uri, opcoes)

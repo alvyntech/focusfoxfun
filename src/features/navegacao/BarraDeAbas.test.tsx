@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 import { contraste } from '../../../tests/apoio/contraste'
 import { fundoDe } from '../../../tests/apoio/fundo'
+import { escolher } from '../../../tests/apoio/preferencias'
 import { Platform, sistema } from '../../../tests/apoio/react-native'
 import { margens } from '../../../tests/apoio/react-native-safe-area-context'
 import { achar, estiloDe, renderizar, textoDe, tocar, todos } from '../../../tests/apoio/renderizar'
@@ -15,6 +16,7 @@ const navigateToTab = vi.fn()
 const emit = vi.fn()
 
 beforeEach(() => {
+  escolher()
   vi.clearAllMocks()
   emit.mockReturnValue({ defaultPrevented: false })
   Object.assign(sistema, { modo: 'light', fontScale: 1, largura: 360 })
@@ -102,6 +104,13 @@ describe('letra grande e telas estreitas', () => {
     expect(todos(barra, 'Svg')).toHaveLength(0)
     const [abas] = todos(barra, 'View').filter((no) => no.props.accessibilityRole === 'tablist')
     expect(estiloDe(abas!)).toMatchObject({ flexWrap: 'wrap' })
+  })
+
+  it('o texto maior do app conta junto com a letra do aparelho', async () => {
+    Object.assign(sistema, { largura: 360, fontScale: 1.1 })
+    expect(todos(await abrir(0), 'Svg')).toHaveLength(5)
+    escolher({ textoMaior: true })
+    expect(todos(await abrir(0), 'Svg')).toHaveLength(0)
   })
 
   it('as margens laterais da tela contam', async () => {
