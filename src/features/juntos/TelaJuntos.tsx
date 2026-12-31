@@ -9,6 +9,7 @@ import { FalhaAoLer } from '@/features/banco/FalhaAoLer'
 import { useLeitura } from '@/features/banco/useLeitura'
 import { useTextos } from '@/features/idioma/useTextos'
 import { TelaDeAba } from '@/features/navegacao/TelaDeAba'
+import { SoComJuntos } from '@/features/perfil/SoComJuntos'
 import { Preparacao } from './Preparacao'
 
 const lerSessoes = async ({ sessoes }: Repositorios) => {
@@ -18,6 +19,14 @@ const lerSessoes = async ({ sessoes }: Repositorios) => {
 
 /** Onde o adulto prepara a sessão ou retoma a que ficou aberta. Só daqui uma sessão começa. */
 export function TelaJuntos() {
+  return (
+    <SoComJuntos>
+      <Juntos />
+    </SoComJuntos>
+  )
+}
+
+function Juntos() {
   const router = useRouter()
   const { juntos } = useTextos()
   const { dados, falhou, reler } = useLeitura(lerSessoes)

@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { FaixaEtaria } from '@/domain/faixa-etaria'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 import { contraste } from '../../../tests/apoio/contraste'
 import { fundoDe } from '../../../tests/apoio/fundo'
+import { ComPerfil } from '../../../tests/apoio/perfil'
 import { Platform, sistema } from '../../../tests/apoio/react-native'
 import { margens } from '../../../tests/apoio/react-native-safe-area-context'
 import { achar, estiloDe, renderizar, textoDe, tocar, todos } from '../../../tests/apoio/renderizar'
@@ -22,15 +24,17 @@ beforeEach(() => {
   Platform.OS = 'android'
 })
 
-function abrir(index: number) {
+function abrir(index: number, faixa: FaixaEtaria = '2_a_3') {
   const routes = ABAS.map(({ rota }) => ({ key: `chave-${rota}`, name: rota }))
   return renderizar(
     <PreferenciasProvider>
-      <BarraDeAbas
-        state={{ index, routes }}
-        emitter={{ emit } as never}
-        navigateToTab={navigateToTab}
-      />
+      <ComPerfil perfil={{ apelido: null, faixa }}>
+        <BarraDeAbas
+          state={{ index, routes }}
+          emitter={{ emit } as never}
+          navigateToTab={navigateToTab}
+        />
+      </ComPerfil>
     </PreferenciasProvider>,
   )
 }
@@ -64,6 +68,21 @@ it('no iPhone, o rótulo diz a posição, porque o papel de aba não é anunciad
   const aba = achar(await abrir(3), 'Pressable', 'Diário, aba 4 de 5')
   expect(aba.props.accessibilityRole).toBe('button')
   expect(aba.props.accessibilityState).toEqual({ selected: true })
+})
+
+describe('abaixo de 2 anos', () => {
+  it('Juntos sai da barra, e as outras abas continuam certas', async () => {
+    const barra = await abrir(3, 'abaixo_de_2')
+    expect(todos(barra, 'Pressable').map(textoDe)).toEqual(NOMES.filter((n) => n !== 'Juntos'))
+    expect(achar(barra, 'Pressable', 'Diário').props.accessibilityState).toEqual({ selected: true })
+    await tocar(barra, 'Pressable', 'Microaulas')
+    expect(navigateToTab).toHaveBeenCalledExactlyOnceWith('chave-microaulas')
+  })
+
+  it('no iPhone, a conta das abas não inclui Juntos', async () => {
+    Platform.OS = 'ios'
+    achar(await abrir(3, 'abaixo_de_2'), 'Pressable', 'Diário, aba 3 de 4')
+  })
 })
 
 it('tocar em outra aba leva até ela, e tocar na atual não', async () => {

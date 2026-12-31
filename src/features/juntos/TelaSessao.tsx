@@ -1,12 +1,14 @@
-import { Stack, useFocusEffect, useRouter } from 'expo-router'
-import { useCallback, useState } from 'react'
+import { Stack } from 'expo-router'
+import { useState } from 'react'
 
 import type { Repositorios } from '@/data/repositorios'
 import { brincadeiraDaIdeia, type Etapa } from '@/domain/sessao'
 import { FalhaAoLer } from '@/features/banco/FalhaAoLer'
 import { useLeitura } from '@/features/banco/useLeitura'
 import { useTextos } from '@/features/idioma/useTextos'
+import { IrPara } from '@/features/navegacao/IrPara'
 import { TelaEmpilhada } from '@/features/navegacao/TelaEmpilhada'
+import { SoComJuntos } from '@/features/perfil/SoComJuntos'
 import { BrincadeiraDaVez } from './BrincadeiraDaVez'
 import { FimDaSessao } from './FimDaSessao'
 
@@ -17,6 +19,14 @@ const lerAberta = ({ sessoes }: Repositorios) => sessoes.emAndamento()
  * não há o que mostrar, e quem chega por link vai para a preparação.
  */
 export function TelaSessao() {
+  return (
+    <SoComJuntos>
+      <Sessao />
+    </SoComJuntos>
+  )
+}
+
+function Sessao() {
   const { sessao } = useTextos()
   const { dados: aberta, falhou, reler, escrever } = useLeitura(lerAberta)
   const [fim, setFim] = useState<{ ideiaDe: string | undefined } | null>(null)
@@ -51,15 +61,8 @@ export function TelaSessao() {
           <FalhaAoLer aoTentarDeNovo={() => void reler()} />
         </TelaEmpilhada>
       ) : (
-        aberta === null && <IrParaAPreparacao />
+        aberta === null && <IrPara rota="/juntos" />
       )}
     </>
   )
-}
-
-function IrParaAPreparacao() {
-  const router = useRouter()
-  // O `Redirect` poria outras abas por cima das que já estão abertas.
-  useFocusEffect(useCallback(() => router.dismissTo('/juntos'), [router]))
-  return null
 }
