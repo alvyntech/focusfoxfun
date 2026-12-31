@@ -49,7 +49,7 @@ Qualquer mudança em um campo do item, menos nas revisões, faz a impressão dig
 
 ## Retirar
 
-Apague o item dos três idiomas. O texto continua no histórico do Git. Os pacotes do piloto e público precisam de ao menos 6 brincadeiras e 5 microaulas.
+Apague o item dos três idiomas. O texto continua no histórico do Git. Os pacotes do piloto e público precisam de ao menos 6 brincadeiras e 5 microaulas. Cada faixa que tem Juntos precisa de ao menos 3 brincadeiras, e toda faixa, de ao menos 1 microaula. Isso vale também ao mudar o campo `faixas`.
 
 ## Pacotes
 

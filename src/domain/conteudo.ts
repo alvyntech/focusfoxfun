@@ -69,6 +69,15 @@ export type CalcularImpressao = (texto: string) => string
 
 export const MINIMO_DE_ITENS: Record<TipoDeConteudo, number> = { brincadeiras: 6, microaulas: 5 }
 
+/**
+ * O que cada faixa precisa para o app funcionar: uma sessão inteira em Juntos, que não existe abaixo de
+ * 2 anos, e uma microaula. Os números repetem `BRINCADEIRAS_POR_SESSAO` e `temJuntos()`, e um teste confere.
+ */
+export const MINIMO_POR_FAIXA: Record<TipoDeConteudo, Record<FaixaEtaria, number>> = {
+  brincadeiras: { abaixo_de_2: 0, '2_a_3': 3, '4_a_5': 3 },
+  microaulas: { abaixo_de_2: 1, '2_a_3': 1, '4_a_5': 1 },
+}
+
 const CAMPOS: Record<TipoDeConteudo, string[]> = {
   brincadeiras: ['titulo', 'paraOAdulto', 'convite', 'ideiaParaDepois', 'palavrasDoQuadro'],
   microaulas: ['titulo', 'passos', 'ideia'],
@@ -144,7 +153,8 @@ export function pendenciasDeRevisao(
 
 /**
  * Todos os motivos para o pacote não sair. A estrutura vale para os três idiomas e para qualquer
- * pacote. As aprovações e o mínimo de itens, só para o piloto e o público, nos idiomas liberados.
+ * pacote. As aprovações e os mínimos, do pacote e de cada faixa, só para o piloto e o público, nos
+ * idiomas liberados.
  */
 export function problemasDoPacote(
   catalogo: Catalogo,
@@ -162,6 +172,15 @@ export function problemasDoPacote(
         ...(itens.length < minimo
           ? [`${tipo}.${idioma}: tem ${itens.length}, e o mínimo é ${minimo}`]
           : []),
+        ...FAIXAS_ETARIAS.flatMap((faixa) => {
+          const quantos = daFaixa(itens, faixa).length
+          const minimoDaFaixa = MINIMO_POR_FAIXA[tipo][faixa]
+          return quantos < minimoDaFaixa
+            ? [
+                `${tipo}.${idioma}: na faixa ${faixa}, tem ${quantos}, e o mínimo é ${minimoDaFaixa}`,
+              ]
+            : []
+        }),
         ...itens.flatMap((item) => {
           const pendencias = pendenciasDeRevisao(tipo, idioma, item, calcularImpressao)
           return pendencias.length > 0

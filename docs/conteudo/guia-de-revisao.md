@@ -102,7 +102,7 @@ Para uma correção pequena, a nova revisão pode ser só a leitura do trecho al
 2. Cada pessoa explica o que impede a aprovação e o que resolveria.
 3. Quem edita propõe um texto que atenda às duas, ou marca uma conversa, se ambas quiserem.
 4. Se a dúvida for de segurança, vale a opção mais cautelosa. Se for de respeito à criança autista, a objeção da pessoa autista não é derrubada por argumento técnico.
-5. Sem acordo depois da segunda rodada, o item sai do pacote. O piloto pode ter só 6 brincadeiras e 5 microaulas.
+5. Sem acordo depois da segunda rodada, o item sai do pacote. O piloto pode ter só 6 brincadeiras e 5 microaulas. Cada faixa que tem Juntos precisa de ao menos 3 brincadeiras, e toda faixa, de ao menos 1 microaula.
 
 Trocar de revisor para conseguir um “sim” não é uma saída. Se alguém precisar ser substituído por outro motivo, a pessoa nova recebe as objeções já feitas.
 

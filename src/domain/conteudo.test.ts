@@ -3,6 +3,7 @@ import {
   daFaixa,
   escolherPacote,
   IDIOMAS_DO_CONTEUDO,
+  MINIMO_POR_FAIXA,
   pendenciasDeRevisao,
   problemasDoPacote,
   textoParaRevisao,
@@ -12,6 +13,9 @@ import {
   type Microaula,
   type TipoDeConteudo,
 } from './conteudo'
+import { FAIXAS_ETARIAS } from './faixa-etaria'
+import { temJuntos } from './perfil'
+import { BRINCADEIRAS_POR_SESSAO } from './sessao'
 
 type Item = Brincadeira | Microaula
 type Arquivo = { idioma: string; itens: Item[] }
@@ -146,6 +150,50 @@ describe.each(['piloto', 'publico'] as const)('pacote %s', (pacote) => {
       `${tipo}.pt-BR: ${motivo}`,
       `${tipo}.en-CA: ${motivo}`,
     ])
+  })
+})
+
+// A Q11 deixa a revisão separar os itens por faixa, e cada faixa precisa continuar funcionando.
+describe('o mínimo por faixa', () => {
+  /** Deixa os primeiros `quantos` itens em todas as faixas, e os outros só para 4 a 5 anos. */
+  function separar(tipo: TipoDeConteudo, quantos: number) {
+    const catalogo = catalogoAprovado()
+    for (const idioma of IDIOMAS_DO_CONTEUDO) {
+      for (const item of arquivo(catalogo, idioma, tipo).itens.slice(quantos)) {
+        item.faixas = ['4_a_5']
+        if (idioma !== 'fr-CA') aprovar(tipo, idioma, item)
+      }
+    }
+    return catalogo
+  }
+
+  it.each(['piloto', 'publico'] as const)('o pacote %s precisa de uma sessão inteira', (pacote) => {
+    expect(problemas(separar('brincadeiras', 3), pacote)).toEqual([])
+    expect(problemas(separar('brincadeiras', 2), pacote)).toEqual([
+      'brincadeiras.pt-BR: na faixa 2_a_3, tem 2, e o mínimo é 3',
+      'brincadeiras.en-CA: na faixa 2_a_3, tem 2, e o mínimo é 3',
+    ])
+  })
+
+  it.each(['piloto', 'publico'] as const)('o pacote %s precisa de uma microaula', (pacote) => {
+    expect(problemas(separar('microaulas', 1), pacote)).toEqual([])
+    expect(problemas(separar('microaulas', 0), pacote)).toEqual([
+      'microaulas.pt-BR: na faixa abaixo_de_2, tem 0, e o mínimo é 1',
+      'microaulas.pt-BR: na faixa 2_a_3, tem 0, e o mínimo é 1',
+      'microaulas.en-CA: na faixa abaixo_de_2, tem 0, e o mínimo é 1',
+      'microaulas.en-CA: na faixa 2_a_3, tem 0, e o mínimo é 1',
+    ])
+  })
+
+  it('acompanha o tamanho da sessão e as faixas que têm Juntos', () => {
+    for (const faixa of FAIXAS_ETARIAS)
+      expect(MINIMO_POR_FAIXA.brincadeiras[faixa]).toBe(
+        temJuntos(faixa) ? BRINCADEIRAS_POR_SESSAO : 0,
+      )
+  })
+
+  it('o pacote de desenvolvimento aceita uma faixa incompleta', () => {
+    expect(problemas(separar('brincadeiras', 0), 'desenvolvimento')).toEqual([])
   })
 })
 
