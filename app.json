@@ -29,6 +29,7 @@
       ["expo-localization", { "supportedLocales": { "ios": ["pt-BR", "en-CA"] } }],
       "./plugins/banco-fora-do-backup",
       "./plugins/cobrir-nos-recentes",
+      "react-native-quick-crypto",
       [
         "expo-font",
         {

@@ -313,3 +313,49 @@ it('os dias de uso vêm de registro escrito, sessão e microaula, sem repetir', 
   ])
   expect(await r.uso.dias('2026-06-09', '2026-06-10')).toEqual(['2026-06-10'])
 })
+
+describe('exportação', () => {
+  it('leva todas as sessões, também abaixo de 2 anos, com as listas em ordem', async () => {
+    await r.perfil.guardar(lia)
+    for (const dia of ['2024-01-05', '2026-06-09']) {
+      hora = emToronto(dia, '10:00')
+      await fazerTrio()
+      await r.registros.criar({ ...almoco, dia })
+    }
+    await r.perguntas.criar('Primeira?')
+    await r.perguntas.criar('Segunda?')
+    await r.perfil.guardar({ ...lia, faixa: 'abaixo_de_2' })
+
+    const tudo = await r.exportacao.ler()
+    expect(tudo.sessoes.map(({ dia, brincadeiras }) => [dia, brincadeiras])).toEqual([
+      ['2024-01-05', trio],
+      ['2026-06-09', trio],
+    ])
+    expect(tudo.registros.map(({ dia }) => dia)).toEqual(['2024-01-05', '2026-06-09'])
+    expect(tudo.registros[0]).toMatchObject({ ...almoco, dia: '2024-01-05' })
+    expect(tudo.perguntas).toEqual(['Primeira?', 'Segunda?'])
+  })
+
+  it('leva a sessão aberta e a ideia de hoje, e não a de ontem', async () => {
+    await r.perfil.guardar(lia)
+    hora = emToronto('2026-06-09', '10:00')
+    await r.sessoes.comecar(trio)
+    await r.sessoes.marcar(0, 'pulada')
+    await r.microaulas.tentarHoje('siga-a-curiosidade')
+    const hoje = await r.exportacao.ler()
+    expect(hoje.sessaoEmAndamento?.etapas.map(({ situacao }) => situacao)).toEqual([
+      ...['pulada', 'a_fazer', 'a_fazer'],
+    ])
+    expect(hoje.ideiaDeHoje).toEqual({ microaula: 'siga-a-curiosidade', dia: '2026-06-09' })
+
+    hora = emToronto('2026-06-10', '10:00')
+    expect((await r.exportacao.ler()).ideiaDeHoje).toBeNull()
+  })
+
+  it('antes das boas-vindas, não há perfil, e os ajustes são os de fábrica', async () => {
+    await conexao.runAsync('DELETE FROM perfil', [])
+    expect(await r.exportacao.ler()).toMatchObject({
+      ...{ perfil: null, ajustes: { regiao: 'ontario', som: false }, registros: [], sessoes: [] },
+    })
+  })
+})

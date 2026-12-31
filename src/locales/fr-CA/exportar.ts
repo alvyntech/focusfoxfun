@@ -2,6 +2,74 @@ import type { Textos } from '..'
 
 export const exportar: Textos['exportar'] = {
   titulo: 'Tout exporter',
-  aviso:
-    'Toute personne qui reçoit ce fichier peut le lire, et il ne permet pas de restaurer l’appli. Gardez-le en lieu sûr.',
+  oQueE: 'Un fichier avec tout ce que cette appli conserve, à lire ou à emporter où vous voulez.',
+  oQueVai: {
+    titulo: 'Contenu du fichier',
+    itens: [
+      'Le surnom et le groupe d’âge',
+      'Le journal au complet',
+      'Les questions pour le rendez-vous',
+      'Toutes les séances Ensemble, même les anciennes',
+      'Les mini-leçons lues et l’idée du jour',
+      'Les réglages',
+    ],
+  },
+  aviso: {
+    titulo: 'Avant d’exporter',
+    texto:
+      'Le fichier n’a pas de mot de passe : toute personne qui le reçoit peut tout lire. Il ne permet pas de restaurer l’appli.',
+    idioma:
+      'Les noms des champs sont dans la langue de l’appli. Ce que vous avez écrit n’est pas traduit.',
+  },
+  confirmar: {
+    titulo: 'Créer le fichier maintenant?',
+    descricao: 'Il contient tout le journal de votre enfant. Choisissez avec soin où il ira.',
+    gerar: 'Créer et partager',
+    gerando: 'Création…',
+  },
+  terminou:
+    'Pipali supprime lui-même sa copie temporaire. Le fichier envoyé ou enregistré reste où vous l’avez mis.',
+  falhou: 'Impossible de créer ou de partager le fichier. Rien n’a changé dans l’appli. Réessayez.',
+  campos: {
+    aviso:
+      'Toute personne qui ouvre ce fichier peut tout lire. Il ne permet pas de restaurer Pipali.',
+    geradoEm: 'Créé le',
+    perfil: 'Profil',
+    apelido: 'Surnom',
+    faixa: 'Groupe d’âge',
+    registros: 'Notes du journal',
+    tema: 'Thème',
+    dia: 'Date',
+    hora: 'Heure',
+    detalhes: 'Détails',
+    observacao: 'Observation',
+    escritoNoDia: 'Date de rédaction',
+    criadoEm: 'Créé à (UTC)',
+    perguntas: 'Questions pour le rendez-vous',
+    sessoes: 'Séances Ensemble',
+    comecouEm: 'Début (UTC)',
+    brincadeiras: 'Activités faites',
+    sessaoEmAndamento: 'Séance encore ouverte',
+    brincadeira: 'Activité',
+    situacao: 'État',
+    leituras: 'Mini-leçons lues',
+    microaula: 'Mini-leçon',
+    ideiaDeHoje: 'Idée du jour',
+    ajustes: 'Réglages',
+    regiao: 'Région des contacts d’aide',
+    idiomaDoDocumento: 'Langue du résumé',
+    som: 'Son',
+    idioma: 'Langue de l’appli',
+    temaDoApp: 'Apparence',
+    animacoes: 'Animations',
+    textoMaior: 'Texte agrandi',
+  },
+  valores: {
+    sim: 'Oui',
+    nao: 'Non',
+    doAparelho: 'Celle de l’appareil',
+    doApp: 'Celle de l’appli',
+    reduzidas: 'Réduites',
+    situacoes: { a_fazer: 'À faire', feita: 'Faite', pulada: 'Sautée' },
+  },
 }

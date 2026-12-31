@@ -50,9 +50,11 @@ vi.mock('expo-file-system', async () => {
   const { fileURLToPath } = await import('node:url')
   return {
     FileMode: { ReadOnly: 'r' },
+    Paths: {},
+    Directory: URL,
     File: class {
       caminho: string
-      constructor(pasta: string, nome: string) {
+      constructor(pasta: string | URL, nome: string) {
         this.caminho = join(fileURLToPath(pasta), nome)
       }
       get exists() {

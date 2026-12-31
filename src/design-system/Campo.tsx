@@ -3,8 +3,9 @@ import { Platform, StyleSheet, TextInput, View, type TextInputProps } from 'reac
 
 import { MensagemDeErro } from './MensagemDeErro'
 import { Texto } from './Texto'
-import { ESPACO, RAIO, TEXTO, TOQUE_MINIMO } from './tokens'
+import { ESPACO, RAIO, TOQUE_MINIMO } from './tokens'
 import { useCores } from './useCores'
+import { useLetra } from './useLetra'
 
 type Props = {
   /** Para levar o foco ao campo, com `focus()`. */
@@ -42,6 +43,7 @@ export function Campo({
   teclado,
 }: Props) {
   const cores = useCores()
+  const { fontFamily, fontWeight, fontSize } = useLetra().estiloDe('corpo')
   const idDoRotulo = useId()
   const [comFoco, setComFoco] = useState(false)
   const borda = erro ? cores.perigo : comFoco ? cores.destaque : cores.contorno
@@ -68,6 +70,7 @@ export function Campo({
         cursorColor={cores.destaque}
         multiline={variasLinhas}
         style={[
+          { fontFamily, fontWeight, fontSize },
           estilos.campo,
           variasLinhas && estilos.variasLinhas,
           { color: cores.texto, backgroundColor: cores.cartao, borderColor: borda },
@@ -86,9 +89,6 @@ export function Campo({
 const estilos = StyleSheet.create({
   grupo: { gap: ESPACO.p },
   campo: {
-    fontFamily: TEXTO.corpo.fontFamily,
-    fontWeight: TEXTO.corpo.fontWeight,
-    fontSize: TEXTO.corpo.fontSize,
     minHeight: TOQUE_MINIMO,
     minWidth: TOQUE_MINIMO,
     paddingVertical: ESPACO.m,

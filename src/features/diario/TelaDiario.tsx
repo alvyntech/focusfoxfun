@@ -7,11 +7,11 @@ import { Cartao } from '@/design-system/Cartao'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
 import { useAnuncioNoIOS } from '@/design-system/useAnuncioNoIOS'
-import { dataDe } from '@/domain/data'
 import { TEMAS_DO_DIARIO, type TemaDoDiario } from '@/domain/registro'
 import { FalhaAoLer } from '@/features/banco/FalhaAoLer'
 import { useLeitura } from '@/features/banco/useLeitura'
 import { useTextos } from '@/features/idioma/useTextos'
+import { useHoje } from '@/features/inicio/useHoje'
 import { ROLAGEM } from '@/features/navegacao/RolagemComTeclado'
 import { TelaDeAba } from '@/features/navegacao/TelaDeAba'
 import { useAvisoDoDiario, type Aviso } from './aviso'
@@ -23,14 +23,11 @@ import { LinhaDoRegistro } from './LinhaDoRegistro'
 export function TelaDiario() {
   const router = useRouter()
   const { diario, registro } = useTextos()
+  const hoje = useHoje()
   const [filtro, setFiltro] = useState<TemaDoDiario | null>(null)
   const { dados, falhou, reler } = useLeitura(
     useCallback(
-      async ({ registros }: Repositorios) => ({
-        // Lido junto com a lista: o dia pode ter virado com o app aberto.
-        hoje: dataDe(new Date()),
-        lista: await registros.listar(filtro ? { tema: filtro } : {}),
-      }),
+      ({ registros }: Repositorios) => registros.listar(filtro ? { tema: filtro } : {}),
       [filtro],
     ),
   )
@@ -54,11 +51,11 @@ export function TelaDiario() {
       lista={(titulo) => (
         <FlatList
           {...ROLAGEM}
-          data={dados?.lista ?? []}
+          data={dados ?? []}
           keyExtractor={({ id }) => id}
           renderItem={({ item }) => (
             <View style={estilos.item}>
-              <LinhaDoRegistro registro={item} hoje={dados!.hoje} aoAbrir={abrir} />
+              <LinhaDoRegistro registro={item} hoje={hoje} aoAbrir={abrir} />
             </View>
           )}
           contentContainerStyle={estilos.conteudo}

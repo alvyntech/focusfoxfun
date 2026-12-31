@@ -7,6 +7,7 @@ import { Figura } from '@/design-system/ilustracoes/Figura'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, RAIO, TOQUE_MINIMO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 import type { Data } from '@/domain/data'
 import { detalhesPorExtenso, type Registro } from '@/domain/registro'
 import { useTextos } from '@/features/idioma/useTextos'
@@ -18,6 +19,7 @@ type Props = { registro: Registro; hoje: Data; aoAbrir: (id: string) => void }
 /** Um registro na lista. O leitor de tela lê a linha de uma vez, e o toque abre para editar. */
 export const LinhaDoRegistro = memo(function LinhaDoRegistro({ registro, hoje, aoAbrir }: Props) {
   const cores = useCores()
+  const { grande } = useLetra()
   const { registro: textos, diario } = useTextos()
   const momento = useMomento()
   const detalhes = detalhesPorExtenso(registro, textos.detalhes).join(' · ')
@@ -29,6 +31,7 @@ export const LinhaDoRegistro = memo(function LinhaDoRegistro({ registro, hoje, a
       onPress={() => aoAbrir(registro.id)}
       style={({ pressed }) => [
         estilos.linha,
+        grande && estilos.emColuna,
         {
           backgroundColor: pressed ? cores.destaqueSuave : cores.cartao,
           borderColor: cores.linha,
@@ -36,7 +39,7 @@ export const LinhaDoRegistro = memo(function LinhaDoRegistro({ registro, hoje, a
       ]}
     >
       <Figura nome={FIGURA_DO_TEMA[registro.tema]} tamanho={40} />
-      <View style={estilos.textos}>
+      <View style={[estilos.textos, !grande && estilos.aoLado]}>
         <Texto variante="rotulo">{textos.temas[registro.tema]}</Texto>
         <Texto variante="apoio" cor="textoSecundario">
           {momento(registro, hoje)}
@@ -60,5 +63,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderRadius: RAIO.cartao,
   },
-  textos: { flex: 1, gap: ESPACO.pp },
+  emColuna: { flexDirection: 'column', alignItems: 'flex-start' },
+  textos: { gap: ESPACO.pp },
+  aoLado: { flex: 1 },
 })

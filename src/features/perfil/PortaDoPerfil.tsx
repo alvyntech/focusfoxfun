@@ -1,16 +1,22 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { Alert } from 'react-native'
 
 import type { Perfil } from '@/domain/perfil'
+import { useRecomecar } from '@/features/banco/PortaDoBanco'
 import { TelaBancoIndisponivel } from '@/features/banco/TelaBancoIndisponivel'
 import { useRepositorios } from '@/features/banco/useRepositorios'
-import { TelaBoasVindas } from '@/features/boas-vindas/TelaBoasVindas'
+import { BoasVindasComCopia } from '@/features/copia/BoasVindasComCopia'
+import { useTextos } from '@/features/idioma/useTextos'
 import { ContextoDoPerfil } from './usePerfil'
+import { ContextoDeRecarregar } from './useRecarregarDados'
 
-type Leitura = { tipo: 'lida'; perfil: Perfil | null } | { tipo: 'falha' }
+type Leitura = { tipo: 'lida'; perfil: Perfil | null; tentativa: number } | { tipo: 'falha' }
 
 /** Só mostra o app quando há um perfil. Sem nenhum, mostra as boas-vindas, também para quem vem por link. */
 export function PortaDoPerfil({ children }: { children: ReactNode }) {
   const { perfil: guardado, ajustes } = useRepositorios()
+  const recomecar = useRecomecar()
+  const { banco: textos } = useTextos()
   const [leitura, setLeitura] = useState<Leitura | null>(null)
   const [tentativa, setTentativa] = useState(0)
   const [tentando, setTentando] = useState(false)
@@ -23,7 +29,7 @@ export function PortaDoPerfil({ children }: { children: ReactNode }) {
       setTentando(false)
     }
     guardado.ler().then(
-      (perfil) => terminar({ tipo: 'lida', perfil }),
+      (perfil) => terminar({ tipo: 'lida', perfil, tentativa }),
       () => terminar({ tipo: 'falha' }),
     )
     return () => {
@@ -32,7 +38,21 @@ export function PortaDoPerfil({ children }: { children: ReactNode }) {
   }, [guardado, tentativa])
 
   async function guardarPerfil(dados: Perfil) {
-    setLeitura({ tipo: 'lida', perfil: await guardado.guardar(dados) })
+    setLeitura({ tipo: 'lida', perfil: await guardado.guardar(dados), tentativa })
+  }
+
+  const recarregar = () => setTentativa((anterior) => anterior + 1)
+
+  /** O arquivo abriu, mas o perfil não pode ser lido. Pode ter sido passageiro. */
+  async function aindaNaoAbre(): Promise<boolean> {
+    try {
+      await guardado.ler()
+    } catch {
+      return true
+    }
+    recarregar()
+    Alert.alert(textos.voltouAAbrir.titulo, textos.voltouAAbrir.mensagem)
+    return false
   }
 
   if (leitura === null) return null
@@ -45,8 +65,9 @@ export function PortaDoPerfil({ children }: { children: ReactNode }) {
         tentando={tentando}
         aoTentarDeNovo={() => {
           setTentando(true)
-          setTentativa((anterior) => anterior + 1)
+          recarregar()
         }}
+        aoRecomecar={(copia) => recomecar(copia, aindaNaoAbre)}
       />
     )
   }
@@ -54,14 +75,22 @@ export function PortaDoPerfil({ children }: { children: ReactNode }) {
   const { perfil } = leitura
   if (perfil === null) {
     return (
-      <TelaBoasVindas
+      <BoasVindasComCopia
         aoTerminar={async ({ som, ...dados }) => {
           // O perfil vai por último: é ele que diz que as boas-vindas acabaram.
           await ajustes.mudar({ som })
           await guardarPerfil(dados)
         }}
+        aoRestaurar={recarregar}
       />
     )
   }
-  return <ContextoDoPerfil value={{ perfil, guardarPerfil }}>{children}</ContextoDoPerfil>
+  return (
+    <ContextoDeRecarregar value={recarregar}>
+      <ContextoDoPerfil value={{ perfil, guardarPerfil }}>
+        {/* Depois de trazer uma cópia, as telas abertas são refeitas: nenhuma fica com os dados antigos. */}
+        <Fragment key={leitura.tentativa}>{children}</Fragment>
+      </ContextoDoPerfil>
+    </ContextoDeRecarregar>
+  )
 }
