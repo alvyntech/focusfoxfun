@@ -55,11 +55,11 @@ Apague o item dos três idiomas. O texto continua no histórico do Git. Os pacot
 
 `npm run conteudo -- piloto` lista o que falta, sem gerar nada. O build faz a mesma conferência e para se algo faltar ([ADR 0008](../../docs/adr/0008-trava-de-conteudo.md)).
 
-| Perfil no `eas.json` | Pacote |
+| Perfil no `eas.json`, e nome do pacote | O que aceita |
 |---|---|
 | `desenvolvimento` | Aceita rascunho |
 | `piloto` | Só itens revisados |
-| `production` | Só itens revisados. É o perfil que o EAS usa quando nenhum é pedido |
+| `publico` | Só itens revisados |
 
 ## Artes do protótipo
 

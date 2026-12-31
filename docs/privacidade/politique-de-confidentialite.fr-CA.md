@@ -74,7 +74,7 @@ Quand vous l’envoyez, nous recevons le message, votre adresse courriel et le n
 
 Apple ou Google sait que vous avez installé l’appli. Selon les réglages de l’appareil, ils peuvent aussi nous montrer des rapports de plantage.
 
-Dans TestFlight, d’Apple, nous voyons aussi le nombre de sessions et de plantages, le jour de l’installation et la version installée. Ici, « sessions » désigne les ouvertures de l’appli, et non les séances Ensemble. Si vous êtes invité par courriel, ou si vous y envoyez un commentaire, nous voyons votre adresse courriel. Sur Google Play, un test fermé peut utiliser une liste des adresses courriel des personnes qui participent. N’envoyez pas de capture d’écran qui montre votre journal.
+Dans TestFlight, d’Apple, nous voyons aussi le nombre de sessions et de plantages, le jour de l’installation et la version installée. Ici, « sessions » désigne les ouvertures de l’appli, et non les séances Ensemble. Si vous êtes invité par courriel, ou si vous y envoyez un commentaire, nous voyons votre adresse courriel. Sur Google Play, un test fermé peut utiliser une liste des adresses courriel des personnes qui participent, et Google nous transmet des données sur l’appareil et l’utilisation de l’appli. N’envoyez pas de capture d’écran qui montre votre journal.
 
 ## Si vous nous écrivez
 

@@ -74,7 +74,7 @@ Quando você envia, recebemos a mensagem, o seu endereço de e-mail e o nome que
 
 A Apple ou o Google sabem que você instalou o app. Conforme as opções do aparelho, também podem nos mostrar relatos de falha.
 
-No TestFlight, da Apple, vemos ainda o número de sessões e de falhas, o dia da instalação e a versão instalada. “Sessões”, aqui, são as vezes em que o app foi aberto, e não as de Juntos. Se o convite for por e-mail, ou se você mandar um comentário por lá, vemos o seu e-mail. No Google Play, o teste fechado pode usar uma lista com o e-mail de quem participa. Não mande captura de tela com o diário.
+No TestFlight, da Apple, vemos ainda o número de sessões e de falhas, o dia da instalação e a versão instalada. “Sessões”, aqui, são as vezes em que o app foi aberto, e não as de Juntos. Se o convite for por e-mail, ou se você mandar um comentário por lá, vemos o seu e-mail. No Google Play, o teste fechado pode usar uma lista com o e-mail de quem participa, e o Google compartilha conosco dados do aparelho e do uso do app. Não mande captura de tela com o diário.
 
 ## Se você nos escrever
 

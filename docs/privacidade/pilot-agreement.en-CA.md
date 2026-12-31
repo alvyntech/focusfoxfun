@@ -30,7 +30,7 @@ You have been invited to use an app that is being tested. Take your time and ask
 
 We do not ask for the child’s name, photo, documents or diagnosis either. If a message includes something like that, we delete it. If it comes up in a conversation, we do not write it down.
 
-**What the test store shows us.** Through Apple’s TestFlight, we see your email address, if you are invited by email, the number of times the app was opened, crashes, the installation date and the version. On Google Play, the test uses a list of email addresses, and we may see crashes. We do not use these numbers to learn how you use the app.
+**What the test store shows us.** Through Apple’s TestFlight, we see your email address, if you are invited by email, the number of times the app was opened, crashes, the installation date and the version. On Google Play, the test uses a list of email addresses, and Google shares data about the device and app use with us, including crashes. We do not use these numbers to learn how you use the app.
 
 ## Without the copy, your journal does not change devices
 

@@ -54,18 +54,20 @@ describe('build', () => {
     expect(stderr).toContain('Pacote desconhecido')
   })
 
-  it('no EAS, só o build de desenvolvimento aceita rascunho', () => {
+  it('no EAS, cada perfil tem o nome do pacote dele, e só o de desenvolvimento aceita rascunho', () => {
     const eas = JSON.parse(readFileSync(`${raiz}/eas.json`, 'utf8')) as {
       build: Record<string, { developmentClient?: boolean; env?: { PIPALI_PACOTE?: string } }>
+      submit: Record<string, { android?: { track?: string } }>
     }
-    const pacotes = Object.values(eas.build).map(({ developmentClient, env }) => [
-      developmentClient === true,
-      env?.PIPALI_PACOTE,
+    const perfis = Object.entries(eas.build).map(([nome, { developmentClient, env }]) => [
+      ...[nome, env?.PIPALI_PACOTE, developmentClient === true],
     ])
-    expect(pacotes).toEqual([
-      [true, 'desenvolvimento'],
-      [false, 'piloto'],
-      [false, 'publico'],
+    expect(perfis).toEqual([
+      ['desenvolvimento', 'desenvolvimento', true],
+      ['piloto', 'piloto', false],
+      ['publico', 'publico', false],
     ])
+    // O envio do piloto nunca vai direto para a loja aberta.
+    expect(eas.submit.piloto?.android?.track).toBe('internal')
   })
 })

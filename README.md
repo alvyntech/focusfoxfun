@@ -105,6 +105,10 @@ Cada pull request passa por essas verificações e pelo bundle de iOS e Android 
 
 O nome Pipali ainda depende da [#11](../../issues/11). Até lá, `com.alvyntech.pipali`, no `app.json`, também é provisório: não o reserve na App Store nem no Google Play. Ele precisa estar decidido antes do primeiro build do piloto, porque trocar depois separaria as famílias do diário que já escreveram.
 
+### Gerar um build para testes
+
+O `eas.json` tem três perfis, `desenvolvimento`, `piloto` e `publico`, cada um com o pacote de mesmo nome. O passo a passo está em [docs/piloto](docs/piloto/README.md). Ninguém criou ainda o projeto no EAS nem as contas das lojas.
+
 ## Tecnologia
 
 Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)), com componentes próprios, sem biblioteca de estilo ([ADR 0005](docs/adr/0005-estilos-sem-biblioteca.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). Ainda vai entrar o PDF gerado no aparelho. O conteúdo fica separado do código, em [arquivos por idioma](src/conteudo/README.md), com a versão de cada item. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
@@ -123,6 +127,7 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
 | [Validação](docs/validacao/README.md) | Termo, roteiros e modelo de achados. As conversas ainda não aconteceram |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
+| [Piloto](docs/piloto/README.md) | Contas, assinatura, TestFlight, Google Play, instruções para as famílias e relatos de erro |
 | [Verificação do nome](docs/marca/verificacao-do-nome.md) | Marcas, lojas, domínios e pronúncia de "Pipali" |
 | [Acessibilidade em aparelhos](docs/design/acessibilidade.md) | Roteiro com leitor de tela, medida dos 2 cm e letra grande. Ninguém percorreu ainda |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |

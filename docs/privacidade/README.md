@@ -21,7 +21,7 @@ A política sai do código, e não do plano. [`tests/privacidade.test.ts`](../..
 
 O teste não entende o texto. Mudou o que o app guarda ou envia, releia as três versões e o termo no mesmo pull request. As outras frases vêm dos ADRs [0007](../adr/0007-chave-e-abertura-do-banco.md), [0009](../adr/0009-formato-da-copia-cifrada.md) e [0010](../adr/0010-apagar-tudo-com-marca.md).
 
-O que a política diz do TestFlight e do teste fechado vem da [página do TestFlight](https://testflight.apple.com/) e da [ajuda do Google Play](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en), lidas em 31/12/2026.
+O que a política diz do TestFlight e do teste do Google Play vem da [página do TestFlight](https://testflight.apple.com/) e da ajuda do Google Play sobre [listas](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en) e [dados compartilhados](https://support.google.com/googleplay/answer/7003180?hl=en), lidas em 31/12/2026.
 
 ## Antes de publicar
 
