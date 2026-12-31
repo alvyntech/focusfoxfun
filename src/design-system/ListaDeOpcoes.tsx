@@ -8,6 +8,7 @@ import { Icone } from './Icone'
 import { Texto } from './Texto'
 import { ESPACO, RAIO, TOQUE_MINIMO } from './tokens'
 import { useCores } from './useCores'
+import { useLetra } from './useLetra'
 
 type Opcao<Valor> = { valor: Valor; rotulo: string; ajuda?: string }
 
@@ -33,6 +34,7 @@ export const paraOLeitor = (varias: boolean, marcada: boolean): AccessibilityPro
 /** Uma escolha só, ou várias com `varias`. A linha inteira é o alvo. */
 export function ListaDeOpcoes<Valor extends string>(props: Props<Valor>) {
   const cores = useCores()
+  const { grande } = useLetra()
   const { rotulo, opcoes, varias } = props
 
   const estaEscolhida = (valor: Valor) =>
@@ -62,6 +64,7 @@ export function ListaDeOpcoes<Valor extends string>(props: Props<Valor>) {
             onPress={() => escolher(opcao.valor)}
             style={({ pressed }) => [
               estilos.opcao,
+              grande && estilos.emColuna,
               {
                 backgroundColor: marcada || pressed ? cores.destaqueSuave : cores.cartao,
                 borderColor: marcada ? cores.destaque : cores.contorno,
@@ -69,7 +72,7 @@ export function ListaDeOpcoes<Valor extends string>(props: Props<Valor>) {
             ]}
           >
             <Icone desenho={desenho} cor={marcada ? 'destaque' : 'contorno'} tamanho={22} />
-            <View style={estilos.textos}>
+            <View style={!grande && estilos.textos}>
               <Texto variante={marcada ? 'rotulo' : 'corpo'} cor={marcada ? 'destaque' : 'texto'}>
                 {opcao.rotulo}
               </Texto>
@@ -99,5 +102,6 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderRadius: RAIO.campo,
   },
+  emColuna: { flexDirection: 'column', alignItems: 'flex-start', gap: ESPACO.pp },
   textos: { flex: 1 },
 })

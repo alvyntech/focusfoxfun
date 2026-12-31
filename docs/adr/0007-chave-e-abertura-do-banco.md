@@ -1,6 +1,6 @@
 # O app não troca nem apaga a chave por conta própria, e recusa gravar sem cifra
 
-O [ADR 0001](0001-banco-cifrado-fora-do-backup.md) decidiu cifrar o banco e deixá-lo fora do backup. Faltava dizer o que fazer quando o arquivo e a chave se separam: o iPhone pode guardar a chave depois que o app é apagado, e uma restauração pode trazer o arquivo sem ela. Decidimos que o app nunca troca nem apaga uma chave ou um banco por conta própria, e que só grava depois de provar que o arquivo está cifrado. Quando não consegue abrir o diário, ele explica e para. É a solução do Pitoku ([ADR 0005](https://github.com/alvyntech/pitoku/blob/main/docs/adr/0005-chave-e-backup-do-banco.md)).
+O [ADR 0001](0001-banco-cifrado-fora-do-backup.md) decidiu cifrar o banco e deixá-lo fora do backup. Faltava dizer o que fazer quando o arquivo e a chave se separam: o iPhone pode guardar a chave depois que o app é apagado, e uma restauração pode trazer o arquivo sem ela. Decidimos que o app nunca troca nem apaga uma chave ou um banco por conta própria, e que só grava depois de provar que o arquivo está cifrado. Quando não consegue abrir o diário, ele explica e não muda nada. É a solução do Pitoku ([ADR 0005](https://github.com/alvyntech/pitoku/blob/main/docs/adr/0005-chave-e-backup-do-banco.md)).
 
 **A chave**
 
@@ -33,6 +33,10 @@ O [ADR 0001](0001-banco-cifrado-fora-do-backup.md) decidiu cifrar o banco e deix
 | Um banco de uma versão mais nova | O app foi trocado por um mais antigo | Explica e não altera nada |
 | Sem SQLCipher | Build errado | Recusa antes de criar a chave e o arquivo |
 
+**As saídas quando o diário não abre**
+
+Nos casos em que esperar ou atualizar o app não resolve (banco sem chave, banco ilegível e banco sem cifra), a tela também oferece trazer uma cópia ou começar de novo. As duas apagam o diário que não abre, e só depois de duas confirmações da família. Antes de apagar, o app tenta abrir mais uma vez, porque a falha pode ter sido passageira. A ordem está no [ADR 0010](0010-apagar-tudo-com-marca.md).
+
 **A imagem na lista de recentes**
 
 O plugin `plugins/cobrir-nos-recentes.js` põe a cobertura no código nativo, para valer antes de o JavaScript carregar.
@@ -52,7 +56,7 @@ O plugin `plugins/cobrir-nos-recentes.js` põe a cobertura no código nativo, pa
 
 **Consequências**
 
-- Quem reinstala o app ou troca de aparelho sem a cópia cifrada ([#48](https://github.com/alvyntech/pipali/issues/48)) perde o diário. O texto de privacidade em `src/locales/` diz isso.
+- Quem reinstala o app ou troca de aparelho sem a cópia cifrada ([ADR 0009](0009-formato-da-copia-cifrada.md)) perde o diário. O texto de privacidade em `src/locales/` diz isso.
 - Mudar o nome da chave, o nome do arquivo ou a pasta do banco deixa sem abrir os diários que já existem.
 - No iPhone, a cobertura também aparece em interrupções curtas, como a Central de Controle.
 - `tests/projeto-nativo.test.ts` gera os projetos nativos e confere cada item. O efeito em um aparelho precisa ser visto em um aparelho.

@@ -29,14 +29,16 @@ import { CamposDoPerfil } from '@/features/perfil/CamposDoPerfil'
 type Props = {
   /** Guarda as escolhas. Se rejeitar, a tela avisa e mantém tudo. */
   aoTerminar: (escolhas: Perfil & { som: boolean }) => Promise<void>
+  /** Para quem trocou de aparelho ou reinstalou o app. */
+  aoTrazerCopia: () => void
 }
 
 const PASSOS = ['inicio', 'quem', 'conforto'] as const
 
 /** Os três passos antes de o app abrir. Não é uma rota: aqui ainda não há navegação. */
-export function TelaBoasVindas({ aoTerminar }: Props) {
+export function TelaBoasVindas({ aoTerminar, aoTrazerCopia }: Props) {
   const cores = useCores()
-  const { boasVindas, comum, navegacao } = useTextos()
+  const { boasVindas, comum, copia, navegacao } = useTextos()
   const [posicao, setPosicao] = useState(0)
   const [apelido, setApelido] = useState('')
   const [faixa, setFaixa] = useState<FaixaEtaria | null>(null)
@@ -116,7 +118,7 @@ export function TelaBoasVindas({ aoTerminar }: Props) {
               icone={ArrowRight}
               aoTocar={() => setPosicao(1)}
             />
-            {/* O “Trazer uma cópia” da #48 entra aqui: veja src/features/README.md. */}
+            <Botao tipo="secundario" rotulo={copia.jaTenho} aoTocar={aoTrazerCopia} />
             <CartaoDoIdioma />
           </>
         )}

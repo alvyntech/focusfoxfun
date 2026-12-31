@@ -10,6 +10,7 @@ import { Figura } from '@/design-system/ilustracoes/Figura'
 import { MensagemDeErro } from '@/design-system/MensagemDeErro'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
+import { useLetra } from '@/design-system/useLetra'
 import { BRINCADEIRAS_POR_SESSAO, outraCombinacao } from '@/domain/sessao'
 import { useRepositorios } from '@/features/banco/useRepositorios'
 import { useBrincadeiras } from '@/features/idioma/useConteudo'
@@ -21,6 +22,7 @@ import { OpcaoDeBrincadeira } from './OpcaoDeBrincadeira'
 export function Preparacao() {
   const router = useRouter()
   const { juntos } = useTextos()
+  const { grande } = useLetra()
   const { sessoes } = useRepositorios()
   const catalogo = useBrincadeiras(usePerfil().perfil.faixa)
   const idsDoCatalogo = catalogo.map(({ id }) => id)
@@ -68,9 +70,9 @@ export function Preparacao() {
           {juntos.trio}
         </Texto>
         {escolhidas.map(({ id, arte, titulo }) => (
-          <View key={id} style={estilos.escolhida}>
+          <View key={id} style={[estilos.escolhida, grande && estilos.emColuna]}>
             <Figura nome={arte} tamanho={40} />
-            <Texto variante="rotulo" estilo={estilos.titulo}>
+            <Texto variante="rotulo" estilo={!grande && estilos.titulo}>
               {titulo}
             </Texto>
           </View>
@@ -116,6 +118,7 @@ export function Preparacao() {
 
 const estilos = StyleSheet.create({
   escolhida: { flexDirection: 'row', alignItems: 'center', gap: ESPACO.m },
+  emColuna: { flexDirection: 'column', alignItems: 'flex-start' },
   titulo: { flex: 1 },
   catalogo: { gap: ESPACO.p },
 })

@@ -24,7 +24,8 @@ vi.mock('@/data/banco/banco', () => ({
 }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
-vi.mock('expo-router', () => ({
+vi.mock('expo-router', async () => ({
+  ...(await import('./apoio/foco')),
   DefaultTheme: { colors: {} },
   Stack: () => createElement(aparelho.Telas),
   ThemeProvider: ({ children }: { children: ReactNode }) => children,
