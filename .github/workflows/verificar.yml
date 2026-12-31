@@ -1,0 +1,47 @@
+name: Verificar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Um push novo no pull request cancela a verificação do anterior. Na main, cada uma vai até o fim.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verificar:
+    name: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXPO_NO_TELEMETRY: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Antes do npm ci, para que nenhum script de uma biblioteca proibida chegue a rodar.
+      - name: Dependências sem anúncio, análise nem telemetria
+        run: npm run dependencias
+
+      - run: npm ci
+
+      # Sem isto, um link para uma rota que não existe passa na checagem de tipos.
+      - name: Gerar os tipos das rotas
+        run: npx expo customize tsconfig.json
+
+      - name: Tipos, lint, formatação e testes
+        run: npm run check
+
+      - name: Bundle de iOS e Android, sem publicar
+        run: npx expo export --platform ios --platform android
