@@ -40,6 +40,12 @@ As boas-vindas não são uma rota, e nelas não há `useRouter`, `useLeitura` ne
 
 `conforto/ControlesDeConforto.tsx` são os controles de som, animações e tema do último passo. Ajustes pode usar os mesmos.
 
+## Juntos
+
+`/juntos` é a preparação, e só dali uma sessão começa. `/sessao` mostra a que está aberta, de onde parou. Sem nenhuma aberta, leva à preparação. A sessão tem moldura própria: nada nela leva a outra parte do app, e o Voltar do Android abre a pausa. No fim, a única saída é o início.
+
+Para tirar uma tela da frente, use `router.dismissTo()`. `replace()` e `Redirect` poriam outras abas por cima das que já estão abertas.
+
 ## Preferências
 
 `usePreferencias()`, de `preferencias/PreferenciasProvider.tsx`, lê e muda o idioma, o tema, o movimento e o texto maior. Vale na hora e antes de o banco abrir. Para o idioma, use `useIdioma()` e `useTextos()`, de `idioma/`. Nos testes de telas, troque o arquivo do aparelho pelo de `tests/apoio/preferencias.ts`.

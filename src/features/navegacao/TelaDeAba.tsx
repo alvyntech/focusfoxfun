@@ -15,8 +15,8 @@ import { useCores } from '@/design-system/useCores'
 import { useTextos } from '@/features/idioma/useTextos'
 import { RolagemComTeclado } from './RolagemComTeclado'
 
-/** A partir daqui, o menu rola com a tela: preso no topo, deixaria pouco espaço entre ele e as abas. */
-const LETRA_GRANDE = 1.5
+/** A partir daqui, o que puder rola com a tela: preso nas bordas, deixaria pouco espaço para o conteúdo. */
+export const LETRA_GRANDE = 1.5
 
 type Props = { titulo: string; children: ReactNode }
 

@@ -35,13 +35,20 @@ const router = vi.hoisted(() => ({
   back: vi.fn(),
   replace: vi.fn(),
   navigate: vi.fn(),
+  dismissTo: vi.fn(),
 }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco: vi.fn() }))
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
-vi.mock('expo-router', () => ({
+vi.mock('@/features/banco/useRepositorios', () => {
+  const repositorios = { sessoes: { emAndamento: async () => null } }
+  return { useRepositorios: () => repositorios }
+})
+vi.mock('expo-router', async () => ({
+  ...(await import('./apoio/foco')),
+  Stack: { Screen: () => null },
   DefaultTheme: { colors: {} },
   Redirect: ({ href }: { href: string }) => createElement('Redirect', { href }),
   useRouter: () => router,
@@ -219,15 +226,9 @@ it('o início abre com a microaula, a tela B, e leva às outras partes', async (
   }
 })
 
-it('a sessão abre a partir de Juntos', async () => {
-  await tocar(await abrir(TelaJuntos), 'Pressable', 'Abrir a sessão')
-  expect(router.navigate).toHaveBeenCalledExactlyOnceWith('/sessao')
-})
-
 describe.each([
   ['Ajustes', TelaAjustes],
   ['Segurança', TelaSeguranca],
-  ['Sessão', TelaSessao],
 ])('%s', (titulo, Tela) => {
   it.each([
     [true, 'back'],
@@ -239,4 +240,10 @@ describe.each([
     await tocar(tela, 'Pressable', 'Voltar')
     expect(router[acao]).toHaveBeenCalledOnce()
   })
+})
+
+it('um link para a sessão, sem nenhuma aberta, leva à preparação, sem empilhar outras abas', async () => {
+  const tela = await abrir(TelaSessao)
+  expect(textoDe(tela)).toBe('')
+  expect(router.dismissTo).toHaveBeenCalledExactlyOnceWith('/juntos')
 })

@@ -20,7 +20,7 @@ type Props<Valor> = { rotulo: string; opcoes: readonly Opcao<Valor>[] } & (
  * No iPhone, o React Native fala “radio button”, “checkbox” e “checked” em inglês, porque as traduções dele
  * vêm vazias. Estes papéis e estados são do próprio VoiceOver, que os diz no idioma do aparelho.
  */
-const paraOLeitor = (varias: boolean, marcada: boolean): AccessibilityProps =>
+export const paraOLeitor = (varias: boolean, marcada: boolean): AccessibilityProps =>
   Platform.OS === 'ios'
     ? varias
       ? { accessibilityRole: 'switch', accessibilityState: { checked: marcada } }
