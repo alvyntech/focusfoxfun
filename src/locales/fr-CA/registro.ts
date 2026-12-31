@@ -4,6 +4,12 @@ export const registro: Textos['registro'] = {
   titulo: 'Ajouter une note',
   dia: 'Date',
   hora: 'Heure',
+  escolherDia: 'Choisir la date',
+  escolherHora: 'Choisir l’heure',
+  usar: 'Utiliser',
+  dicaDoMomento: 'Ouvre le choix',
+  noFuturo:
+    'Ce moment n’est pas encore arrivé. Choisissez une date et une heure jusqu’à maintenant.',
   observacao: 'Note (facultative)',
   exemploDaObservacao: 'Que s’est-il passé?',
   ajuda: 'Choisissez les détails. Seules la date et l’heure sont requises.',
@@ -15,6 +21,13 @@ export const registro: Textos['registro'] = {
     banheiro: 'Toilette',
     momento_dificil: 'Moment difficile',
     momento_bom: 'Beau moment',
+  },
+  grupos: {
+    sono: { como: 'Déroulement' },
+    alimentacao: { refeicao: 'Repas', como: 'Déroulement' },
+    banheiro: { oQue: 'Quoi', onde: 'Où' },
+    momento_dificil: { duracao: 'Durée', contexto: 'Contexte' },
+    momento_bom: { contexto: 'Contexte' },
   },
   detalhes: {
     sono: {

@@ -41,7 +41,8 @@ vi.mock('@/data/banco/banco', () => ({ abrirBanco: vi.fn() }))
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
-vi.mock('expo-router', () => ({
+vi.mock('expo-router', async () => ({
+  ...(await import('./apoio/foco')),
   DefaultTheme: { colors: {} },
   Redirect: ({ href }: { href: string }) => createElement('Redirect', { href }),
   useRouter: () => router,
@@ -74,7 +75,7 @@ it('o app só tem as rotas previstas', () => {
     [
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
-      ...['ajustes', 'seguranca', 'sessao'],
+      ...['ajustes', 'novo-registro', 'seguranca', 'sessao'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -119,6 +120,7 @@ describe('por link', () => {
     ['/resumo', '(abas)/resumo'],
     ['/ajustes', 'ajustes'],
     ['/seguranca', 'seguranca'],
+    ['/novo-registro?tema=sono', 'novo-registro'],
     ['/nao-existe', '+not-found'],
   ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
 

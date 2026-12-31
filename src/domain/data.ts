@@ -54,3 +54,10 @@ export function somarDias(data: Data, dias: number): Data {
   utc.setUTCDate(utc.getUTCDate() + dias)
   return utc.toISOString().slice(0, 10)
 }
+
+/**
+ * Se este dia e esta hora ainda não chegaram, pelo relógio do aparelho. Compara o que está escrito, sem
+ * passar por UTC: na volta do horário de verão, a mesma hora acontece duas vezes, e as duas valem.
+ */
+export const aindaNaoChegou = (dia: Data, hora: Hora, agora: Date): boolean =>
+  `${conferirData(dia)}T${conferirHora(hora)}` > `${dataDe(agora)}T${horaDe(agora)}`

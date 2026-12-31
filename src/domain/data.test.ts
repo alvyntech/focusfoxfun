@@ -1,6 +1,14 @@
-import { expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
-import { conferirData, conferirHora, dataDe, horaDe, instanteDe, somarDias } from './data'
+import {
+  aindaNaoChegou,
+  conferirData,
+  conferirHora,
+  dataDe,
+  horaDe,
+  instanteDe,
+  somarDias,
+} from './data'
 
 it.each(['2026-03-02', '2024-02-29', '2026-12-31'])('aceita %s', (data) => {
   expect(conferirData(data)).toBe(data)
@@ -39,4 +47,17 @@ it.each([
   ['2026-03-07', 2, '2026-03-09'],
 ])('%s com %i dias é %s', (data, dias, esperada) => {
   expect(somarDias(data, dias)).toBe(esperada)
+})
+
+describe('um momento que ainda não chegou', () => {
+  const agora = new Date(2026, 2, 10, 14, 5)
+  it.each([
+    ['2026-03-10', '14:05', false],
+    ['2026-03-10', '14:06', true],
+    ['2026-03-11', '00:00', true],
+    ['2026-03-09', '23:59', false],
+    ['2025-12-31', '23:59', false],
+  ])('%s às %s: %s', (dia, hora, esperado) => {
+    expect(aindaNaoChegou(dia, hora, agora)).toBe(esperado)
+  })
 })

@@ -11,10 +11,15 @@ import { useCores } from '@/design-system/useCores'
 import { useTextos } from '@/features/idioma/useTextos'
 import { RolagemComTeclado } from './RolagemComTeclado'
 
-type Props = { titulo: string; children: ReactNode }
+type Props = {
+  titulo: string
+  children: ReactNode
+  /** Fica preso embaixo, sempre à vista, como o botão Salvar. */
+  rodape?: ReactNode
+}
 
 /** A moldura das telas que abrem por cima das abas, com o botão de voltar. */
-export function TelaEmpilhada({ titulo, children }: Props) {
+export function TelaEmpilhada({ titulo, children, rodape }: Props) {
   const cores = useCores()
   const router = useRouter()
   const { navegacao } = useTextos()
@@ -25,6 +30,7 @@ export function TelaEmpilhada({ titulo, children }: Props) {
     <SafeAreaView style={[estilos.tela, { backgroundColor: cores.fundo }]}>
       <RolagemComTeclado
         aoVoltar={voltar}
+        rodape={rodape && <View style={estilos.rodape}>{rodape}</View>}
         topo={
           <View style={estilos.topo}>
             <BotaoDeIcone rotulo={navegacao.voltar} icone={ArrowLeft} aoTocar={voltar} />
@@ -43,4 +49,5 @@ export function TelaEmpilhada({ titulo, children }: Props) {
 const estilos = StyleSheet.create({
   tela: { flex: 1 },
   topo: { flexDirection: 'row', paddingHorizontal: ESPACO.p, paddingVertical: ESPACO.pp },
+  rodape: { gap: ESPACO.p, paddingHorizontal: ESPACO.g, paddingVertical: ESPACO.p },
 })

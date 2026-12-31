@@ -5,6 +5,7 @@ import { Botao } from '@/design-system/Botao'
 import { Cartao } from '@/design-system/Cartao'
 import { Livro } from '@/design-system/ilustracoes/Livro'
 import { Texto } from '@/design-system/Texto'
+import { BotoesDosTemas } from '@/features/diario/BotoesDosTemas'
 import { useTextos } from '@/features/idioma/useTextos'
 import { TelaDeAba } from '@/features/navegacao/TelaDeAba'
 
@@ -35,6 +36,9 @@ export function TelaInicial() {
           {inicio.diario.titulo}
         </Texto>
         <Texto cor="textoSecundario">{inicio.diario.descricao}</Texto>
+        <BotoesDosTemas
+          aoEscolher={(tema) => router.navigate({ pathname: '/novo-registro', params: { tema } })}
+        />
         <Botao
           tipo="secundario"
           rotulo={inicio.diario.abrir}
