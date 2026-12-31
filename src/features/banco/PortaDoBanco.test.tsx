@@ -2,25 +2,30 @@ import { act } from 'react'
 import { beforeEach, expect, it, vi } from 'vitest'
 
 import type { FalhaAoAbrir } from '@/data/banco/abertura'
-import { PREFERENCIAS_PADRAO } from '@/domain/preferencias'
+import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 import { IDIOMAS } from '@/locales'
+import { escolher } from '../../../tests/apoio/preferencias'
 import { renderizar, textoDe, todos } from '../../../tests/apoio/renderizar'
 import { PortaDoBanco, useBanco } from './PortaDoBanco'
 
-const { abrirBanco, lerPreferencias } = vi.hoisted(() => ({
-  abrirBanco: vi.fn(),
-  lerPreferencias: vi.fn(),
-}))
+const { abrirBanco } = vi.hoisted(() => ({ abrirBanco: vi.fn() }))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco }))
-vi.mock('@/data/preferencias/arquivo', () => ({ lerPreferencias }))
+vi.mock('@/data/preferencias/arquivo', () => import('../../../tests/apoio/preferencias'))
 
 const Diario = () => `diário ${(useBanco() as unknown as { nome: string }).nome}`
-const porta = () => renderizar(<PortaDoBanco>{<Diario />}</PortaDoBanco>)
+const porta = () =>
+  renderizar(
+    <PreferenciasProvider>
+      <PortaDoBanco>
+        <Diario />
+      </PortaDoBanco>
+    </PreferenciasProvider>,
+  )
 const falhar = (falha: FalhaAoAbrir) => ({ tipo: 'falha', falha })
 
 beforeEach(() => {
   abrirBanco.mockReset()
-  lerPreferencias.mockReturnValue({ ...PREFERENCIAS_PADRAO, idioma: 'pt-BR' })
+  escolher()
 })
 
 it('mostra o app só depois de o banco abrir', async () => {
@@ -50,7 +55,7 @@ it('um erro que ninguém previu também tem explicação', async () => {
 })
 
 it('fala o idioma escolhido, mesmo com o banco fechado', async () => {
-  lerPreferencias.mockReturnValue({ ...PREFERENCIAS_PADRAO, idioma: 'en-CA' })
+  escolher({ idioma: 'en-CA' })
   abrirBanco.mockResolvedValue(falhar('sem-cifra'))
   expect(textoDe(await porta())).toContain(IDIOMAS['en-CA'].banco.falhas['sem-cifra'].titulo)
 })

@@ -21,7 +21,7 @@
       }
     },
     "plugins": [
-      "expo-router",
+      ["expo-router", { "sitemap": false }],
       "expo-status-bar",
       "expo-system-ui",
       ["expo-sqlite", { "useSQLCipher": true }],

@@ -90,6 +90,7 @@ export function TelaDeComponentes() {
           <Texto variante="apoio" cor="textoSecundario">
             Texto de apoio
           </Texto>
+          <Texto variante="etiqueta">Nome de aba</Texto>
           <Texto variante="rotulo" cor="destaque">
             Texto em destaque
           </Texto>

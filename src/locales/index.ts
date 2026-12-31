@@ -1,17 +1,11 @@
-import { banco as bancoEnCA } from './en-CA/banco'
-import { privacidade as privacidadeEnCA } from './en-CA/privacidade'
-import { banco } from './pt-BR/banco'
-import { privacidade } from './pt-BR/privacidade'
+import { enCA } from './en-CA'
+import { ptBR } from './pt-BR'
 
-const ptBR = { banco, privacidade }
-
+/** O português define as chaves. Outro idioma que esqueça uma delas não compila. */
 export type Textos = typeof ptBR
 
 // A #27 traz a troca de idioma e o fr-CA.
-export const IDIOMAS = {
-  'pt-BR': ptBR,
-  'en-CA': { banco: bancoEnCA, privacidade: privacidadeEnCA },
-} satisfies Record<string, Textos>
+export const IDIOMAS = { 'pt-BR': ptBR, 'en-CA': enCA } satisfies Record<string, Textos>
 
 /** Os textos do idioma pedido, ou do mais próximo que o app já tem. */
 export function textosDe(idioma: string): Textos {

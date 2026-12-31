@@ -90,6 +90,8 @@ export const TEXTO = {
   corpo: { fontFamily: 'Inter', fontWeight: '400', fontSize: 16, lineHeight: 24 },
   rotulo: { fontFamily: 'Inter', fontWeight: '600', fontSize: 15, lineHeight: 23 },
   apoio: { fontFamily: 'Inter', fontWeight: '400', fontSize: 14, lineHeight: 22 },
+  /** Só para o nome das abas: neste tamanho, os cinco cabem lado a lado em uma tela de 320. */
+  etiqueta: { fontFamily: 'Inter', fontWeight: '600', fontSize: 11 },
 } as const
 
 export type VarianteDeTexto = keyof typeof TEXTO
