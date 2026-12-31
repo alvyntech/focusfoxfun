@@ -1,0 +1,12 @@
+# Textos são formatados à mão
+*.md
+
+.claude/
+docs/
+
+.expo/
+dist/
+ios/
+android/
+expo-env.d.ts
+package-lock.json
