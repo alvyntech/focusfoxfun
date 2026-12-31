@@ -35,7 +35,7 @@ export function exigirConteudoLiberado(pacote: Pacote, catalogo: Catalogo = lerC
       ...problemas.map((problema) => `- ${problema}`),
       '',
       'Regras em src/conteudo/README.md. Para desenvolver com rascunhos, use npm start ou',
-      'npm run bundle, ou defina PIPALI_PACOTE=desenvolvimento.',
+      'npm run bundle, ou defina FOCUSFOXFUN_PACOTE=desenvolvimento.',
     ].join('\n'),
   )
 }

@@ -43,7 +43,7 @@ it.each(['expo-notifications', 'expo-sqlite', 'react-native-svg', 'segment', '@s
 
 it('acha a que entra por meio de outra', () => {
   const packages = {
-    '': { name: 'pipali' },
+    '': { name: 'focusfoxfun' },
     'node_modules/inocente': {},
     'node_modules/inocente/node_modules/@sentry/core': {},
   }

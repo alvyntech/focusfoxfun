@@ -1,5 +1,7 @@
 export const navegacao = {
-  marca: 'Pipali',
+  marca: 'FocusFoxFun',
+  /** Parte da marca: fica em inglês em todos os idiomas. */
+  lema: 'Play while you wait',
   abas: {
     inicio: 'Início',
     juntos: 'Juntos',

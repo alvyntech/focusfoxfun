@@ -1,6 +1,6 @@
 # Perguntas e respostas sobre a v1
 
-Entrevista de 31/12/2026 sobre o [PRD](../prd-pipali.md), o [backlog](backlog-v1.md) e o [protótipo](../prototype/README.md). As 32 recomendações foram aceitas. A Q5 e a Q8 receberam um pedido de notificação, resolvido nas Q12 a Q14.
+Entrevista de 31/12/2026 sobre o [PRD](../prd-focusfoxfun.md), o [backlog](backlog-v1.md) e o [protótipo](../prototype/README.md). As 32 recomendações foram aceitas. A Q5 e a Q8 receberam um pedido de notificação, resolvido nas Q12 a Q14.
 
 Os termos estão no [glossário](../GLOSSARY.md), e as decisões difíceis de reverter, nos [ADRs](../adr/). O PRD, o backlog e as issues foram atualizados com estas respostas no mesmo dia.
 
@@ -133,7 +133,7 @@ Os termos estão no [glossário](../GLOSSARY.md), e as decisões difíceis de re
 ### Q25 · Notificação na tela bloqueada
 **Pergunta:** outras pessoas podem ver. O que ela diz?
 
-**Resposta:** só “Pipali: como foi a semana?”, sem criança, diário ou consulta.
+**Resposta:** só “FocusFoxFun: como foi a semana?”, sem criança, diário ou consulta.
 
 ### Q26 · Senha da cópia cifrada perdida
 **Pergunta:** há recuperação?

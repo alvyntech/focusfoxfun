@@ -1,14 +1,14 @@
-# Pipali pilot agreement
+# FocusFoxFun pilot agreement
 
-> **Draft of December 31, 2026, pending legal review. Do not use yet.** No lawyer has read this text, and no native speaker has reviewed the English. The weekly reminder has not been checked on a device yet ([#49](https://github.com/alvyntech/pipali/issues/49)). Fill in the brackets in a copy kept outside this public repository. [Português](termo-do-piloto.md)
+> **Draft of December 31, 2026, pending legal review. Do not use yet.** No lawyer has read this text, and no native speaker has reviewed the English. The weekly reminder has not been checked on a device yet ([#49](https://github.com/alvyntech/focusfoxfun/issues/49)). Fill in the brackets in a copy kept outside this public repository. [Português](termo-do-piloto.md)
 
-## Using Pipali for four weeks
+## Using FocusFoxFun for four weeks
 
 You have been invited to use an app that is being tested. Take your time and ask any questions before you agree. Taking part is your choice. It does not affect any service or your place on any waiting list.
 
 **Who we are.** Alvyn Tech, [legal name and address, to be filled in]. You will be talking with [name, to be filled in]. Contact: [pilot email, to be filled in].
 
-**What Pipali is.** An app for families with a child aged 0 to 5 who are waiting for an assessment or services. It has play activities, mini lessons for the adult, a journal and a summary for the appointment. It does not screen or diagnose, does not monitor what you write and does not replace a professional. In an emergency, call 911.
+**What FocusFoxFun is.** An app for families with a child aged 0 to 5 who are waiting for an assessment or services. It has play activities, mini lessons for the adult, a journal and a summary for the appointment. It does not screen or diagnose, does not monitor what you write and does not replace a professional. In an emergency, call 911.
 
 **Why we are doing this pilot.** To learn whether the app helps during the wait and works in daily life. We are testing the app, not you or the child.
 
@@ -20,7 +20,7 @@ You have been invited to use an app that is being tested. Take your time and ask
 
 **What we ask by email.** How many days you used the app, how many Together sessions you did and how it went. The app prepares the message with the days and the sessions. A day of use is one when you wrote an entry, did a session or read a mini lesson. You read, change or delete anything before sending, and nothing goes out unless you tap send.
 
-**The reminder.** If you turn it on in **Settings** and allow it, your device shows “Pipali: how was your week?” once a week. There are four reminders, and then they stop on their own. You can say no, or turn it off in **Settings**, and nothing in the app stops working.
+**The reminder.** If you turn it on in **Settings** and allow it, your device shows “FocusFoxFun: how was your week?” once a week. There are four reminders, and then they stop on their own. You can say no, or turn it off in **Settings**, and nothing in the app stops working.
 
 **What we ask in the conversations.** What helped, what was confusing, whether there was an appointment during the pilot and whether the summary was used. You can skip any question. [How to ask the professional who saw the summary whether it saved time, to be decided.]
 
@@ -63,7 +63,7 @@ We store this in [service and country]. Only [names or roles] have access. We do
 
 You can leave at any time without giving a reason. Write “I want to leave” to the contact above, or just stop replying.
 
-- We will send no more messages. The reminder comes from your device, and we cannot turn it off from here: turn it off in **Settings**, in Pipali, or uninstall the app.
+- We will send no more messages. The reminder comes from your device, and we cannot turn it off from here: turn it off in **Settings**, in FocusFoxFun, or uninstall the app.
 - Your journal stays with you. Save a copy or an export if you want to keep it, and use **Delete everything** before you uninstall.
 - You can ask to see, correct or delete your emails and the notes from our conversations. Once findings have been combined without identifying anyone, we cannot separate your part.
 

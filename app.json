@@ -1,19 +1,19 @@
 {
   "expo": {
-    "name": "Pipali",
-    "slug": "pipali",
-    "scheme": "pipali",
+    "name": "FocusFoxFun",
+    "slug": "focusfoxfun",
+    "scheme": "focusfoxfun",
     "version": "0.1.0",
     "platforms": ["ios", "android"],
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/marca/icone.png",
     "ios": {
-      "bundleIdentifier": "com.alvyntech.pipali",
+      "bundleIdentifier": "com.alvyntech.focusfoxfun",
       "supportsTablet": true
     },
     "android": {
-      "package": "com.alvyntech.pipali",
+      "package": "com.alvyntech.focusfoxfun",
       "adaptiveIcon": {
         "foregroundImage": "./assets/marca/icone-android-frente.png",
         "monochromeImage": "./assets/marca/icone-android-mono.png",

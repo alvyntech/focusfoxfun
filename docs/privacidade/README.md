@@ -1,6 +1,6 @@
 # Privacidade
 
-O que as regras pedem ao Pipali e o que ainda precisa de advogado.
+O que as regras pedem ao FocusFoxFun e o que ainda precisa de advogado.
 
 | Documento | O que tem |
 |---|---|
@@ -29,8 +29,8 @@ O que a política diz do TestFlight e do teste do Google Play vem da [página do
 - [ ] Preencher os colchetes: razão social, responsável pela privacidade, contatos, prazos, onde as mensagens ficam e quem as lê
 - [ ] Revisão jurídica dos cinco textos, com as [dúvidas](duvidas-juridicas.md) D1, D2, D5, D6, D9, D10 e D11
 - [ ] Revisão nativa em inglês e em francês
-- [ ] Conferir em aparelho o que “Só na versão do piloto” e o termo dizem do lembrete, inclusive o cancelamento em **Apagar tudo**. Os textos já seguem o código da [#49](https://github.com/alvyntech/pipali/issues/49)
+- [ ] Conferir em aparelho o que “Só na versão do piloto” e o termo dizem do lembrete, inclusive o cancelamento em **Apagar tudo**. Os textos já seguem o código da [#49](https://github.com/alvyntech/focusfoxfun/issues/49)
 - [ ] Conferir em aparelho o que os textos dizem de backup, arquivos temporários, lista de recentes e apagar tudo
 - [ ] Conferir as permissões do Android no pacote final: só devem ficar as de [Permissões do Android](permissoes-do-android.md)
 - [ ] Fazer a avaliação de impacto
-- [ ] Tirar os avisos de rascunho, publicar em uma página que abra antes da instalação e pôr o endereço nas fichas das lojas ([#45](https://github.com/alvyntech/pipali/issues/45)) e no app
+- [ ] Tirar os avisos de rascunho, publicar em uma página que abra antes da instalação e pôr o endereço nas fichas das lojas ([#45](https://github.com/alvyntech/focusfoxfun/issues/45)) e no app

@@ -1,13 +1,13 @@
 # Distribuir o piloto
 
-O caminho do código até o celular das famílias, para a pessoa que tem acesso às contas. Issue [#39](https://github.com/alvyntech/pipali/issues/39).
+O caminho do código até o celular das famílias, para a pessoa que tem acesso às contas. Issue [#39](https://github.com/alvyntech/focusfoxfun/issues/39).
 
 **Situação em 31/12/2026: nada foi feito.** Não há conta, projeto no EAS, build nem família convidada. Os comandos abaixo não foram executados. As regras das lojas foram lidas nas páginas oficiais nesse dia e mudam: abra o link antes de cada etapa.
 
 | Documento | Para quem |
 |---|---|
 | Este | Quem prepara as contas e envia as versões |
-| [Instalar o Pipali](instalar.pt-BR.md) e [Install Pipali](install.en-CA.md) | As famílias |
+| [Instalar o FocusFoxFun](instalar.pt-BR.md) e [Install FocusFoxFun](install.en-CA.md) | As famílias |
 | [Relatos de erro](relatos-de-erro.md) | Quem recebe as mensagens |
 
 **Este repositório é público.** Senhas, chaves, contratos, contatos das famílias e links de convite ficam fora dele.
@@ -18,10 +18,10 @@ O build do piloto para sozinho enquanto as duas primeiras linhas não estiverem 
 
 | O quê | Por quê | Issue |
 |---|---|---|
-| Conteúdo revisado, com 6 brincadeiras e 5 microaulas ou mais | O pacote do piloto não aceita rascunho. `npm run conteudo -- piloto` lista o que falta | [#37](https://github.com/alvyntech/pipali/issues/37) |
-| Um endereço de e-mail só do piloto | É para lá que vai a mensagem semanal. **Ele ainda não existe** | [#49](https://github.com/alvyntech/pipali/issues/49) |
-| Nome e identificador decididos | O identificador não muda depois do primeiro envio. Trocar depois separaria as famílias do diário | [#11](https://github.com/alvyntech/pipali/issues/11) |
-| Política, termo e respostas do advogado | As dúvidas D1, D2, D7, D8 e D9 são para antes do piloto | [#40](https://github.com/alvyntech/pipali/issues/40) |
+| Conteúdo revisado, com 6 brincadeiras e 5 microaulas ou mais | O pacote do piloto não aceita rascunho. `npm run conteudo -- piloto` lista o que falta | [#37](https://github.com/alvyntech/focusfoxfun/issues/37) |
+| Um endereço de e-mail só do piloto | É para lá que vai a mensagem semanal. **Ele ainda não existe** | [#49](https://github.com/alvyntech/focusfoxfun/issues/49) |
+| Nome e identificador decididos | O identificador não muda depois do primeiro envio. Trocar depois separaria as famílias do diário | [#11](https://github.com/alvyntech/focusfoxfun/issues/11) |
+| Política, termo e respostas do advogado | As dúvidas D1, D2, D7, D8 e D9 são para antes do piloto | [#40](https://github.com/alvyntech/focusfoxfun/issues/40) |
 
 ## 1. Contas
 
@@ -35,7 +35,7 @@ Prefira conta de organização nas duas lojas. No Google, uma conta pessoal cria
 
 ## 2. Identificador
 
-Hoje é `com.alvyntech.pipali`, no `app.json`, e é provisório. O piloto e a v1.0 usam o mesmo ([Q31](../drafts/perguntas-v1.md)): é isso que faz a atualização manter o diário.
+É `com.alvyntech.focusfoxfun`, no `app.json`, escolhido em 31/12/2026. O piloto e a v1.0 usam o mesmo ([Q31](../drafts/perguntas-v1.md)): é isso que faz a atualização manter o diário.
 
 - [ ] Confirmar o identificador nos dois sistemas, depois da #11
 - [ ] Criar o app no App Store Connect e no Play Console com ele
@@ -118,7 +118,7 @@ npx eas-cli@latest submit --profile piloto --platform ios
 
 - [ ] Baixar o `.aab` do EAS e subir pelo Play Console, no teste interno. Assim não é preciso criar uma chave de serviço do Google
 - [ ] Criar uma lista com o e-mail da conta Google de cada família. Aqui o nosso lado vê o e-mail, e o termo precisa dizer isso
-- [ ] Preencher a [declaração de apps de saúde](https://support.google.com/googleplay/android-developer/answer/14738291) e a ficha, se for para o teste fechado ([#45](https://github.com/alvyntech/pipali/issues/45))
+- [ ] Preencher a [declaração de apps de saúde](https://support.google.com/googleplay/android-developer/answer/14738291) e a ficha, se for para o teste fechado ([#45](https://github.com/alvyntech/focusfoxfun/issues/45))
 - [ ] Copiar o link de participação
 
 Para as próximas versões, dá para criar a chave de serviço e usar `npx eas-cli@latest submit --profile piloto --platform android`. O perfil envia um rascunho para o teste interno, e uma pessoa libera no Play Console.
@@ -129,7 +129,7 @@ Nenhum destes itens foi testado. Faça em um iPhone e em um Android, com dados f
 
 - [ ] O app instala e abre. No Android, preste atenção a isto no primeiro build: ele sai sem o Firebase que o `expo-notifications` declara ([ADR 0002](../adr/0002-notificacao-local-sem-fcm.md))
 - [ ] Ligar o lembrete em **Ajustes** mostra a pergunta do sistema. Recusar não muda o resto do app
-- [ ] O aviso chega com a tela bloqueada e diz só “Pipali: como foi a semana?”. Para não esperar seis dias, adiante o relógio de um aparelho de teste
+- [ ] O aviso chega com a tela bloqueada e diz só “FocusFoxFun: como foi a semana?”. Para não esperar seis dias, adiante o relógio de um aparelho de teste
 - [ ] Tocar nele, com o app aberto e fechado, abre a mensagem, e o botão abre o programa de e-mail com o texto
 - [ ] No Android, o aviso continua marcado depois de reiniciar
 - [ ] **Apagar tudo** cancela o aviso

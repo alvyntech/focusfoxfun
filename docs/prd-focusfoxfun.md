@@ -1,4 +1,4 @@
-# Enquanto Espero · Pipali, nome em teste
+# Enquanto Espero · FocusFoxFun, nome em teste
 
 **PRD de portfólio · 30/12/2026, revisto em 31/12/2026**  
 Protótipo em três idiomas · Ontário · en-CA e pt-BR → fr-CA
@@ -15,7 +15,7 @@ O primeiro mercado é Ontário, incluindo famílias brasileiras recém-chegadas.
 
 ## O que já existe
 
-**Pipali** é o nome usado para experimentar o design. A demonstração HTML inclui três inícios, perfil, ajustes, brincadeiras, microaulas, diário, resumo, exportação JSON e exclusão. As mudanças vivem na aba. Ao recarregar, a sessão se perde e os arquivos exportados ficam legíveis. Usar apenas exemplos fictícios.
+**FocusFoxFun** é o nome usado para experimentar o design. A demonstração HTML inclui três inícios, perfil, ajustes, brincadeiras, microaulas, diário, resumo, exportação JSON e exclusão. As mudanças vivem na aba. Ao recarregar, a sessão se perde e os arquivos exportados ficam legíveis. Usar apenas exemplos fictícios.
 
 Há 12 brincadeiras e 10 microaulas em cada um dos três idiomas. Os seis arquivos indicam estado de protótipo e nenhum item traz as duas aprovações preenchidas. Tradução disponível no HTML não equivale a revisão editorial. A implementação nativa e a persistência precisam de uma entrega própria.
 

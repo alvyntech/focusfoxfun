@@ -1,5 +1,5 @@
 # Segundo caminho do PRD: faz uma brincadeira, pula outra, encerra, revê o diário e escolhe o idioma do resumo.
-appId: com.alvyntech.pipali
+appId: com.alvyntech.focusfoxfun
 name: Adulto e criança de 3 anos
 ---
 - runFlow: { file: partes/comecar.yaml, env: { FAIXA: 2 a 3 anos } }

@@ -1,5 +1,5 @@
 # Vai ao Resumo e acrescenta a primeira pergunta, PERGUNTA.
-appId: com.alvyntech.pipali
+appId: com.alvyntech.focusfoxfun
 ---
 - tapOn: Resumo(, aba .*)?
 - scrollUntilVisible:

@@ -38,7 +38,7 @@ Em `preferencias/`. O idioma do app, o tema, o movimento e o texto maior ficam e
 Em `apagar/`. `pedirApagamento()`, em `banco/banco.ts`, deixa uma marca ao lado do banco. A próxima `abrirBanco()` apaga tudo, tira a marca e cria um banco vazio, mesmo que o app feche no meio. A ordem e os motivos estão no [ADR 0010](../../docs/adr/0010-apagar-tudo-com-marca.md).
 
 - O que fica na pasta do banco ou na pasta temporária do app já é apagado. Um dado guardado em outro lugar, como o lembrete do piloto, pede um passo novo em `partesDoApagamento`.
-- Um arquivo para compartilhar vai em `Paths.cache`, com a extensão `.pipali` ou `.pdf`, ou com um nome `pipali….json`. É assim que o app sabe avisar se um deles não saiu.
+- Um arquivo para compartilhar vai em `Paths.cache`, com a extensão `.focusfoxfun` ou `.pdf`, ou com um nome `focusfoxfun….json`. É assim que o app sabe avisar se um deles não saiu.
 
 ## O lembrete do piloto
 
@@ -46,7 +46,7 @@ Em `lembrete/`. Os avisos ficam na lista do sistema, e não no banco. Só `expo-
 
 ## A cópia cifrada
 
-Em `copia/`. `criarCopia()` lê todas as tabelas e devolve o arquivo `.pipali`. `abrirCopia()` confere a cópia em um banco na memória, e só `trocarDados()` muda o que está guardado. O formato e os motivos estão no [ADR 0009](../../docs/adr/0009-formato-da-copia-cifrada.md).
+Em `copia/`. `criarCopia()` lê todas as tabelas e devolve o arquivo `.focusfoxfun`. `abrirCopia()` confere a cópia em um banco na memória, e só `trocarDados()` muda o que está guardado. O formato e os motivos estão no [ADR 0009](../../docs/adr/0009-formato-da-copia-cifrada.md).
 
 - Uma tabela nova entra na cópia sozinha. Uma regra que o SQLite não confere, como uma data válida, entra em `conferirRegras()`, em `dados.ts`.
 - Uma cópia antiga passa pelas migrações e depois pelas regras de hoje. Tirar um código ou diminuir um limite em `src/domain/` faria o app recusar cópias que as famílias já guardaram.

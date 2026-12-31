@@ -101,7 +101,7 @@ describe('abaixo de 2 anos', () => {
     expect(texto).toContain(inicio.diario.titulo)
   })
 
-  it.each(CAMINHOS)('o link pipali:/%s leva ao início', async (_rota, Tela) => {
+  it.each(CAMINHOS)('o link focusfoxfun:/%s leva ao início', async (_rota, Tela) => {
     await repositorios.perfil.guardar({ apelido: null, faixa: 'abaixo_de_2' })
     esperarOInicio(await abrir(Tela))
   })

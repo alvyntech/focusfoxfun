@@ -58,5 +58,5 @@ export const seguranca: Textos['seguranca'] = {
       'If you have questions about your child’s health or development, talk to a health care provider or paediatrician. You can ask while you wait for a service.',
   },
   oQueNaoFaz:
-    'Pipali does not monitor entries, screen, diagnose or alert anyone. What you see here does not change with what you write.',
+    'FocusFoxFun does not monitor entries, screen, diagnose or alert anyone. What you see here does not change with what you write.',
 }

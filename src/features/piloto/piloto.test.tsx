@@ -179,7 +179,7 @@ it('trocar o idioma do app troca o texto dos avisos marcados', async () => {
   await tocarE(tela, lembrete.ligar)
   await tocarE(tela, 'English (Canada)')
   const textos = [...avisos.marcados.values()].map(({ content }) => content.body)
-  expect(textos).toEqual(Array(4).fill('Pipali: how was your week?'))
+  expect(textos).toEqual(Array(4).fill('FocusFoxFun: how was your week?'))
 })
 
 const TEXTO = `Semana: 10 de jan. de 2027 a 16 de jan. de 2027
@@ -201,7 +201,7 @@ it('a mensagem leva só as contagens da semana e vai para o endereço do piloto'
   expect(sistema.linksAbertos).toHaveLength(1)
   const link = new URL(sistema.linksAbertos[0]!)
   expect(link.protocol + link.pathname).toBe('mailto:piloto@ficticio.test')
-  expect(link.searchParams.get('subject')).toBe('Pipali: como foi a semana?')
+  expect(link.searchParams.get('subject')).toBe('FocusFoxFun: como foi a semana?')
   expect(link.searchParams.get('body')).toBe(`${TEXTO}\n`.replaceAll('\n', '\r\n'))
   for (const particular of ['Lia', 'Texto particular', 'sono', 'Sono'])
     expect(decodeURIComponent(link.href)).not.toContain(particular)

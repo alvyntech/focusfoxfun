@@ -65,7 +65,7 @@ beforeEach(() => {
 
 it('desistir de escolher o arquivo ou a pasta não é um erro', async () => {
   expect(await escolherArquivo()).toBeNull()
-  expect(await salvarEmPasta(COPIA, 'a.pipali')).toBe(false)
+  expect(await salvarEmPasta(COPIA, 'a.focusfoxfun')).toBe(false)
 })
 
 it('não lê um arquivo grande demais para ser uma cópia', async () => {
@@ -79,23 +79,23 @@ it('não lê um arquivo grande demais para ser uma cópia', async () => {
 })
 
 it('compartilha o arquivo e não acumula os anteriores', async () => {
-  await compartilhar(COPIA, 'antiga.pipali')
-  await compartilhar(COPIA, 'nova.pipali')
-  expect([...disco.arquivos.keys()]).toEqual(['cache/copias/nova.pipali'])
-  expect(shareAsync.mock.lastCall?.[0]).toBe('cache/copias/nova.pipali')
+  await compartilhar(COPIA, 'antiga.focusfoxfun')
+  await compartilhar(COPIA, 'nova.focusfoxfun')
+  expect([...disco.arquivos.keys()]).toEqual(['cache/copias/nova.focusfoxfun'])
+  expect(shareAsync.mock.lastCall?.[0]).toBe('cache/copias/nova.focusfoxfun')
 })
 
 it('salva na pasta, acusa um arquivo que ficou pela metade e não o deixa lá', async () => {
   disco.pasta = 'cartao'
-  expect(await salvarEmPasta(COPIA, 'a.pipali')).toBe(true)
-  expect(disco.arquivos.get('cartao/a.pipali')).toEqual(COPIA)
+  expect(await salvarEmPasta(COPIA, 'a.focusfoxfun')).toBe(true)
+  expect(disco.arquivos.get('cartao/a.focusfoxfun')).toEqual(COPIA)
 
   disco.cortarEm = 2
-  await expect(salvarEmPasta(COPIA, 'b.pipali')).rejects.toThrow('incompleto')
+  await expect(salvarEmPasta(COPIA, 'b.focusfoxfun')).rejects.toThrow('incompleto')
   disco.semEspaco = true
-  await expect(salvarEmPasta(COPIA, 'c.pipali')).rejects.toThrow('sem espaço')
-  expect([...disco.arquivos.keys()]).toEqual(['cartao/a.pipali'])
+  await expect(salvarEmPasta(COPIA, 'c.focusfoxfun')).rejects.toThrow('sem espaço')
+  expect([...disco.arquivos.keys()]).toEqual(['cartao/a.focusfoxfun'])
 
   disco.apaga = false
-  await expect(salvarEmPasta(COPIA, 'd.pipali')).rejects.toThrow('sem espaço')
+  await expect(salvarEmPasta(COPIA, 'd.focusfoxfun')).rejects.toThrow('sem espaço')
 })

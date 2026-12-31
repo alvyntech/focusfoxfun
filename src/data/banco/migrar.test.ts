@@ -97,7 +97,7 @@ it('cria o banco vazio na versão atual, com as chaves estrangeiras ligadas', as
 
 // Passa por todas as migrações, inclusive as que ainda vão existir.
 it('fechar, atualizar e reabrir preserva tudo', async () => {
-  const pasta = mkdtempSync(join(tmpdir(), 'pipali-'))
+  const pasta = mkdtempSync(join(tmpdir(), 'focusfoxfun-'))
   const arquivo = join(pasta, 'diario.db')
   try {
     const antiga = conexaoDeTeste(arquivo)

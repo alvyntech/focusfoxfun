@@ -1,14 +1,14 @@
-# Política de privacidade do Pipali
+# Política de privacidade do FocusFoxFun
 
-> **Rascunho de 31/12/2026. Ainda não vale e não foi publicado.** Nenhum advogado leu este texto. O que está entre colchetes falta preencher. A parte “Só na versão do piloto” segue o código e ainda não foi conferida em aparelho ([#49](https://github.com/alvyntech/pipali/issues/49)). [English](privacy-policy.en-CA.md) · [Français](politique-de-confidentialite.fr-CA.md)
+> **Rascunho de 31/12/2026. Ainda não vale e não foi publicado.** Nenhum advogado leu este texto. O que está entre colchetes falta preencher. A parte “Só na versão do piloto” segue o código e ainda não foi conferida em aparelho ([#49](https://github.com/alvyntech/focusfoxfun/issues/49)). [English](privacy-policy.en-CA.md) · [Français](politique-de-confidentialite.fr-CA.md)
 
-**Em poucas palavras.** O diário fica cifrado no seu aparelho. O Pipali não tem conta, anúncios nem medição de uso, e nós não recebemos o que você escreve. Algo só sai do app quando você manda.
+**Em poucas palavras.** O diário fica cifrado no seu aparelho. O FocusFoxFun não tem conta, anúncios nem medição de uso, e nós não recebemos o que você escreve. Algo só sai do app quando você manda.
 
-## Quem faz o Pipali
+## Quem faz o FocusFoxFun
 
 Alvyn Tech, [razão social e endereço, a preencher]. Responsável pela privacidade: [nome ou cargo, a preencher]. Contato: [e-mail, a preencher].
 
-O Pipali é para adultos que cuidam de uma criança de 0 a 5 anos. Em Juntos, a criança participa ao lado do adulto. O app não faz triagem nem diagnóstico.
+O FocusFoxFun é para adultos que cuidam de uma criança de 0 a 5 anos. Em Juntos, a criança participa ao lado do adulto. O app não faz triagem nem diagnóstico.
 
 ## O que o app guarda
 
@@ -49,7 +49,7 @@ Só por um toque seu, e para onde você escolher. Depois disso, valem as regras 
 
 | O quê | O que leva | Tem senha? |
 |---|---|---|
-| **Cópia cifrada** | Tudo, menos as quatro escolhas acima. Sem a senha, dá para ver que é do Pipali, o dia e o tamanho | Sim |
+| **Cópia cifrada** | Tudo, menos as quatro escolhas acima. Sem a senha, dá para ver que é do FocusFoxFun, o dia e o tamanho | Sim |
 | **Resumo em PDF** | O apelido, a faixa etária, as perguntas e os registros dos últimos 14 dias que cabem na folha, com as contagens por tema. Não leva sessões | Não |
 | **Texto completo do resumo** | O mesmo, com o que não coube na folha | Não |
 | **Exportação** | Tudo o que o app guarda, menos os códigos e números de ordem | Não |
@@ -58,13 +58,13 @@ Quem receber um arquivo sem senha pode ler e repassar. Releia antes de mandar.
 
 Para compartilhar, o app cria um arquivo temporário. O PDF e a exportação são apagados depois: no iPhone, ao fechar o compartilhamento; no Android, cerca de um minuto depois. Se o app fechar antes, ele tenta de novo ao abrir. A cópia cifrada que você compartilha fica na pasta temporária até a próxima, até você apagar tudo ou até o sistema limpar a pasta.
 
-O texto que você copia fica na área de transferência do aparelho. O Pipali não o apaga de lá.
+O texto que você copia fica na área de transferência do aparelho. O FocusFoxFun não o apaga de lá.
 
 Em **Segurança**, os botões abrem o telefone ou o navegador. Quem atende vê a ligação como qualquer outra, e o site recebe o que todo site recebe, como o endereço de internet do aparelho. Nada do diário vai junto.
 
 ## Só na versão do piloto
 
-Se você ligar o lembrete em Ajustes e permitir, o próprio aparelho mostra o aviso “Pipali: como foi a semana?” uma vez por semana, quatro vezes. Recusar não bloqueia nada, e dá para desligar quando quiser.
+Se você ligar o lembrete em Ajustes e permitir, o próprio aparelho mostra o aviso “FocusFoxFun: como foi a semana?” uma vez por semana, quatro vezes. Recusar não bloqueia nada, e dá para desligar quando quiser.
 
 Ao tocar, o app mostra a mensagem da semana: as datas, quantos dias você usou o app, quantas sessões de Juntos fez e a pergunta “Como foi?”. Um botão a abre no seu programa de e-mail, para [e-mail do piloto, a preencher]. O apelido e o conteúdo do diário não entram. Você muda o que quiser e só envia se quiser. O app não guarda a sua resposta.
 
@@ -91,8 +91,8 @@ Não vendemos esses dados nem usamos em anúncio.
 
 ## O que depende do seu aparelho
 
-- O Pipali não pede senha. Quem usa o aparelho desbloqueado pode ler o diário. Mantenha o bloqueio de tela ligado.
-- Na lista de apps recentes, a imagem do Pipali fica coberta. No Android 12 ou mais antigo, isso também impede capturas de tela.
+- O FocusFoxFun não pede senha. Quem usa o aparelho desbloqueado pode ler o diário. Mantenha o bloqueio de tela ligado.
+- Na lista de apps recentes, a imagem do FocusFoxFun fica coberta. No Android 12 ou mais antigo, isso também impede capturas de tela.
 - Alguns teclados aprendem ou enviam o que você digita. Veja as opções do seu.
 
 ## Seus direitos

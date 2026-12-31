@@ -22,7 +22,7 @@ const montar = (dados: Partial<DadosDaFamilia> = {}, idioma: 'pt-BR' | 'en-CA' =
 it.each(['pt-BR', 'en-CA'] as const)('diz o formato, a versão e o aviso em %s', (idioma) => {
   const { campos } = IDIOMAS[idioma].exportar
   expect(montar({}, idioma)).toMatchObject({
-    ...{ formato: 'pipali-exportacao', versao: VERSAO_DA_EXPORTACAO, idioma },
+    ...{ formato: 'focusfoxfun-exportacao', versao: VERSAO_DA_EXPORTACAO, idioma },
     aviso: campos.aviso,
     // O dia e a hora do aparelho, mesmo perto da meia-noite.
     [campos.geradoEm]: '2026-03-10 23:05',

@@ -1,14 +1,16 @@
-# Pipali: brincadeiras, microaulas e diário para famílias à espera de uma avaliação infantil
+# FocusFoxFun - Play while you wait
 
-![Pipali. Um tempo só de vocês. Uma raposa adulta e um filhote empinam uma pipa.](docs/design/og/pipali-og.png)
+Brincadeiras, microaulas e diário para famílias à espera de uma avaliação infantil.
 
-Pipali é um projeto de app para famílias com crianças de 0 a 5 anos que aguardam uma avaliação do desenvolvimento, inclusive de autismo, ou um atendimento. Ele ajuda o adulto a escolher algo simples para fazer hoje e a chegar à próxima consulta com exemplos anotados.
+![FocusFoxFun. Play while you wait. Uma raposa adulta e um filhote empinam uma pipa.](docs/design/og/focusfoxfun-og.png)
+
+FocusFoxFun é um projeto de app para famílias com crianças de 0 a 5 anos que aguardam uma avaliação do desenvolvimento, inclusive de autismo, ou um atendimento. Ele ajuda o adulto a escolher algo simples para fazer hoje e a chegar à próxima consulta com exemplos anotados.
 
 O primeiro mercado é Ontário, no Canadá, com atenção às famílias recém-chegadas: a interface pode ficar em português e o resumo da consulta, em inglês.
 
-**Situação:** o protótipo está pronto, e o app para iOS e Android também: todas as telas da v1 existem e passam pelos testes automatizados. Nada foi ainda aberto em um aparelho de verdade, e nenhum build foi compilado. O catálogo tem 12 brincadeiras e 10 microaulas, mas nenhuma tem a revisão profissional e de pessoa autista que o piloto exige. Pipali é um nome em teste.
+**Situação:** o protótipo está pronto, e o app para iOS e Android também: todas as telas da v1 existem e passam pelos testes automatizados. Nada foi ainda aberto em um aparelho de verdade, e nenhum build foi compilado. O catálogo tem 12 brincadeiras e 10 microaulas, mas nenhuma tem a revisão profissional e de pessoa autista que o piloto exige. FocusFoxFun é um nome em teste.
 
-[Protótipo](docs/prototype/README.md) · [PRD](docs/prd-pipali.md) · [Board](https://github.com/orgs/alvyntech/projects/12) · [Issues](../../issues) · [In English](#in-english) · [En français](#en-français)
+[Protótipo](docs/prototype/README.md) · [PRD](docs/prd-focusfoxfun.md) · [Board](https://github.com/orgs/alvyntech/projects/12) · [Issues](../../issues) · [In English](#in-english) · [En français](#en-français)
 
 ![Telas Início, Juntos, Diário e Resumo do protótipo, com dados fictícios](docs/design/media/telas-do-prototipo.png)
 
@@ -33,12 +35,12 @@ Abaixo de 2 anos, só o adulto usa o app, com microaulas e diário.
 - **Conforto sensorial.** Som desligado no início, movimento reduzido, texto maior e tema claro ou escuro.
 - **Conteúdo revisado.** Nada chega às famílias sem revisão profissional e de uma pessoa autista.
 
-O Pipali não faz triagem nem diagnóstico e não substitui profissionais de saúde.
+O FocusFoxFun não faz triagem nem diagnóstico e não substitui profissionais de saúde.
 
 ## Experimentar o protótipo
 
 ```bash
-git clone https://github.com/alvyntech/pipali.git
+git clone https://github.com/alvyntech/focusfoxfun.git
 ```
 
 Abra `docs/prototype/onboarding.html` no navegador para começar do zero, ou `docs/prototype/index.html` para ver um exemplo preenchido. Não há nada para instalar. Use dados fictícios: tudo some ao recarregar a página.
@@ -58,8 +60,8 @@ O app usa um build de desenvolvimento próprio, e não o Expo Go, porque o banco
 **Primeira vez**
 
 ```bash
-git clone https://github.com/alvyntech/pipali.git
-cd pipali
+git clone https://github.com/alvyntech/focusfoxfun.git
+cd focusfoxfun
 npm ci
 npm run android   # ou: npm run ios
 ```
@@ -81,7 +83,7 @@ O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o ser
 | `npm run conteudo:dossie` | Refaz o [dossiê de revisão](docs/conteudo/dossie.md) a partir do conteúdo |
 | `npm run icones` | Refaz os ícones do app a partir de `docs/prototype/marca/` |
 
-Sem os comandos acima, o Metro usa o pacote público e para, porque nenhum texto foi revisado. É de propósito ([ADR 0008](docs/adr/0008-trava-de-conteudo.md)). Se usar `npx expo` direto ou compilar pelo Xcode ou Android Studio, defina `PIPALI_PACOTE=desenvolvimento`.
+Sem os comandos acima, o Metro usa o pacote público e para, porque nenhum texto foi revisado. É de propósito ([ADR 0008](docs/adr/0008-trava-de-conteudo.md)). Se usar `npx expo` direto ou compilar pelo Xcode ou Android Studio, defina `FOCUSFOXFUN_PACOTE=desenvolvimento`.
 
 Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
 
@@ -102,9 +104,9 @@ Cada pull request passa por essas verificações e pelo bundle de iOS e Android 
 | `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
 | [`.maestro/`](.maestro/README.md) | Os roteiros para emulador e simulador, com os dois caminhos do PRD e a atualização. Ainda não rodaram em aparelho |
 
-### Identificador provisório
+### Nome e identificador
 
-O nome Pipali ainda depende da [#11](../../issues/11). Até lá, `com.alvyntech.pipali`, no `app.json`, também é provisório: não o reserve na App Store nem no Google Play. Ele precisa estar decidido antes do primeiro build do piloto, porque trocar depois separaria as famílias do diário que já escreveram.
+O app se chama **FocusFoxFun**, com o lema **Play while you wait**, que fica em inglês em todos os idiomas. O identificador é `com.alvyntech.focusfoxfun`, no `app.json`. Ele não pode mudar depois do primeiro build do piloto, porque isso separaria as famílias do diário que já escreveram. O que falta conferir sobre o nome está na [verificação](docs/marca/verificacao-do-nome.md).
 
 ### Gerar um build para testes
 
@@ -118,7 +120,7 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 
 | Documento | O que tem |
 |---|---|
-| [PRD](docs/prd-pipali.md) | Público, requisitos, critérios de aceite, limites e validação |
+| [PRD](docs/prd-focusfoxfun.md) | Público, requisitos, critérios de aceite, limites e validação |
 | [Glossário](docs/GLOSSARY.md) | Os termos do projeto, e os que evitamos |
 | [Banco](docs/diagrams/database.md) | O que o app guarda no aparelho |
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
@@ -129,7 +131,7 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 | [Validação](docs/validacao/README.md) | Termo, roteiros e modelo de achados. As conversas ainda não aconteceram |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
 | [Piloto](docs/piloto/README.md) | Contas, assinatura, TestFlight, Google Play, instruções para as famílias e relatos de erro |
-| [Verificação do nome](docs/marca/verificacao-do-nome.md) | Marcas, lojas, domínios e pronúncia de "Pipali" |
+| [Verificação do nome](docs/marca/verificacao-do-nome.md) | A escolha de FocusFoxFun, o que falta conferir e a verificação de "Pipali" |
 | [Acessibilidade em aparelhos](docs/design/acessibilidade.md) | Roteiro com leitor de tela, medida dos 2 cm e letra grande. Ninguém percorreu ainda |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |
 
@@ -139,11 +141,11 @@ Não coloque nome, foto, relato ou documento de nenhuma criança em issues, capt
 
 ## In English
 
-**Pipali is a family app with short play ideas, mini lessons and a private journal for parents and caregivers of children aged 0 to 5 who are waiting for a developmental or autism assessment, or for services, starting in Ontario, Canada.** Families can bring a one-page PDF summary to their next appointment, and take an encrypted copy of their data to a new device, export it, or erase everything, all without an account. No ads, no telemetry, and data stays on the device. Pipali does not screen or diagnose, and it does not replace health professionals. A working [HTML prototype](docs/prototype/README.md) is available in English, French and Portuguese, and the iOS and Android app has every v1 screen built and passing automated tests. Nothing has been compiled or opened on a real device yet, and none of the 12 play ideas or 10 mini lessons has the professional and autistic-reviewer sign-off the pilot requires.
+**FocusFoxFun is a family app with short play ideas, mini lessons and a private journal for parents and caregivers of children aged 0 to 5 who are waiting for a developmental or autism assessment, or for services, starting in Ontario, Canada.** Families can bring a one-page PDF summary to their next appointment, and take an encrypted copy of their data to a new device, export it, or erase everything, all without an account. No ads, no telemetry, and data stays on the device. FocusFoxFun does not screen or diagnose, and it does not replace health professionals. A working [HTML prototype](docs/prototype/README.md) is available in English, French and Portuguese, and the iOS and Android app has every v1 screen built and passing automated tests. Nothing has been compiled or opened on a real device yet, and none of the 12 play ideas or 10 mini lessons has the professional and autistic-reviewer sign-off the pilot requires.
 
 ## En français
 
-**Pipali est une appli pour les familles d’enfants de 0 à 5 ans en attente d’une évaluation du développement ou de services, d’abord en Ontario.** Elle propose de courts jeux à deux, des mini-leçons et un journal conservé sur l’appareil, un résumé d’une page pour le rendez-vous, une copie chiffrée pour changer d’appareil et l’effacement complet des données. Pipali ne fait ni dépistage ni diagnostic et ne remplace pas les professionnels de la santé. Un [prototype HTML](docs/prototype/README.md) est disponible en français, en anglais et en portugais, et l’application iOS et Android a tous les écrans de la v1, avec des tests automatisés qui passent. Rien n’a encore été compilé ni ouvert sur un appareil réel, et aucune des 12 activités ni des 10 mini-leçons n’a encore l’approbation professionnelle et autiste exigée par le projet pilote. Le français canadien de l’app elle-même n’a pas encore été relu par une personne native.
+**FocusFoxFun est une appli pour les familles d’enfants de 0 à 5 ans en attente d’une évaluation du développement ou de services, d’abord en Ontario.** Elle propose de courts jeux à deux, des mini-leçons et un journal conservé sur l’appareil, un résumé d’une page pour le rendez-vous, une copie chiffrée pour changer d’appareil et l’effacement complet des données. FocusFoxFun ne fait ni dépistage ni diagnostic et ne remplace pas les professionnels de la santé. Un [prototype HTML](docs/prototype/README.md) est disponible en français, en anglais et en portugais, et l’application iOS et Android a tous les écrans de la v1, avec des tests automatisés qui passent. Rien n’a encore été compilé ni ouvert sur un appareil réel, et aucune des 12 activités ni des 10 mini-leçons n’a encore l’approbation professionnelle et autiste exigée par le projet pilote. Le français canadien de l’app elle-même n’a pas encore été relu par une personne native.
 
 ---
 

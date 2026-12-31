@@ -1,5 +1,5 @@
 # Primeiro caminho do PRD: microaula, “Só li”, Momento bom e pergunta. Sem nada que convide a criança.
-appId: com.alvyntech.pipali
+appId: com.alvyntech.focusfoxfun
 name: Adulto com bebê
 ---
 - runFlow: { file: partes/comecar.yaml, env: { FAIXA: Menos de 2 anos } }

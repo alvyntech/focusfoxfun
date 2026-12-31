@@ -42,7 +42,7 @@ export const copia: Textos['copia'] = {
   trazer: {
     titulo: 'Restaurer une copie',
     descricao:
-      'Choisissez le fichier .pipali que vous avez enregistré. Avant de changer quoi que ce soit, l’appli vous montre son contenu.',
+      'Choisissez le fichier .focusfoxfun que vous avez enregistré. Avant de changer quoi que ce soit, l’appli vous montre son contenu.',
     escolher: 'Choisir le fichier',
     escolherOutro: 'Choisir un autre fichier',
     senha: 'Mot de passe de la copie',
@@ -81,9 +81,9 @@ export const copia: Textos['copia'] = {
     },
   },
   falhas: {
-    'nao-e-copia': `Ce fichier n’est pas une copie de Pipali. Cherchez un fichier qui se termine par .pipali. ${NADA_MUDOU}`,
+    'nao-e-copia': `Ce fichier n’est pas une copie de FocusFoxFun. Cherchez un fichier qui se termine par .focusfoxfun. ${NADA_MUDOU}`,
     incompleta: `Il manque une partie de ce fichier. S’il est arrivé par message ou par câble, envoyez-le de nouveau et réessayez. ${NADA_MUDOU}`,
-    'mais-nova': `Cette copie a été créée par une version plus récente de Pipali. Mettez l’appli à jour et réessayez. ${NADA_MUDOU}`,
+    'mais-nova': `Cette copie a été créée par une version plus récente de FocusFoxFun. Mettez l’appli à jour et réessayez. ${NADA_MUDOU}`,
     'nao-abre': `Le mot de passe n’a pas ouvert cette copie. Vérifiez les majuscules, les espaces et les accents. Si le mot de passe est le bon, le fichier a peut-être été modifié. ${NADA_MUDOU}`,
     danificada: `Le contenu de cette copie est endommagé et elle ne peut pas être utilisée. Si vous en avez une autre, essayez-la. ${NADA_MUDOU}`,
     'nao-leu': `Impossible de lire la copie pour le moment. Réessayez. ${NADA_MUDOU}`,

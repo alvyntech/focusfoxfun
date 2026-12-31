@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Roda os três roteiros no emulador ou simulador que já está aberto. Apaga os dados do Pipali que houver nele.
+# Roda os três roteiros no emulador ou simulador que já está aberto. Apaga os dados do FocusFoxFun que houver nele.
 #
 #   bash .maestro/rodar.sh <android|ios> <app novo> <app anterior> <pasta do código anterior>
 #
@@ -10,7 +10,7 @@ sistema=$1
 novo=$2
 anterior=$3
 codigo_anterior=$4
-app=com.alvyntech.pipali
+app=com.alvyntech.focusfoxfun
 roteiros=$(cd "$(dirname "$0")" && pwd)
 
 # Instalar por cima mantém os dados, como uma atualização da loja.

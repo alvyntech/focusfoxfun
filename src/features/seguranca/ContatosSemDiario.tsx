@@ -9,7 +9,7 @@ import { useTextos } from '@/features/idioma/useTextos'
 import { ContatosDeAjuda } from './ContatosDeAjuda'
 
 const levaASeguranca = (url: string | null | undefined) =>
-  /^pipali:\/{2,3}seguranca\/?([?#]|$)/i.test(url ?? '')
+  /^focusfoxfun:\/{2,3}seguranca\/?([?#]|$)/i.test(url ?? '')
 
 // O sistema repete o link que abriu o app a cada pergunta. Quem já fechou os contatos não os vê voltar
 // quando a tela da falha é refeita.

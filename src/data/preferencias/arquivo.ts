@@ -5,7 +5,8 @@ import { preferenciasDe, PREFERENCIAS_PADRAO, type Preferencias } from '@/domain
 
 // Fora do banco cifrado, porque valem antes de ele abrir. Na mesma pasta, para o backup do sistema não
 // levar e o apagar tudo (#35) alcançar. Aqui não entra nada do perfil nem do diário.
-const arquivo = () => new File(`file://${defaultDatabaseDirectory}`, 'pipali.preferencias.json')
+const arquivo = () =>
+  new File(`file://${defaultDatabaseDirectory}`, 'focusfoxfun.preferencias.json')
 
 /** Lê na hora, para o primeiro desenho já sair certo. Sem um arquivo que dê para ler, fica no padrão. */
 export function lerPreferencias(): Preferencias {

@@ -1,4 +1,4 @@
-# Pipali
+# FocusFoxFun
 
 Vocabulário do app que acompanha a família de uma criança de 0 a 5 anos enquanto ela espera uma avaliação ou um atendimento.
 

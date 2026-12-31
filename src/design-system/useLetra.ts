@@ -3,7 +3,7 @@ import { useWindowDimensions } from 'react-native'
 
 import { aumentoDoApp, estiloDaLetra, TEXTO, type VarianteDeTexto } from './tokens'
 
-/** `true` quando a pessoa pediu “Texto maior” no Pipali. */
+/** `true` quando a pessoa pediu “Texto maior” no FocusFoxFun. */
 export const TextoMaior = createContext(false)
 
 /** A partir daqui, o que fica lado a lado passa a ficar um embaixo do outro. */

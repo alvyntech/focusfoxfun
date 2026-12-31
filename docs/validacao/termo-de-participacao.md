@@ -2,13 +2,13 @@
 
 > **Modelo pendente de revisão jurídica. Não use ainda.** Nenhum advogado leu este texto. Preencha os colchetes em uma cópia fora deste repositório, que é público. [Versão em inglês](participation-agreement.en-CA.md).
 
-## Conversa sobre o Pipali
+## Conversa sobre o FocusFoxFun
 
 Você recebeu um convite para uma conversa sobre um app em desenvolvimento. Leia com calma e pergunte o que quiser antes de aceitar. Participar é uma escolha sua e não muda nenhum atendimento nem lugar em fila de espera.
 
 **Quem faz.** Alvyn Tech, [razão social e endereço]. Quem conversa com você: [nome]. Contato: [e-mail].
 
-**O que é o Pipali.** Um app, ainda não lançado, para famílias com crianças de 0 a 5 anos que esperam uma avaliação ou um atendimento. O nome está em teste. O Pipali não faz triagem nem diagnóstico, e a conversa não é uma consulta.
+**O que é o FocusFoxFun.** Um app, ainda não lançado, para famílias com crianças de 0 a 5 anos que esperam uma avaliação ou um atendimento. O nome está em teste. O FocusFoxFun não faz triagem nem diagnóstico, e a conversa não é uma consulta.
 
 **Para que serve.** Para saber o que ajuda e o que confunde. Testamos o app, não você nem a criança.
 

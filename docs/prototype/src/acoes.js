@@ -11,7 +11,7 @@ function tone(hz=390){
 }
 function download(text,ext,mime){
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download='pipali-'+day()+'.'+ext;a.click()
+ a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download='focusfoxfun-'+day()+'.'+ext;a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function openProfile(){

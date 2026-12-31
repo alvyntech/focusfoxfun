@@ -6,7 +6,7 @@ import { Platform } from 'react-native'
 const pasta = () => new Directory(Paths.cache, 'exportacao')
 
 /**
- * No Android, a folha de compartilhamento devolve o controle quando a pessoa volta ao Pipali, e o outro app
+ * No Android, a folha de compartilhamento devolve o controle quando a pessoa volta ao FocusFoxFun, e o outro app
  * ainda pode estar lendo o arquivo. O sistema também não conta se ela desistiu.
  */
 const PRAZO_NO_ANDROID = 60_000

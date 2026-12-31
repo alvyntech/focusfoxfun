@@ -27,10 +27,11 @@ export const exportar: Textos['exportar'] = {
     gerando: 'Creating…',
   },
   terminou:
-    'Pipali removes its temporary copy on its own. The file you sent or saved stays where you put it.',
+    'FocusFoxFun removes its temporary copy on its own. The file you sent or saved stays where you put it.',
   falhou: 'We couldn’t create or share the file. Nothing changed in the app. Try again.',
   campos: {
-    aviso: 'Anyone who opens this file can read everything. It can’t be used to restore Pipali.',
+    aviso:
+      'Anyone who opens this file can read everything. It can’t be used to restore FocusFoxFun.',
     geradoEm: 'Created on',
     perfil: 'Profile',
     apelido: 'Nickname',

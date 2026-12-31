@@ -4,9 +4,9 @@
 
 ## Convite
 
-> **pt-BR:** Oi, [nome]! Estamos criando o Pipali, um app para famílias que esperam uma avaliação ou um atendimento infantil. Queremos ver o que ajuda e o que confunde. São 45 minutos, só com você, por vídeo ou pessoalmente. Não gravamos e não pedimos nome nem diagnóstico da criança. Se topar, envio um termo para ler antes.
+> **pt-BR:** Oi, [nome]! Estamos criando o FocusFoxFun, um app para famílias que esperam uma avaliação ou um atendimento infantil. Queremos ver o que ajuda e o que confunde. São 45 minutos, só com você, por vídeo ou pessoalmente. Não gravamos e não pedimos nome nem diagnóstico da criança. Se topar, envio um termo para ler antes.
 
-> **en-CA:** Hi [name]! We are making Pipali, an app for families waiting for a child’s assessment or services. We want to see what helps and what is confusing. It takes 45 minutes, just with you, by video or in person. We do not record, and we do not ask for the child’s name or diagnosis. If you are interested, I will send you an agreement to read first.
+> **en-CA:** Hi [name]! We are making FocusFoxFun, an app for families waiting for a child’s assessment or services. We want to see what helps and what is confusing. It takes 45 minutes, just with you, by video or in person. We do not record, and we do not ask for the child’s name or diagnosis. If you are interested, I will send you an agreement to read first.
 
 ## Preparar
 

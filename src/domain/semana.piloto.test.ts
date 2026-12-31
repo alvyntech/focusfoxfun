@@ -26,10 +26,10 @@ it.each([undefined, '', 'ontem', '2027-02-30', '2027-03-11'])(
 
 it('o texto chega inteiro ao programa de e-mail', () => {
   const corpo = 'Semana: 1º a 7\nDias & sessões: 3?\n'
-  const link = linkDoEmail('piloto@ficticio.test', 'Pipali: como foi?', corpo)
+  const link = linkDoEmail('piloto@ficticio.test', 'FocusFoxFun: como foi?', corpo)
   const lido = new URL(link)
   expect(lido.pathname).toBe('piloto@ficticio.test')
   expect([...lido.searchParams.keys()]).toEqual(['subject', 'body'])
-  expect(lido.searchParams.get('subject')).toBe('Pipali: como foi?')
+  expect(lido.searchParams.get('subject')).toBe('FocusFoxFun: como foi?')
   expect(lido.searchParams.get('body')).toBe(corpo.replaceAll('\n', '\r\n'))
 })

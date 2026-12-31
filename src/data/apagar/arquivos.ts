@@ -1,7 +1,7 @@
 import { Directory, File, Paths } from 'expo-file-system'
 import { defaultDatabaseDirectory, deleteDatabaseAsync } from 'expo-sqlite'
 
-const NOME_DA_MARCA = 'pipali.apagando'
+const NOME_DA_MARCA = 'focusfoxfun.apagando'
 
 // Ao lado do banco, que já fica fora do backup do sistema.
 export const pastaDoBanco = () => new Directory(`file://${defaultDatabaseDirectory}`)
@@ -35,9 +35,9 @@ export async function apagarArquivosDoBanco(nome: string): Promise<void> {
 
 /**
  * O que o app escreve com dados da família fora do banco: a cópia cifrada, o resumo em PDF e a exportação
- * em JSON. O sistema também guarda arquivos .json ali, por isso o nosso começa com “pipali”.
+ * em JSON. O sistema também guarda arquivos .json ali, por isso o nosso começa com “focusfoxfun”.
  */
-const TEM_DADOS = /\.(pipali|pdf)$|^pipali.*\.json$/i
+const TEM_DADOS = /\.(focusfoxfun|pdf)$|^focusfoxfun.*\.json$/i
 
 function temDados(item: File | Directory): boolean {
   if (item instanceof File) return TEM_DADOS.test(item.name)

@@ -20,7 +20,7 @@ env:
   MAESTRO_SHA256: 8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500
   # O conteúdo ainda é rascunho, e a trava só o deixa passar neste pacote (docs/adr/0008-trava-de-conteudo.md).
   # Estes builds ficam na máquina do teste: não envie nenhum como artefato nem para loja.
-  PIPALI_PACOTE: desenvolvimento
+  FOCUSFOXFUN_PACOTE: desenvolvimento
 
 jobs:
   roteiros:
@@ -117,11 +117,11 @@ jobs:
             cd "$1"
             npm ci
             npx expo prebuild --platform ios
-            xcodebuild -workspace ios/Pipali.xcworkspace -scheme Pipali -configuration Release \
+            xcodebuild -workspace ios/FocusFoxFun.xcworkspace -scheme FocusFoxFun -configuration Release \
               -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
               -derivedDataPath "$RUNNER_TEMP/build-$2" ARCHS=arm64 -quiet build
             mkdir "$RUNNER_TEMP/$2"
-            cp -R "$RUNNER_TEMP/build-$2/Build/Products/Release-iphonesimulator/Pipali.app" "$RUNNER_TEMP/$2/"
+            cp -R "$RUNNER_TEMP/build-$2/Build/Products/Release-iphonesimulator/FocusFoxFun.app" "$RUNNER_TEMP/$2/"
           }
           xcodebuild -version
           (compilar "$GITHUB_WORKSPACE" app-novo)
@@ -133,7 +133,7 @@ jobs:
           aparelho=$(xcrun simctl list devices available --json |
             jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
           xcrun simctl bootstatus "$aparelho" -b
-          bash .maestro/rodar.sh ios "$RUNNER_TEMP/app-novo/Pipali.app" "$RUNNER_TEMP/app-anterior/Pipali.app" "$RUNNER_TEMP/anterior"
+          bash .maestro/rodar.sh ios "$RUNNER_TEMP/app-novo/FocusFoxFun.app" "$RUNNER_TEMP/app-anterior/FocusFoxFun.app" "$RUNNER_TEMP/anterior"
 
       # Imagens e registros do Maestro. Os roteiros só escrevem dados fictícios.
       - name: Guardar o que o Maestro viu

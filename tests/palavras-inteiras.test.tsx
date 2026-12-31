@@ -119,7 +119,7 @@ it.each([320, 360, 390])(
           const caixa = medir(todos(tela, 'SafeAreaView')[0]!, { largura, altura: 640, fontScale })
           for (const no of todos(tela, 'Text')) {
             const { esquerda, direita } = caixa(no)
-            for (const palavra of textoDe(no).split(' '))
+            for (const palavra of textoDe(no).split(/[ \u200b]/))
               expect(
                 larguraDe(palavra, no, fontScale),
                 `${palavra}, letra ${fontScale}`,
@@ -169,7 +169,7 @@ it.each([320, 360, 390])(
           })
           for (const no of todos(tela, 'Text')) {
             const { esquerda, direita } = caixa(no)
-            for (const palavra of textoDe(no).split(' '))
+            for (const palavra of textoDe(no).split(/[ \u200b]/))
               expect(
                 larguraDe(palavra, no, fontScale),
                 `${palavra}, letra ${fontScale}, texto maior ${textoMaior}, ${tema || Tela.name}`,

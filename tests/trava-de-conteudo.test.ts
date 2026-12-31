@@ -11,8 +11,8 @@ const raiz = fileURLToPath(new URL('..', import.meta.url))
 /** Carrega o metro.config.js em outro processo, como fazem o Expo, o Xcode e o Gradle. */
 function carregarMetro(pacote: string | undefined, extra: Record<string, string> = {}) {
   const env: NodeJS.ProcessEnv = { ...process.env, ...extra }
-  delete env.PIPALI_PACOTE
-  if (pacote !== undefined) env.PIPALI_PACOTE = pacote
+  delete env.FOCUSFOXFUN_PACOTE
+  if (pacote !== undefined) env.FOCUSFOXFUN_PACOTE = pacote
   return spawnSync(process.execPath, ['-e', "require('./metro.config.js')"], {
     cwd: raiz,
     env,
@@ -56,11 +56,11 @@ describe('build', () => {
 
   it('no EAS, cada perfil tem o nome do pacote dele, e só o de desenvolvimento aceita rascunho', () => {
     const eas = JSON.parse(readFileSync(`${raiz}/eas.json`, 'utf8')) as {
-      build: Record<string, { developmentClient?: boolean; env?: { PIPALI_PACOTE?: string } }>
+      build: Record<string, { developmentClient?: boolean; env?: { FOCUSFOXFUN_PACOTE?: string } }>
       submit: Record<string, { android?: { track?: string } }>
     }
     const perfis = Object.entries(eas.build).map(([nome, { developmentClient, env }]) => [
-      ...[nome, env?.PIPALI_PACOTE, developmentClient === true],
+      ...[nome, env?.FOCUSFOXFUN_PACOTE, developmentClient === true],
     ])
     expect(perfis).toEqual([
       ['desenvolvimento', 'desenvolvimento', true],

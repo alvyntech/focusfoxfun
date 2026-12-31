@@ -26,4 +26,4 @@ export type DadosDaFamilia = {
 
 /** Sem o apelido: o nome de um arquivo aparece em notificações, conversas e pastas. */
 export const nomeDaExportacao = (dia: Data, hora: Hora) =>
-  `pipali-${dia}-${hora.replace(':', '')}.json`
+  `focusfoxfun-${dia}-${hora.replace(':', '')}.json`

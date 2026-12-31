@@ -78,7 +78,7 @@ const pastas: string[] = []
 
 beforeEach(() => {
   vi.resetModules()
-  aparelho.pasta = mkdtempSync(join(tmpdir(), 'pipali-'))
+  aparelho.pasta = mkdtempSync(join(tmpdir(), 'focusfoxfun-'))
   pastas.push(aparelho.pasta)
   aparelho.cofre.clear()
   aparelho.opcoes = []
@@ -92,7 +92,7 @@ const abrir = async () => (await import('./banco')).abrirBanco()
 it('sem o SQLCipher, recusa antes de criar a chave ou o arquivo', async () => {
   expect(await abrir()).toEqual({ tipo: 'falha', falha: 'sem-cifra' })
   expect(aparelho.cofre.size).toBe(0)
-  expect(existsSync(join(aparelho.pasta, 'pipali.db'))).toBe(false)
+  expect(existsSync(join(aparelho.pasta, 'focusfoxfun.db'))).toBe(false)
 })
 
 it('confere o arquivo, e não só a versão: um banco que sai legível é recusado', async () => {
@@ -105,7 +105,7 @@ it('confere o arquivo, e não só a versão: um banco que sai legível é recusa
 it('a chave fica só neste aparelho e é o primeiro comando da conexão', async () => {
   aparelho.fingirVersao = '4.17.0 community'
   await abrir()
-  expect(aparelho.cofre.get('pipali.chave-do-banco')).toBe('a7'.repeat(32))
+  expect(aparelho.cofre.get('focusfoxfun.chave-do-banco')).toBe('a7'.repeat(32))
   expect(aparelho.opcoes).toEqual([{ keychainAccessible: 'só neste aparelho' }])
   expect(aparelho.comandos[0]).toBe(`PRAGMA key = "x'${'a7'.repeat(32)}'"`)
 })

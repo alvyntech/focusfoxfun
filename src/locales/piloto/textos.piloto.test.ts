@@ -33,9 +33,9 @@ it.each(['en-CA', 'fr-CA'] as const)('nada falta nem ficou em português em %s',
 // Outras pessoas podem ver o aviso com a tela bloqueada: docs/drafts/perguntas-v1.md, Q25.
 describe('o aviso', () => {
   it.each([
-    ['pt-BR', 'Pipali: como foi a semana?'],
-    ['en-CA', 'Pipali: how was your week?'],
-    ['fr-CA', 'Pipali : comment s’est passée la semaine?'],
+    ['pt-BR', 'FocusFoxFun: como foi a semana?'],
+    ['en-CA', 'FocusFoxFun: how was your week?'],
+    ['fr-CA', 'FocusFoxFun : comment s’est passée la semaine?'],
   ] as const)('em %s diz só isto', (idioma, texto) => {
     expect(TODOS[idioma].lembrete.aviso).toBe(texto)
     // A explicação promete exatamente o que o aviso mostra.

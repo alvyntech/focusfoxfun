@@ -15,8 +15,8 @@ import { migrar } from './migrar'
 export type Banco = SQLiteDatabase
 
 // Mudar um destes nomes deixa sem abrir os diários que já existem.
-const NOME_DO_BANCO = 'pipali.db'
-const NOME_DA_CHAVE = 'pipali.chave-do-banco'
+const NOME_DO_BANCO = 'focusfoxfun.db'
+const NOME_DA_CHAVE = 'focusfoxfun.chave-do-banco'
 
 // A chave não sai deste aparelho, nem em backup, e só é lida com a tela desbloqueada.
 const OPCOES_DO_COFRE: Cofre.SecureStoreOptions = {

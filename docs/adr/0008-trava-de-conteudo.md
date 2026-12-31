@@ -2,7 +2,7 @@
 
 O PRD exige que nenhum rascunho nem tradução sem revisão chegue a uma família (RF09), e hoje todos os itens são rascunho. Decidimos que a conferência acontece quando o Metro carrega a configuração, porque todo JavaScript do app passa por ele: o build do EAS, o do Xcode, o do Gradle, o `expo export` e o `eas update`. Se um item não tiver as duas aprovações, não há pacote.
 
-A variável `PIPALI_PACOTE` escolhe o pacote:
+A variável `FOCUSFOXFUN_PACOTE` escolhe o pacote:
 
 | Pacote | O que exige |
 |---|---|
@@ -22,8 +22,8 @@ Cada aprovação guarda o SHA-256 do que foi aprovado: textos, inclusive as pala
 **Consequências**
 
 - `npx expo start` e `npx expo export` param sem a variável. `npm start` e `npm run bundle` já a definem.
-- O build do piloto só passa depois da revisão do catálogo ([#37](https://github.com/alvyntech/pipali/issues/37)).
+- O build do piloto só passa depois da revisão do catálogo ([#37](https://github.com/alvyntech/focusfoxfun/issues/37)).
 - A trava confere se a aprovação foi registrada, não se ela aconteceu. Isso continua com quem confere o pull request.
-- Quem definir `PIPALI_PACOTE=desenvolvimento` consegue gerar uma versão com rascunhos. No `eas.json`, só o perfil `desenvolvimento` faz isso, e um teste confere.
+- Quem definir `FOCUSFOXFUN_PACOTE=desenvolvimento` consegue gerar uma versão com rascunhos. No `eas.json`, só o perfil `desenvolvimento` faz isso, e um teste confere.
 - A trava está em TypeScript e o Node a lê sem compilar, o que pede o Node 22.18 ou mais novo.
 - Mudar o formato do texto que gera a impressão digital reabre a revisão de todos os itens.

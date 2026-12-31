@@ -11,7 +11,7 @@ const TAMANHO_MAXIMO = 64 * 1024 * 1024
 
 /** Abre a escolha de arquivos do sistema. Nulo se a pessoa desistir. */
 export async function escolherArquivo(): Promise<Uint8Array | null> {
-  // Sem filtro de tipo: o sistema não conhece o .pipali e o deixaria apagado na lista.
+  // Sem filtro de tipo: o sistema não conhece o .focusfoxfun e o deixaria apagado na lista.
   const { result: arquivo } = await File.pickFileAsync()
   if (!arquivo) return null
   if (arquivo.size > TAMANHO_MAXIMO) throw new CopiaInvalida('nao-e-copia')

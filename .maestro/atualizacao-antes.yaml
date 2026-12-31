@@ -1,6 +1,6 @@
 # Terceiro roteiro, parte 1: na versão anterior, cria o que a atualização precisa manter.
 # Depois, instale a versão nova por cima, sem desinstalar, e rode atualizacao-depois.yaml.
-appId: com.alvyntech.pipali
+appId: com.alvyntech.focusfoxfun
 name: Atualização, antes
 ---
 - runFlow: { file: partes/comecar.yaml, env: { FAIXA: 2 a 3 anos } }

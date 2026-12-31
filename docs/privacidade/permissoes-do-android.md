@@ -1,12 +1,12 @@
 # Permissões do Android
 
-O release público do Pipali não pede nenhuma permissão à família. O do piloto pede uma, para mostrar o lembrete semanal, e só se a família o ligar. Nenhum dos dois tem acesso à internet. O modelo de projeto do Expo e algumas bibliotecas trazem permissões que o app não usa, e `plugins/permissoes-do-android.js` as retira do release.
+O release público do FocusFoxFun não pede nenhuma permissão à família. O do piloto pede uma, para mostrar o lembrete semanal, e só se a família o ligar. Nenhum dos dois tem acesso à internet. O modelo de projeto do Expo e algumas bibliotecas trazem permissões que o app não usa, e `plugins/permissoes-do-android.js` as retira do release.
 
 ## O que fica
 
 | Permissão | De onde vem | Por que fica |
 |---|---|---|
-| `com.alvyntech.pipali.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | `androidx.core` | É do próprio app. Impede que outros apps mandem avisos a receptores internos nas versões antigas do Android. Não dá acesso a nada nem aparece para a família |
+| `com.alvyntech.focusfoxfun.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | `androidx.core` | É do próprio app. Impede que outros apps mandem avisos a receptores internos nas versões antigas do Android. Não dá acesso a nada nem aparece para a família |
 
 Só no piloto, com o `expo-notifications` ([ADR 0002](../adr/0002-notificacao-local-sem-fcm.md)):
 

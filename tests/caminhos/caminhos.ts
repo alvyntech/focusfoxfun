@@ -16,7 +16,7 @@ import {
 import { mudarIdiomasDoAparelho } from '../apoio/expo-localization'
 import { Platform } from '../apoio/react-native'
 
-// Os dois caminhos de docs/prd-pipali.md e a atualização, pelos toques que a família daria. Só o que é
+// Os dois caminhos de docs/prd-focusfoxfun.md e a atualização, pelos toques que a família daria. Só o que é
 // fictício entra aqui.
 const HOJE = '2026-03-10'
 const APELIDO = 'Lia'
@@ -96,15 +96,15 @@ describe('adulto com bebê', () => {
     expect(textoNaTela()).toContain(NOTA)
 
     await fecharApp()
-    await abrirApp({ link: 'pipali:///resumo' })
+    await abrirApp({ link: 'focusfoxfun:///resumo' })
     expect(vezes(PERGUNTA)).toBe(2)
   })
 
   it.each(['juntos', 'sessao'])('um link para /%s volta ao início', async (rota) => {
-    await abrirLink(`pipali:///${rota}`)
+    await abrirLink(`focusfoxfun:///${rota}`)
     expect(textoNaTela()).toContain('Olá, família!')
     await fecharApp()
-    await abrirApp({ link: `pipali:///${rota}` })
+    await abrirApp({ link: `focusfoxfun:///${rota}` })
     expect(textoNaTela()).toContain('Olá, família!')
     expect(textoNaTela()).not.toContain('Juntos')
   })
@@ -194,7 +194,7 @@ describe('adulto e criança de 3 anos', () => {
     ['um endereço que não existe', '/nao-existe', 'Olá, família!'],
   ])('um link para %s usa as abas que já estavam abertas', async (_nome, rota, titulo) => {
     await tocar('Diário')
-    await abrirLink(`pipali://${rota}`)
+    await abrirLink(`focusfoxfun://${rota}`)
     expect(textoNaTela()).toContain(titulo)
     if (Platform.OS === 'android') {
       // De uma aba, o Voltar leva ao início. Dali, sai do app.
@@ -204,7 +204,7 @@ describe('adulto e criança de 3 anos', () => {
     }
 
     await fecharApp()
-    await abrirApp({ link: `pipali://${rota}` })
+    await abrirApp({ link: `focusfoxfun://${rota}` })
     expect(textoNaTela()).toContain(titulo)
     if (Platform.OS === 'android') {
       if (titulo === 'Microaulas') expect(await voltarNoAndroid()).toBe(true)
@@ -217,7 +217,7 @@ describe('adulto e criança de 3 anos', () => {
     await anotarUmMomentoBom()
     await tocar('Início')
     await comecarPelaTorre()
-    await abrirLink('pipali:///ajustes')
+    await abrirLink('focusfoxfun:///ajustes')
     await tocar('Mudar perfil')
     await tocar('Menos de 2 anos')
     await tocar('Salvar')
@@ -294,7 +294,7 @@ describe('atualizar o app com dados existentes', () => {
     expect(textoNaTela()).toContain(PERGUNTA)
     expect(textoNaTela()).toContain('Sleep: 1')
 
-    await abrirLink('pipali:///ajustes')
+    await abrirLink('focusfoxfun:///ajustes')
     expect(textoNaTela()).toContain('Lia')
     expect(textoNaTela()).toContain('2 a 3 anos')
     expect(await consultar('SELECT regiao, som FROM ajustes')).toEqual([

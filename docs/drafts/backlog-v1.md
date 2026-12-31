@@ -1,6 +1,6 @@
-# Backlog do Pipali até a v1
+# Backlog do FocusFoxFun até a v1
 
-Ponto de partida das [issues](https://github.com/alvyntech/pipali/issues), escrito a partir do [PRD](../prd-pipali.md) e do [protótipo](../prototype/README.md). O andamento e as mudanças ficam no [board](https://github.com/orgs/alvyntech/projects/12), não neste arquivo.
+Ponto de partida das [issues](https://github.com/alvyntech/focusfoxfun/issues), escrito a partir do [PRD](../prd-focusfoxfun.md) e do [protótipo](../prototype/README.md). O andamento e as mudanças ficam no [board](https://github.com/orgs/alvyntech/projects/12), não neste arquivo.
 
 Os épicos E1 a E7 são as issues #1 a #7. As tarefas T01 a T42 são as issues #8 a #49, na mesma ordem.
 
@@ -10,10 +10,10 @@ Revisto em 31/12/2026 com as [perguntas e respostas sobre a v1](perguntas-v1.md)
 
 ## Repositório
 
-- **Nome:** `pipali`
+- **Nome:** `focusfoxfun`
 - **Descrição:** App para famílias à espera de uma avaliação infantil: brincadeiras curtas, microaulas e diário no aparelho. Family app for parents waiting for a developmental or autism assessment. React Native + Expo
 - **Topics:** `autism` `autismo` `neurodiversity` `early-childhood` `child-development` `parenting` `caregivers` `family` `play` `journal` `offline-first` `privacy` `accessibility` `i18n` `react-native` `expo` `typescript` `sqlite` `ontario` `canada`
-- **Imagem social:** `docs/design/og/pipali-og.png`
+- **Imagem social:** `docs/design/og/focusfoxfun-og.png`
 
 ## Marcos
 
@@ -77,7 +77,7 @@ Marco v0.1 · RF09 · Label `documentation`
 
 **Aceite:** os dois itens têm as duas aprovações e a data, e outra pessoa consegue repetir o processo pelo guia.
 
-### T04 · [Marca] Verificar o nome Pipali
+### T04 · [Marca] Verificar o nome FocusFoxFun
 Marco v0.1 · Label `documentation`
 
 O nome é provisório e ninguém verificou marca, domínio ou lojas.
@@ -426,7 +426,7 @@ Marco v0.4 · Label `enhancement` · Depende de T16, T19 e T21
 O piloto precisa saber em que semanas o app foi usado, sem telemetria. A família conta por e-mail, e o app só ajuda a lembrar e a preencher.
 
 - [ ] Agendar no aparelho uma notificação por semana, com permissão do adulto e sem Firebase
-- [ ] Mostrar só “Pipali: como foi a semana?”
+- [ ] Mostrar só “FocusFoxFun: como foi a semana?”
 - [ ] Abrir um e-mail com os dias de uso, as sessões e a pergunta “como foi?”, sem apelido nem conteúdo do diário
 - [ ] Contar os dias pelo que já está guardado: registro escrito, sessão ou microaula lida
 

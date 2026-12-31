@@ -25,11 +25,11 @@ export const exportar = {
     gerando: 'Gerando…',
   },
   terminou:
-    'A cópia temporária sai do Pipali sozinha. O arquivo que você enviou ou salvou continua onde você pôs.',
+    'A cópia temporária sai do FocusFoxFun sozinha. O arquivo que você enviou ou salvou continua onde você pôs.',
   falhou: 'Não foi possível gerar ou compartilhar o arquivo. Nada mudou no app. Tente de novo.',
   /** Os nomes dentro do arquivo. Mudar um muda a forma do arquivo: suba `VERSAO_DA_EXPORTACAO`. */
   campos: {
-    aviso: 'Quem abrir este arquivo pode ler tudo. Ele não serve para restaurar o Pipali.',
+    aviso: 'Quem abrir este arquivo pode ler tudo. Ele não serve para restaurar o FocusFoxFun.',
     geradoEm: 'Gerado em',
     perfil: 'Perfil',
     apelido: 'Apelido',

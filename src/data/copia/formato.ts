@@ -1,10 +1,10 @@
 import { CopiaInvalida } from '@/domain/copia'
 
-// O arquivo .pipali, byte a byte. Está descrito em docs/adr/0009-formato-da-copia-cifrada.md.
+// O arquivo .focusfoxfun, byte a byte. Está descrito em docs/adr/0009-formato-da-copia-cifrada.md.
 // Uma cópia guardada hoje precisa abrir daqui a anos: não mude o que já foi publicado. Para mudar,
 // aumente o FORMATO e continue lendo os anteriores.
 //
-//   0  6  “PIPALI”
+//   0  6  “FOXFUN”
 //   6  1  versão do formato
 //   7  1  custo do scrypt, em log2 de N
 //   8  1  r do scrypt
@@ -14,7 +14,7 @@ import { CopiaInvalida } from '@/domain/copia'
 //  38  4  tamanho do conteúdo cifrado, com o byte maior primeiro
 //  42  …  conteúdo cifrado, e no fim os 16 bytes que provam que nada mudou
 
-const MARCA = 'PIPALI'
+const MARCA = 'FOXFUN'
 export const FORMATO = 1
 export const TAMANHO_DO_SAL = 16
 export const TAMANHO_DO_VETOR = 12

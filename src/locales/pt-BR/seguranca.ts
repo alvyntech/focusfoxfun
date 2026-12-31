@@ -58,5 +58,5 @@ export const seguranca = {
       'Se tiver dúvidas sobre a saúde ou o desenvolvimento da criança, fale com a equipe de saúde ou o pediatra. Não espere pelo fim da fila para tirar uma dúvida.',
   },
   oQueNaoFaz:
-    'O Pipali não acompanha os registros, não faz triagem nem diagnóstico e não avisa ninguém. O que aparece nesta tela não muda com o que você escreve.',
+    'O FocusFoxFun não acompanha os registros, não faz triagem nem diagnóstico e não avisa ninguém. O que aparece nesta tela não muda com o que você escreve.',
 }

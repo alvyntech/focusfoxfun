@@ -1,6 +1,6 @@
 # A cópia usa scrypt e AES-GCM, em um arquivo próprio com versão
 
-A cópia cifrada (RF08) sai do aparelho, passa por mensagens e nuvens que não controlamos e precisa abrir daqui a anos, no outro sistema. Quem conseguir o arquivo pode testar senhas sem limite. Decidimos usar `react-native-quick-crypto` para derivar a chave da senha com scrypt e cifrar com AES-256-GCM, em um arquivo `.pipali` com formato próprio e versão. É a solução do Pitoku ([ADR 0008](https://github.com/alvyntech/pitoku/blob/main/docs/adr/0008-formato-da-copia-cifrada.md)), com outra marca e outro conteúdo. Não escrevemos nenhuma conta de cifra: o app só junta peças prontas.
+A cópia cifrada (RF08) sai do aparelho, passa por mensagens e nuvens que não controlamos e precisa abrir daqui a anos, no outro sistema. Quem conseguir o arquivo pode testar senhas sem limite. Decidimos usar `react-native-quick-crypto` para derivar a chave da senha com scrypt e cifrar com AES-256-GCM, em um arquivo `.focusfoxfun` com formato próprio e versão. É a solução do Pitoku ([ADR 0008](https://github.com/alvyntech/pitoku/blob/main/docs/adr/0008-formato-da-copia-cifrada.md)), com outra marca e outro conteúdo. Não escrevemos nenhuma conta de cifra: o app só junta peças prontas.
 
 **A biblioteca**
 
@@ -9,11 +9,11 @@ A cópia cifrada (RF08) sai do aparelho, passa por mensagens e nuvens que não c
 - A derivação roda fora da linha do JavaScript, e a tela continua respondendo.
 - O React Native 0.88 pede o `react-native-nitro-modules` 0.36 ou mais novo. Ficamos na 0.36, a que a biblioteca usa no próprio desenvolvimento, e não na 0.37, que o `expo install` escolhe.
 
-**O arquivo `.pipali`, formato 1**
+**O arquivo `.focusfoxfun`, formato 1**
 
 | Posição | Bytes | O que é |
 |---|---|---|
-| 0 | 6 | `PIPALI` |
+| 0 | 6 | `FOXFUN` |
 | 6 | 1 | Versão do formato: 1 |
 | 7 | 1 | Custo do scrypt, em log2 de N: 16 |
 | 8 | 1 | r do scrypt: 8 |
@@ -27,7 +27,7 @@ A cópia cifrada (RF08) sai do aparelho, passa por mensagens e nuvens que não c
 - Os 42 bytes do cabeçalho entram no selo, como dado autenticado. Mudar qualquer um deles impede a abertura.
 - O conteúdo é um JSON com a data, a versão do banco e as linhas de todas as tabelas. Uma tabela nova entra sozinha.
 - A senha passa por NFKC e vira UTF-8. Sem isso, um “ã” digitado no iPhone poderia não ser o mesmo do Android.
-- O nome do arquivo traz só o dia. Sem a senha, dá para ver que é uma cópia do Pipali, o dia e o tamanho aproximado do que há nela. O apelido e o que foi escrito, não.
+- O nome do arquivo traz só o dia. Sem a senha, dá para ver que é uma cópia do FocusFoxFun, o dia e o tamanho aproximado do que há nela. O apelido e o que foi escrito, não.
 
 **O que entra**
 

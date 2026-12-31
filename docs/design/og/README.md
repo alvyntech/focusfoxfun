@@ -1,6 +1,6 @@
 # Imagem de compartilhamento
 
-`pipali-og.png` tem 1280×640 px, o tamanho recomendado pelo GitHub para a prévia social. O GitHub não lê a imagem do repositório: envie o arquivo em **Settings → General → Social preview → Edit**.
+`focusfoxfun-og.png` tem 1280×640 px, o tamanho recomendado pelo GitHub para a prévia social. O GitHub não lê a imagem do repositório: envie o arquivo em **Settings → General → Social preview → Edit**.
 
 A fonte é `og.html`, que usa as raposas, a pipa, a marca e a fonte Inter do [protótipo](../../prototype/README.md). Para mudar o texto ou o desenho, edite esse arquivo e rode:
 

@@ -19,13 +19,13 @@ const assets=${JSON.stringify(assets)};
 const content=${JSON.stringify(files.includes('src/app.js')?bundles:{}).replaceAll('<','\\u003c')};
 ${files.map(read).join('\n').replace(/<\\?\/script/gi,'<\\/script')}
 })();</script></body></html>`
-const shell=preamble('Pipali · Protótipo',read('src/estilo.css')+read('src/movimento.css'))+`
+const shell=preamble('FocusFoxFun · Protótipo',read('src/estilo.css')+read('src/movimento.css'))+`
 <body><div id="drawings"></div><div id="app"></div><dialog id="popup" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div><noscript>Ative o JavaScript para usar o protótipo.</noscript>`
 const page=shell+js(['assets/lucide.js',...['arte','idiomas','nomes','resumo','app','telas','acoes'].map(s=>'src/'+s+'.js')])
 for(const name of ['index','onboarding'])writeFileSync(name+'.html',page)
 
 const extra=(name,t)=>preamble(t,read('src/estilo.css')).replace("default-src 'none';","default-src 'none'; frame-src 'self' file:;").replace('img-src data: blob:','img-src data: blob: file: \'self\'')+read('src/'+name+'.html').replace('@@ALVYN@@',assets.alvyn)
-writeFileSync('nomes.html',extra('nomes','Pipali · Nomes e ícone')+js(['src/nomes.js','src/prova.js']))
-writeFileSync('mobile.html',extra('mobile','Pipali · Prévia no celular'))
+writeFileSync('nomes.html',extra('nomes','FocusFoxFun · Nomes e ícone')+js(['src/nomes.js','src/prova.js']))
+writeFileSync('mobile.html',extra('mobile','FocusFoxFun · Prévia no celular'))
 

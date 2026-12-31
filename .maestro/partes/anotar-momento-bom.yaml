@@ -1,5 +1,5 @@
 # Do Início, anota um Momento bom com a observação NOTA. Termina no Diário.
-appId: com.alvyntech.pipali
+appId: com.alvyntech.focusfoxfun
 ---
 - runFlow: { file: tocar.yaml, env: { ALVO: Momento bom } }
 - assertVisible: Anotar no diário

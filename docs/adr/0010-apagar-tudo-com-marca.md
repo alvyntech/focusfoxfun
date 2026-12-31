@@ -6,7 +6,7 @@ Apagar tudo (RF08) mexe em lugares que não têm uma transação em comum: o cof
 
 | Passo | Se o app fechar logo depois |
 |---|---|
-| 1. Criar `pipali.apagando` ao lado do banco | A próxima abertura apaga tudo, sem perguntar de novo |
+| 1. Criar `focusfoxfun.apagando` ao lado do banco | A próxima abertura apaga tudo, sem perguntar de novo |
 | 2. Esperar a escrita em andamento e fechar o banco | O mesmo |
 | 3. Apagar a chave e conferir que ela saiu do cofre | O arquivo que resta não abre mais. A próxima abertura apaga o resto |
 | 4. Apagar o banco e o que mais estiver na pasta dele | A próxima abertura limpa os temporários |
@@ -22,9 +22,9 @@ A tela de falha usa a mesma rotina para tirar um diário que não abre ([ADR 000
 
 **O que conta como tudo**
 
-- A pasta do banco inteira, menos a marca: o banco, o `-journal`, o `-wal`, o `-shm` e `pipali.preferencias.json`, com o idioma, o tema, o movimento e o texto maior. Depois de cada abertura o app relê as preferências, e a tela volta ao padrão sem reiniciar.
+- A pasta do banco inteira, menos a marca: o banco, o `-journal`, o `-wal`, o `-shm` e `focusfoxfun.preferencias.json`, com o idioma, o tema, o movimento e o texto maior. Depois de cada abertura o app relê as preferências, e a tela volta ao padrão sem reiniciar.
 - O cache do app, para onde vão a cópia compartilhada, o resumo em PDF e a exportação em JSON. No iPhone, também a pasta `tmp`, para onde o sistema copia o arquivo escolhido em **Trazer uma cópia**.
-- O sistema também escreve nessas pastas temporárias e pode não deixar apagar o que é dele. Isso só conta como falha se sobrar um `.pipali`, um `.pdf` ou um `pipali….json`. A exportação legível ([#34](https://github.com/alvyntech/pipali/issues/34)) usa um nome assim, e o de um arquivo novo também precisa seguir a regra.
+- O sistema também escreve nessas pastas temporárias e pode não deixar apagar o que é dele. Isso só conta como falha se sobrar um `.focusfoxfun`, um `.pdf` ou um `focusfoxfun….json`. A exportação legível ([#34](https://github.com/alvyntech/focusfoxfun/issues/34)) usa um nome assim, e o de um arquivo novo também precisa seguir a regra.
 
 **Opções consideradas**
 

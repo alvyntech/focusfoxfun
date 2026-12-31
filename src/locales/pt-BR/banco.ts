@@ -36,15 +36,15 @@ const falhas = (oQueApagou: string): Record<FalhaAoAbrir, TextoDaFalha> => ({
     paragrafos: [
       'O diário abriu, mas o app não conseguiu prepará-lo para esta versão. O que está nele não mudou.',
       oQueApagou,
-      'Veja se há espaço livre no aparelho e tente de novo. Se continuar, instale a versão mais recente do Pipali.',
+      'Veja se há espaço livre no aparelho e tente de novo. Se continuar, instale a versão mais recente do FocusFoxFun.',
     ],
   },
   'banco-mais-novo': {
     titulo: 'O diário precisa da versão mais nova do app',
     paragrafos: [
-      'Este diário foi guardado por uma versão mais nova do Pipali, e esta não sabe ler tudo o que está nele.',
+      'Este diário foi guardado por uma versão mais nova do FocusFoxFun, e esta não sabe ler tudo o que está nele.',
       oQueApagou,
-      'Instale a versão mais recente do Pipali para abrir o diário.',
+      'Instale a versão mais recente do FocusFoxFun para abrir o diário.',
     ],
   },
   'apagar-incompleto': {
@@ -66,7 +66,7 @@ const falhas = (oQueApagou: string): Record<FalhaAoAbrir, TextoDaFalha> => ({
     paragrafos: [
       'O app não conseguiu confirmar que o diário fica cifrado. Por isso, não vai guardar nada.',
       oQueApagou,
-      'Instale a versão mais recente do Pipali.',
+      'Instale a versão mais recente do FocusFoxFun.',
     ],
   },
 })

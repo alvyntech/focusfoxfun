@@ -32,7 +32,7 @@ function gerar(pacote: Pacote) {
     ...process.env,
     ...{ NODE_ENV: 'production' as const, CI: '1', EXPO_NO_TELEMETRY: '1', TMPDIR },
     // Vai também no público, para mostrar que ele não usa.
-    ...{ PIPALI_PACOTE: pacote, EXPO_PUBLIC_EMAIL_DO_PILOTO: ENDERECO },
+    ...{ FOCUSFOXFUN_PACOTE: pacote, EXPO_PUBLIC_EMAIL_DO_PILOTO: ENDERECO },
   }
   const expo = (...argumentos: string[]) =>
     execFileSync(process.execPath, [join(raiz, 'node_modules/expo/bin/cli'), ...argumentos], {
@@ -119,14 +119,16 @@ describe('os projetos nativos', () => {
   it('o público não cita notificações nem pede a permissão', () => {
     for (const arquivo of [
       ...['android/app/src/main/AndroidManifest.xml', 'android/app/build.gradle'],
-      ...['ios/Pipali/Info.plist', 'ios/Pipali/Pipali.entitlements'],
+      ...['ios/FocusFoxFun/Info.plist', 'ios/FocusFoxFun/FocusFoxFun.entitlements'],
     ])
       expect(ler('publico', arquivo)).not.toMatch(/notif|firebase|aps-environment/i)
   })
 
   it('o piloto não tem push no iPhone nem arquivo do Google', () => {
-    expect(ler('piloto', 'ios/Pipali/Pipali.entitlements')).not.toContain('aps-environment')
-    expect(ler('piloto', 'ios/Pipali/Info.plist')).not.toContain('remote-notification')
+    expect(ler('piloto', 'ios/FocusFoxFun/FocusFoxFun.entitlements')).not.toContain(
+      'aps-environment',
+    )
+    expect(ler('piloto', 'ios/FocusFoxFun/Info.plist')).not.toContain('remote-notification')
     for (const arquivo of ['android/build.gradle', 'android/app/build.gradle'])
       expect(ler('piloto', arquivo)).not.toMatch(/google-services|gms/)
     expect(readdirSync(join(copias.piloto!, 'android/app'))).not.toContain('google-services.json')
@@ -198,7 +200,7 @@ it('no expo-notifications, o Firebase continua só onde já foi conferido', () =
 describe('o endereço do piloto', () => {
   it('sem ele, o Metro para só no pacote do piloto', () => {
     const carregar = (pacote: string) => {
-      const env: NodeJS.ProcessEnv = { ...process.env, PIPALI_PACOTE: pacote }
+      const env: NodeJS.ProcessEnv = { ...process.env, FOCUSFOXFUN_PACOTE: pacote }
       delete env.EXPO_PUBLIC_EMAIL_DO_PILOTO
       return spawnSync(process.execPath, ['-e', "require('./metro.config.js')"], {
         ...{ cwd: raiz, env, encoding: 'utf8' },

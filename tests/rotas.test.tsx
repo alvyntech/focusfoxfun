@@ -109,7 +109,7 @@ it('o Expo Router não cria a lista de telas em inglês', () => {
     expo: { scheme: string; plugins: unknown[] }
   }
   expect(expo.plugins).toContainEqual(['expo-router', { sitemap: false }])
-  expect(expo.scheme).toBe('pipali')
+  expect(expo.scheme).toBe('focusfoxfun')
 })
 
 // Usa a leitura de rotas e de endereços do próprio Expo Router sobre os arquivos de app/.
@@ -152,7 +152,7 @@ describe('por link', () => {
     ['/trazer-copia', 'trazer-copia'],
     ['/mensagem-da-semana?ate=2027-01-16', 'mensagem-da-semana'],
     ['/nao-existe', '+not-found'],
-  ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
+  ])('focusfoxfun:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
 
   it('a sessão fica fora das abas, que somem enquanto ela dura', () => {
     expect(telaDe('/sessao')).toBe('sessao')

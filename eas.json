@@ -8,19 +8,19 @@
       "developmentClient": true,
       "distribution": "internal",
       "environment": "development",
-      "env": { "PIPALI_PACOTE": "desenvolvimento" }
+      "env": { "FOCUSFOXFUN_PACOTE": "desenvolvimento" }
     },
     "piloto": {
       "distribution": "store",
       "autoIncrement": true,
       "environment": "preview",
-      "env": { "PIPALI_PACOTE": "piloto" }
+      "env": { "FOCUSFOXFUN_PACOTE": "piloto" }
     },
     "publico": {
       "distribution": "store",
       "autoIncrement": true,
       "environment": "production",
-      "env": { "PIPALI_PACOTE": "publico" }
+      "env": { "FOCUSFOXFUN_PACOTE": "publico" }
     }
   },
   "submit": {
