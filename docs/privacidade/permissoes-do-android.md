@@ -1,0 +1,31 @@
+# Permissões do Android
+
+O build de release do Pipali não pede nenhuma permissão à família e não tem acesso à internet. O modelo de projeto do Expo e algumas bibliotecas trazem permissões que o app não usa, e `plugins/permissoes-do-android.js` as retira do release.
+
+## O que fica
+
+| Permissão | De onde vem | Por que fica |
+|---|---|---|
+| `com.alvyntech.pipali.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | `androidx.core` | É do próprio app. Impede que outros apps mandem avisos a receptores internos nas versões antigas do Android. Não dá acesso a nada nem aparece para a família |
+
+## O que sai
+
+| Permissão | De onde vem | Por que o app não precisa |
+|---|---|---|
+| `INTERNET` | Modelo do Expo e `expo-file-system` | O app não usa rede. As páginas oficiais abrem no navegador, e as ligações, no telefone |
+| `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` | Modelo do Expo e `expo-file-system` | O app grava na própria pasta. Fora dela, só no arquivo ou na pasta que a família escolhe nas telas do sistema, que dão acesso apenas àquilo |
+| `SYSTEM_ALERT_WINDOW` | Modelo do Expo | Serve às ferramentas de desenvolvimento, que desenham por cima da tela |
+| `VIBRATE` | Modelo do Expo | O app não vibra |
+| `USE_BIOMETRIC`, `USE_FINGERPRINT` | `androidx.biometric`, trazida pelo `expo-secure-store` | A chave do diário não pede biometria ([ADR 0007](../adr/0007-chave-e-abertura-do-banco.md)). A biblioteca só a consulta com `requireAuthentication`, que o app não usa |
+
+## O build de desenvolvimento
+
+Fica com todas. Ele precisa da internet para receber o código do Metro, e o menu de desenvolvimento desenha por cima da tela. Por isso as retiradas estão em `android/app/src/release/`, e não em `blockedPermissions`, do `app.json`, que valeria para os dois builds.
+
+Consequência: um código que use a rede funciona no desenvolvimento e falha no release.
+
+## Como conferir
+
+- `tests/projeto-nativo.test.ts` gera o projeto e falha se o modelo do Expo ou uma biblioteca com código em `node_modules` pedir uma permissão sem decisão.
+- O teste não vê as bibliotecas que o Gradle baixa prontas. Antes de cada distribuição, confira o arquivo final com `bundletool dump manifest --bundle app.aab` ou na página do build na Play Console.
+- Em 31/12/2026, juntamos os manifestos com a ferramenta do Android (`manifest-merger` 32.2.1), fora do Gradle e com a maior parte das bibliotecas baixadas. O release ficou só com a permissão da primeira tabela, e o de desenvolvimento manteve a internet. O app ainda não foi compilado, então o arquivo final não foi conferido.

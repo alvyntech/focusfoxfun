@@ -1,5 +1,13 @@
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -89,6 +97,59 @@ describe('backup do sistema', () => {
     expect(marcacao).toBeGreaterThan(-1)
     expect(marcacao).toBeLessThan(inicio.indexOf('let delegate = ReactNativeDelegate()'))
     expect(inicio).toContain('.appendingPathComponent("SQLite", isDirectory: true)')
+  })
+})
+
+describe('permissões do Android', () => {
+  const PEDIDO = /<uses-permission\b[^>]*android:name="([^"]+)"[^>]*>/g
+  const pedidas = (manifesto: string) => [...manifesto.matchAll(PEDIDO)].map(([, nome]) => nome!)
+  const principal = () => ler('android/app/src/main/AndroidManifest.xml')
+
+  /** As que o Gradle tira do release, venham do app ou de uma biblioteca. */
+  const retiradas = () =>
+    [...ler('android/app/src/release/AndroidManifest.xml').matchAll(PEDIDO)]
+      .filter(([pedido]) => pedido.includes('tools:node="remove"'))
+      .map(([, nome]) => nome!)
+
+  /** As das bibliotecas com código em node_modules. As que o Gradle baixa prontas não aparecem aqui. */
+  function dasBibliotecas() {
+    const { packages } = JSON.parse(ler('package-lock.json')) as { packages: object }
+    return Object.keys(packages)
+      .filter((pacote) => pacote.startsWith('node_modules/'))
+      .flatMap((pacote) =>
+        ['main', 'release'].map((tipo) =>
+          join(raiz, pacote, 'android/src', tipo, 'AndroidManifest.xml'),
+        ),
+      )
+      .filter(existsSync)
+      .flatMap((manifesto) => pedidas(readFileSync(manifesto, 'utf8')))
+  }
+
+  // Se falhar depois de instalar algo, decida se o app usa a permissão. Se não usa, ela entra em
+  // plugins/permissoes-do-android.js. Se usa, entra na lista daqui, com o motivo na documentação.
+  it('nenhuma chega ao release sem decisão', () => {
+    const daBiblioteca = dasBibliotecas()
+    expect(daBiblioteca).toContain('android.permission.INTERNET')
+    const ficam = [...pedidas(principal()), ...daBiblioteca].filter(
+      (nome) => !retiradas().includes(nome),
+    )
+    expect(ficam).toEqual([])
+  })
+
+  it('tira a biometria, que vem de uma biblioteca baixada pelo Gradle', () => {
+    expect(retiradas()).toEqual(
+      expect.arrayContaining([
+        'android.permission.USE_BIOMETRIC',
+        'android.permission.USE_FINGERPRINT',
+      ]),
+    )
+  })
+
+  it('o build de desenvolvimento continua com internet, para falar com o Metro', () => {
+    expect(pedidas(principal())).toContain('android.permission.INTERNET')
+    for (const tipo of ['main', 'debug', 'debugOptimized']) {
+      expect(ler(`android/app/src/${tipo}/AndroidManifest.xml`)).not.toContain('node="remove"')
+    }
   })
 })
 
