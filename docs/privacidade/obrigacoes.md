@@ -37,7 +37,7 @@ O app ainda está em construção. As leituras partem do que o [PRD](../prd-pipa
 
 - O OPC publicou em 20/10/2026 o [Código de Privacidade Infantil](https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/protection-of-children-for-businesses/childrens-privacy-code/children-code-final-report-2026/). É orientação sobre como aplicar a PIPEDA, não uma lei nova.
 - Alcança serviços on-line, inclusive apps, dirigidos a crianças ou com acesso provável por elas, de organizações sujeitas à PIPEDA. Personagens e linguagem infantis são indícios de serviço dirigido a crianças.
-- Abaixo de 13 anos, o consentimento é sempre dos pais. Para 0 a 5 anos, a tabela não pede aviso à própria criança.
+- Abaixo de 13 anos, o consentimento é dos pais ou tutores, salvo em casos excepcionais. Para 0 a 5 anos, a tabela não pede aviso à própria criança.
 - Espera coleta mínima, a maior privacidade como padrão, correção, exclusão e nenhum perfil da criança. Incentiva uma avaliação de impacto antes do lançamento.
 
 **Leitura nossa**
@@ -98,14 +98,16 @@ A Apple e o Google liberam apps por país. Sair no Canadá inclui o Québec ([Q1
 **Fato**
 
 - Software é dispositivo médico quando tem uma finalidade médica, como diagnosticar, tratar, mitigar ou prevenir uma doença, e a cumpre sem fazer parte de um equipamento. O modo como o produto é apresentado também conta. [Guia de SaMD](https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/software-medical-device-guidance-document.html), em vigor desde 18/12/2019
-- O [documento de exemplos](https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/software-medical-device-guidance/examples.html) (revisto em 15/11/2022) deixa de fora ferramentas simples para o paciente organizar e acompanhar informações de saúde, inclusive a rotina diária, e compartilhá-las com um profissional. A condição é não dar alertas nem recomendações para mudar um tratamento prescrito.
+- O [documento de exemplos](https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/software-medical-device-guidance/examples.html) (revisto em 15/11/2022) deixa de fora ferramentas simples para o paciente organizar e acompanhar informações de saúde, inclusive a rotina diária e o estado emocional, e compartilhá-las com um profissional. Elas não dão alertas nem recomendações para mudar um tratamento prescrito. O texto fala de pacientes com uma condição ou doença crônica e de um plano de cuidado.
+- O exemplo 1 é o mais próximo do Pipali: o paciente digita os registros e os compartilha com o profissional. A conclusão é que não é dispositivo médico, porque não há finalidade médica. O exemplo 2 só acrescenta uma análise que prevê o risco de diabetes, e passa a cumprir o critério de finalidade médica.
+- Para ficar de fora, o software com finalidade médica precisa cumprir os quatro critérios de exclusão do guia (seção 2.2), e outros fatores podem pesar.
 - Não encontramos exemplo sobre autismo ou desenvolvimento infantil.
 
 **Comparação com o app previsto**
 
 | O que o app faz | Leitura nossa |
 |---|---|
-| Diário e contagens digitados pelo adulto | Próximo do exemplo excluído |
+| Diário digitado pelo adulto e contagens | Próximo do exemplo excluído, embora a criança ainda espere avaliação e não tenha plano de cuidado |
 | Resumo de uma página para a consulta | Próximo do exemplo excluído, que prevê compartilhar com o profissional |
 | Contatos de ajuda por região | Texto fixo, sem relação com o diário |
 | Brincadeiras e microaulas | Conteúdo geral. O risco está em prometer efeito sobre o desenvolvimento ou o autismo |
@@ -148,5 +150,4 @@ A Apple e o Google liberam apps por país. Sair no Canadá inclui o Québec ([Q1
 ## Limites desta pesquisa
 
 - Os sites Justice Laws e LégisQuébec recusaram o acesso automático. Os textos da PIPEDA, da lei do setor privado do Québec e da Carta não foram lidos na íntegra: usamos as páginas do OPC, da CAI e do governo do Québec.
-- As páginas da Health Canada foram lidas por uma ferramenta que resume o conteúdo. Confira a redação no original antes de citar.
 - Não pesquisamos jurisprudência nem as leis de outras províncias, embora a loja também as alcance (D5).
