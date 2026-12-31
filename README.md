@@ -6,7 +6,7 @@ Pipali é um projeto de app para famílias com crianças de 0 a 5 anos que aguar
 
 O primeiro mercado é Ontário, no Canadá, com atenção às famílias recém-chegadas: a interface pode ficar em português e o resumo da consulta, em inglês.
 
-**Situação:** o protótipo está pronto. O app para iOS e Android ainda não começou. As atividades e microaulas são exemplos, sem revisão profissional nem de pessoas autistas. Pipali é um nome em teste.
+**Situação:** o protótipo está pronto. O app para iOS e Android ainda não começou. As brincadeiras e microaulas são exemplos, sem revisão profissional nem de pessoas autistas. Pipali é um nome em teste.
 
 [Protótipo](docs/prototype/README.md) · [PRD](docs/prd-pipali.md) · [Board](https://github.com/orgs/alvyntech/projects/12) · [Issues](../../issues) · [In English](#in-english) · [En français](#en-français)
 
@@ -20,17 +20,17 @@ O primeiro mercado é Ontário, no Canadá, com atenção às famílias recém-c
 | **Microaulas** | Uma ideia por vez, em três passos. Dá para tentar hoje ou só ler |
 | **Diário** | Sono, alimentação, banheiro, momentos difíceis e momentos bons, em dois toques |
 | **Resumo para a consulta** | Uma página em PDF com os últimos 14 dias e as perguntas da família |
-| **Segurança** | Contatos oficiais por região, com fonte e data, mesmo sem internet |
+| **Segurança** | Contatos oficiais de Ontário, com fonte e data, mesmo sem internet |
 
 Abaixo de 2 anos, só o adulto usa o app, com microaulas e diário.
 
 ## Princípios
 
-- **Dados no aparelho.** Sem conta, sem anúncios e sem telemetria. A família decide quando exportar e pode apagar tudo.
+- **Dados no aparelho.** Sem conta, sem anúncios e sem telemetria. O banco é cifrado, e a família decide quando exportar, levar uma cópia para outro aparelho ou apagar tudo.
 - **Registrar sem interpretar.** O diário lista e conta. Não pontua, não alerta e não recomenda conduta.
 - **Sessões com fim.** Sem reprodução automática, prêmios ou sequência de dias.
 - **Conforto sensorial.** Som desligado no início, movimento reduzido, texto maior e tema claro ou escuro.
-- **Conteúdo revisado.** Nada entra no pacote público sem revisão profissional e de uma pessoa autista.
+- **Conteúdo revisado.** Nada chega às famílias sem revisão profissional e de uma pessoa autista.
 
 O Pipali não faz triagem nem diagnóstico e não substitui profissionais de saúde.
 
@@ -46,13 +46,16 @@ Para mudar o protótipo, edite `docs/prototype/src/` ou `docs/prototype/conteudo
 
 ## Tecnologia prevista
 
-Expo, React Native e TypeScript, com SQLite local e PDF gerado no aparelho. O conteúdo fica separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
+Expo, React Native e TypeScript, com SQLite local cifrado e PDF gerado no aparelho. O conteúdo fica separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
 
 ## Documentação
 
 | Documento | O que tem |
 |---|---|
 | [PRD](docs/prd-pipali.md) | Público, requisitos, critérios de aceite, limites e validação |
+| [Glossário](docs/GLOSSARY.md) | Os termos do projeto, e os que evitamos |
+| [Decisões](docs/adr/) | O que foi decidido, e por quê |
+| [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |

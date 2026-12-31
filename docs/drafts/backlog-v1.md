@@ -2,7 +2,9 @@
 
 Ponto de partida das [issues](https://github.com/alvyntech/pipali/issues), escrito a partir do [PRD](../prd-pipali.md) e do [protótipo](../prototype/README.md). O andamento e as mudanças ficam no [board](https://github.com/orgs/alvyntech/projects/12), não neste arquivo.
 
-Os épicos E1 a E7 são as issues #1 a #7. As tarefas T01 a T40 são as issues #8 a #47, na mesma ordem.
+Os épicos E1 a E7 são as issues #1 a #7. As tarefas T01 a T42 são as issues #8 a #49, na mesma ordem.
+
+Revisto em 31/12/2026 com as [perguntas e respostas sobre a v1](perguntas-v1.md). Os termos estão no [glossário](../GLOSSARY.md).
 
 ## Repositório
 
@@ -21,7 +23,7 @@ Os épicos E1 a E7 são as issues #1 a #7. As tarefas T01 a T40 são as issues #
 | **v0.4 Piloto** | De 10 a 15 famílias usaram o app por quatro semanas e há uma decisão registrada |
 | **v1.0 Primeira versão pública** | O app está nas lojas em pt-BR e en-CA, só com conteúdo revisado |
 
-O PRD condiciona o que vem depois do piloto ao resultado dele. As tarefas da v1.0 só começam depois da decisão em T35.
+O PRD condiciona o que vem depois do piloto ao resultado dele. A base do app, em E2, pode começar junto com as entrevistas. As tarefas da v1.0 só começam depois da decisão em T35.
 
 ## Épicos
 
@@ -31,8 +33,8 @@ O PRD condiciona o que vem depois do piloto ao resultado dele. As tarefas da v1.
 | E2 | [Épico] Base do app e dados no aparelho | v0.1 | T06 a T12 |
 | E3 | [Épico] Primeiro uso, Juntos e microaulas | v0.2 | T13 a T20 |
 | E4 | [Épico] Diário e resumo para a consulta | v0.3 | T21 a T24 |
-| E5 | [Épico] Segurança, conforto e controle dos dados | v0.3 | T25 a T29 |
-| E6 | [Épico] Piloto com famílias | v0.4 | T30 a T35 |
+| E5 | [Épico] Segurança, conforto e controle dos dados | v0.3 | T25 a T29 e T41 |
+| E6 | [Épico] Piloto com famílias | v0.4 | T30 a T35 e T42 |
 | E7 | [Épico] Primeira versão pública | v1.0 | T36 a T40 |
 
 ---
@@ -42,10 +44,10 @@ O PRD condiciona o que vem depois do piloto ao resultado dele. As tarefas da v1.
 ### T01 · [Validação] Ouvir famílias e profissionais com o protótipo
 Marco v0.1 · RF02 · Label `documentation`
 
-Antes de programar, precisamos saber se a proposta faz sentido para quem espera e para quem recebe a folha na consulta.
+Antes de fechar a tela inicial, o catálogo e os textos, precisamos saber se a proposta faz sentido para quem espera e para quem recebe a folha na consulta.
 
 - [ ] Preparar o termo de participação e o roteiro, só com dados fictícios
-- [ ] Ouvir de 8 a 10 famílias e de 3 a 5 profissionais
+- [ ] Ouvir de 8 a 10 famílias em Ontário, metade de brasileiras recém-chegadas e metade que usa o app em inglês, e de 3 a 5 profissionais
 - [ ] Perguntar “O que você faria hoje?” e “O que levaria para a consulta?”
 - [ ] Registrar os achados sem dados que identifiquem alguém
 
@@ -60,9 +62,9 @@ A tela A abre com brincadeiras, a B com a microaula e a C com o diário.
 - [ ] Anotar quem completa a primeira ação sem ajuda
 - [ ] Separar os resultados por faixa etária
 
-**Aceite:** a escolha está registrada com a proporção de cada tela por faixa. Se a amostra não permitir concluir, isso está escrito.
+**Aceite:** a escolha está registrada com a proporção de cada tela por faixa. Se a amostra não permitir concluir, isso está escrito. Em caso de empate ou amostra insuficiente, fica a tela B, que serve às três faixas.
 
-### T03 · [Conteúdo] Revisar uma atividade e uma microaula como modelo
+### T03 · [Conteúdo] Revisar uma brincadeira e uma microaula como modelo
 Marco v0.1 · RF09 · Label `documentation`
 
 É o próximo passo do PRD: acertar o processo em dois itens antes de revisar o catálogo.
@@ -89,10 +91,11 @@ Marco v0.1 · Label `documentation`
 
 O diário reúne informações sobre a rotina de uma criança. O limite entre registrar e avaliar orienta o resto do projeto.
 
-- [ ] Listar as regras aplicáveis em Ontário, no Canadá e no Brasil, com fonte oficial e data
+- [ ] Listar as regras aplicáveis em Ontário e no Canadá, com fonte oficial e data
 - [ ] Confirmar a posição da Health Canada sobre software que só registra a rotina
 - [ ] Escrever o ADR “registrar sem interpretar”
 - [ ] Separar as dúvidas que exigem um advogado
+- [ ] Levar ao advogado a exigência de francês no Québec, porque a loja libera por país
 
 **Aceite:** o ADR está publicado e as dúvidas jurídicas têm responsável.
 
@@ -140,32 +143,35 @@ Marco v0.1 · Label `enhancement` · Depende de T08
 ### T10 · [Dados] Modelar o banco local e as migrações
 Marco v0.1 · RF01, RF05 · Label `enhancement` · Depende de T06
 
-- [ ] Modelar perfil, ajustes, sessões, atividade da vez, microaulas, diário e perguntas
+- [ ] Modelar perfil, ajustes, sessões, brincadeira da vez, microaulas, diário e perguntas
 - [ ] Guardar datas no fuso do aparelho, sem deslocar o dia
 - [ ] Testar uma migração com dados existentes
+- [ ] Guardar a sessão no histórico só quando houver ao menos uma brincadeira feita, no dia em que começou
+- [ ] Guardar as perguntas da família como uma lista
 
 **Aceite:** fechar, atualizar e reabrir o app preserva todos os itens acima. Nenhuma coluna guarda pontuação ou análise.
 
-### T11 · [Dados] Decidir sobre cifra e backup do sistema
-Marco v0.1 · RF08 · Label `documentation` · Antes de T10 terminar
+### T11 · [Dados] Cifrar o banco e proteger o diário no aparelho
+Marco v0.1 · RF08 · Label `enhancement` · Depende de T06 · Antes de T10 terminar
 
-O PRD pede SQLite local e não fala em cifra. O backup do iOS ou do Android pode levar o diário para a nuvem sem que a família perceba.
+O backup do iOS ou do Android pode levar o diário para a nuvem sem que a família perceba. A decisão está no [ADR 0001](../adr/0001-banco-cifrado-fora-do-backup.md).
 
-- [ ] Comparar com a solução de banco cifrado do Pitoku
-- [ ] Decidir se o banco entra no backup do sistema
-- [ ] Registrar a decisão em um ADR, com o efeito de trocar de aparelho
+- [ ] Cifrar o banco com SQLCipher e guardar a chave só no cofre do aparelho
+- [ ] Deixar o banco e a chave fora do backup do sistema, no iOS e no Android
+- [ ] Recusar a gravação se o build sair sem SQLCipher
+- [ ] Cobrir a imagem do app na lista de recentes
 
 **Aceite:** a decisão está aplicada e conferida nos projetos nativos, e o texto de privacidade do app diz o mesmo.
 
-### T12 · [Conteúdo] Empacotar atividades e microaulas com trava de revisão
+### T12 · [Conteúdo] Empacotar brincadeiras e microaulas com trava de revisão
 Marco v0.1 · RF09 · Label `enhancement` · Depende de T06
 
 - [ ] Validar cada item: versão, faixa, idioma, duas revisões e data
 - [ ] Trocar os identificadores numéricos do protótipo por textos estáveis
 - [ ] Reabrir a revisão quando o texto de uma versão mudar
-- [ ] Separar o pacote de teste, que aceita rascunho, do pacote público
+- [ ] Separar o pacote de desenvolvimento, que aceita rascunho, dos pacotes do piloto e público
 
-**Aceite:** o build público falha se houver um item sem as duas aprovações. O teste cobre rascunho, tradução sem revisão e texto alterado depois da aprovação.
+**Aceite:** o build do piloto e o público falham se houver um item sem as duas aprovações. O teste cobre rascunho, tradução sem revisão e texto alterado depois da aprovação.
 
 ---
 
@@ -187,6 +193,7 @@ Marco v0.2 · RF01 · Label `enhancement` · Depende de T13 e T16
 - [ ] Impedir a entrada pelo histórico, por link e pela retomada de sessão
 - [ ] Encerrar a sessão aberta se a faixa mudar para abaixo de 2
 - [ ] Manter diário, ajuda e microaulas, e não convidar a criança para a tela
+- [ ] Manter guardadas as sessões antigas, visíveis só nas exportações
 
 **Aceite:** há um teste automático para cada caminho de entrada.
 
@@ -195,24 +202,25 @@ Marco v0.2 · RF02 · Label `enhancement` · Depende de T02 e T09
 
 - [ ] Implementar a tela escolhida
 - [ ] Adaptar a tela para a faixa abaixo de 2 anos
-- [ ] Mostrar a ideia aceita para hoje, com opção de retirar
+- [ ] Mostrar a ideia de hoje até o fim do dia. “Fizemos” e “Tirar de hoje” a removem, sem histórico
 
 **Aceite:** a ação principal aparece sem rolagem em um celular de 320 px de largura.
 
-### T16 · [Juntos] Criar a sessão de três atividades com fim
+### T16 · [Juntos] Criar a sessão de três brincadeiras com fim
 Marco v0.2 · RF03 · Label `enhancement` · Depende de T10 e T12
 
-- [ ] Preparar a sessão: escolher ou trocar as três atividades
+- [ ] Preparar a sessão: escolher ou trocar as três brincadeiras
 - [ ] Mostrar a etapa e manter pular, pausar e parar sempre à vista
-- [ ] Terminar depois da terceira e oferecer uma ideia fora da tela
-- [ ] Preservar a atividade da vez ao fechar o app
+- [ ] Terminar depois da terceira e oferecer uma ideia para depois, longe da tela, sem perguntar como foi
+- [ ] Preservar a brincadeira da vez ao fechar o app
+- [ ] Esconder as abas e o diário durante a sessão
 
-**Aceite:** nenhuma ação leva direto a outra sessão. Pular as três também encerra. Não há prêmio nem reprodução automática.
+**Aceite:** nenhuma ação leva direto a outra sessão. Pular as três também encerra. Não há prêmio nem reprodução automática. Uma sessão sem nenhuma brincadeira feita não é guardada.
 
-### T17 · [Juntos] Construir as 12 atividades interativas
+### T17 · [Juntos] Construir as 12 brincadeiras interativas
 Marco v0.2 · RF03, RF08 · Label `enhancement` · Depende de T08 e T16
 
-- [ ] Agrupar as atividades por tipo de interação e reaproveitar componentes
+- [ ] Agrupar as brincadeiras por tipo de interação e reaproveitar componentes
 - [ ] Mostrar o roteiro do adulto e o convite curto
 - [ ] Funcionar sem som e com movimento reduzido
 
@@ -224,16 +232,16 @@ Marco v0.2 · Label `enhancement` · Depende de T16
 - [ ] Mostrar um aviso neutro antes da segunda sessão
 - [ ] Permitir continuar sem justificar
 
-**Aceite:** o aviso aparece só para o adulto, volta a zero no dia seguinte e não cita tempo como falha.
+**Aceite:** o aviso aparece só para o adulto, volta a zero no dia seguinte e não cita tempo como falha. Uma sessão pertence ao dia em que começou.
 
 ### T19 · [Microaulas] Ler em três passos e escolher uma ideia
 Marco v0.2 · RF04 · Label `enhancement` · Depende de T10 e T12
 
 - [ ] Mostrar as dez microaulas em três passos
-- [ ] Fazer “Vou tentar hoje” substituir a ideia anterior
-- [ ] Fazer “Só li” fechar sem criar tarefa
+- [ ] Fazer “Vou tentar hoje” substituir a ideia de hoje
+- [ ] Fazer “Só li” fechar sem criar uma ideia de hoje
 
-**Aceite:** existe no máximo uma ideia por dia e nenhuma aparece como atrasada no dia seguinte.
+**Aceite:** existe no máximo uma ideia de hoje, e ela some à meia-noite.
 
 ### T20 · [Idiomas] Separar os textos e trocar o idioma sem reiniciar
 Marco v0.2 · Label `enhancement` · Depende de T09
@@ -271,8 +279,9 @@ Marco v0.3 · RF06 · Label `enhancement` · Depende de T21
 
 - [ ] Incluir hoje e os 13 dias anteriores
 - [ ] Somar por tema, listar os registros e incluir as perguntas da família
-- [ ] Deixar fora a opinião da família sobre a brincadeira
+- [ ] Deixar fora sessões e brincadeiras
 - [ ] Escolher o idioma do documento e manter as notas no original
+- [ ] Criar a lista de perguntas da família, com edição e exclusão. Elas ficam até serem apagadas
 
 **Aceite:** os testes cobrem o registro de 13 dias, que entra, o de 14 dias, que não entra, e a virada do horário de verão. Não há gráfico nem comparação.
 
@@ -283,6 +292,7 @@ Marco v0.3 · RF06 · Label `enhancement` · Depende de T23
 - [ ] Avisar quando a página trouxer só uma seleção e oferecer o texto completo
 - [ ] Preservar acentos e outros alfabetos
 - [ ] Compartilhar só por ação do adulto
+- [ ] Dar prioridade às perguntas, em até meia página, depois às contagens e aos registros mais recentes
 
 **Aceite:** o PDF tem sempre uma página, inclusive com muitos registros, e abre igual nos dois sistemas.
 
@@ -293,11 +303,11 @@ Marco v0.3 · RF06 · Label `enhancement` · Depende de T23
 ### T25 · [Segurança] Mostrar os contatos oficiais por região sem internet
 Marco v0.3 · RF07 · Label `enhancement` · Depende de T20
 
-- [ ] Incluir Ontário e Brasil, com fonte e data da consulta
+- [ ] Incluir Ontário, com fonte e data da consulta, e “Outro lugar”, com um texto geral
 - [ ] Conferir cada contato na fonte oficial
 - [ ] Abrir links externos só por toque do adulto
 
-**Aceite:** a tela funciona em modo avião e trocar o idioma não muda o país.
+**Aceite:** a tela funciona em modo avião e trocar o idioma não muda a região.
 
 ### T26 · [Ajustes] Reunir som, movimento, texto e tema
 Marco v0.3 · RF08 · Label `enhancement`, `accessibility` · Depende de T08 e T10
@@ -312,7 +322,7 @@ Marco v0.3 · RF08 · Label `enhancement`, `accessibility` · Depende de T08 e T
 Marco v0.3 · RF08 · Label `enhancement` · Depende de T10
 
 - [ ] Gerar o JSON completo e versionado
-- [ ] Avisar antes que a cópia pode ser lida por quem a receber
+- [ ] Avisar antes que o arquivo pode ser lido por quem o receber e que não serve para restaurar
 
 **Aceite:** o arquivo contém todos os dados da família e nada é gerado sem confirmação.
 
@@ -320,7 +330,7 @@ Marco v0.3 · RF08 · Label `enhancement` · Depende de T10
 Marco v0.3 · RF08 · Label `enhancement` · Depende de T10 e T24
 
 - [ ] Pedir duas confirmações e explicar o que será apagado
-- [ ] Remover banco, ajustes e PDFs temporários
+- [ ] Remover banco, chave, ajustes e arquivos temporários
 
 **Aceite:** cancelar em qualquer passo mantém tudo. Depois de apagar, o app volta às boas-vindas e não sobra arquivo.
 
@@ -333,16 +343,29 @@ Marco v0.3 · RF08 · Label `accessibility` · Depende de T17, T24 e T26
 
 **Aceite:** os dois caminhos terminam sem ajuda visual e os alvos têm ao menos 2 cm.
 
+### T41 · [Dados] Criar e restaurar a cópia cifrada
+Marco v0.3 · RF08 · Label `enhancement` · Depende de T10 e T11
+
+O banco fica fora do backup do sistema. Sem uma cópia própria, a família perde o diário ao trocar de aparelho.
+
+- [ ] Criar um arquivo cifrado com uma senha escolhida pela família
+- [ ] Avisar antes que ninguém recupera a senha perdida
+- [ ] Trazer a cópia pelas boas-vindas e pelos Ajustes
+- [ ] Mostrar o que há na cópia e pedir confirmação antes de substituir os dados
+
+**Aceite:** uma cópia feita no iOS abre no Android, e o contrário também. Senha errada, arquivo danificado ou desistência não mudam nada. Restaurar substitui tudo e não junta diários.
+
 ---
 
 ## E6 · Piloto com famílias
 
-### T30 · [Conteúdo] Revisar as 12 atividades e as 10 microaulas
+### T30 · [Conteúdo] Revisar as 12 brincadeiras e as 10 microaulas
 Marco v0.4 · RF09 · Label `documentation` · Depende de T03 e T12
 
 - [ ] Revisar cada item em pt-BR e en-CA com profissional e pessoa autista
 - [ ] Fazer a revisão nativa dos dois idiomas
 - [ ] Retirar do pacote o que for contestado, até nova revisão
+- [ ] Reduzir o catálogo se faltar revisão, até o mínimo de 6 brincadeiras e 5 microaulas
 
 **Aceite:** todos os itens do pacote do piloto passam pela trava de T12.
 
@@ -356,31 +379,33 @@ Marco v0.4 · Label `enhancement` · Depende de T14, T19 e T24
 **Aceite:** os três roteiros passam em iOS e Android.
 
 ### T32 · [Build] Gerar as versões de teste para iOS e Android
-Marco v0.4 · Depende de T04 e T31
+Marco v0.4 · Depende de T04, T31, T41 e T42
 
-- [ ] Preparar as contas, o identificador e a assinatura
+- [ ] Preparar as contas, a assinatura e o identificador, que será o mesmo da v1.0 para manter o diário das famílias
 - [ ] Distribuir pelo TestFlight e pelo teste do Google Play
 - [ ] Definir como chegam os relatos de erro, sem telemetria
 
 **Aceite:** uma pessoa de fora instala nos dois sistemas seguindo só as instruções.
 
 ### T33 · [Privacidade] Publicar a política e o termo do piloto
-Marco v0.4 · Label `documentation` · Depende de T05, T11 e T27
+Marco v0.4 · Label `documentation` · Depende de T05, T11, T27 e T41
 
-- [ ] Escrever a política em pt-BR e en-CA
+- [ ] Escrever a política em pt-BR, en-CA e fr-CA
 - [ ] Explicar no termo o que é perguntado, que o diário não é recolhido e como sair
 - [ ] Levar os textos à revisão jurídica
+- [ ] Explicar que, sem a cópia cifrada, o diário não passa para outro aparelho
 
 **Aceite:** os textos batem com o comportamento do app e estão acessíveis antes da instalação.
 
 ### T34 · [Validação] Conduzir o piloto de quatro semanas
 Marco v0.4 · Label `documentation` · Depende de T30, T32 e T33
 
-- [ ] Definir como cada família informa as semanas de uso, sem telemetria
+- [ ] Receber por e-mail a mensagem semanal de cada família, que ela edita e envia se quiser
 - [ ] Acompanhar de 10 a 15 famílias, com conversa no início e no fim
 - [ ] Observar Juntos à parte: quem fez duas sessões na quarta semana
 - [ ] Perguntar aos profissionais que viram o resumo se ele poupou tempo
 - [ ] Contar quantas famílias tiveram consulta no período
+- [ ] Contar como semana de uso a que tem ao menos um dia com registro escrito, sessão ou microaula lida
 
 **Aceite:** os resultados respondem às metas de 50% em três semanas distintas e de 70% de “sim” ou “em parte”. Se nenhuma família levou a folha, a utilidade fica como inconclusiva.
 
@@ -392,6 +417,18 @@ Marco v0.4 · Label `documentation` · Depende de T34
 - [ ] Atualizar o PRD e as issues da v1.0
 
 **Aceite:** a decisão está em um ADR, com os números e o que muda na v1.0.
+
+### T42 · [Piloto] Lembrar a mensagem semanal com uma notificação local
+Marco v0.4 · Label `enhancement` · Depende de T16, T19 e T21
+
+O piloto precisa saber em que semanas o app foi usado, sem telemetria. A família conta por e-mail, e o app só ajuda a lembrar e a preencher.
+
+- [ ] Agendar no aparelho uma notificação por semana, com permissão do adulto e sem Firebase
+- [ ] Mostrar só “Pipali: como foi a semana?”
+- [ ] Abrir um e-mail com os dias de uso, as sessões e a pergunta “como foi?”, sem apelido nem conteúdo do diário
+- [ ] Contar os dias pelo que já está guardado: registro escrito, sessão ou microaula lida
+
+**Aceite:** nada é enviado sem o adulto tocar em enviar, e o app não guarda a resposta. Recusar a permissão não bloqueia nada. O build público não traz a notificação.
 
 ---
 
@@ -425,9 +462,11 @@ Marco v1.0 · Label `documentation` · Depende de T33 e T37
 ### T39 · [Lojas] Publicar a v1.0
 Marco v1.0 · Depende de T36 e T38
 
-- [ ] Conferir de novo os contatos de T25, por território
+- [ ] Conferir de novo os contatos de T25
 - [ ] Rodar a trava de conteúdo no pacote final
-- [ ] Enviar para análise, primeiro em Ontário pela disponibilidade no Canadá
+- [ ] Confirmar a resposta jurídica sobre o Québec, de T05
+- [ ] Conferir que a notificação do piloto não está no pacote
+- [ ] Enviar para análise, com disponibilidade só no Canadá
 
 **Aceite:** o app está disponível nas duas lojas e a versão publicada tem tag no repositório.
 
@@ -444,4 +483,4 @@ Marco v1.0 · Label `documentation` · Depende de T38
 
 ## Fora da v1
 
-Triagem, diagnóstico, gráficos de desenvolvimento, recomendações por IA, fotos, vídeos, chat, vários filhos, assinatura e distribuição institucional. Também ficam para depois a liberação de fr-CA, que depende de revisão nativa, e o catálogo com 40 ou mais atividades.
+Triagem, diagnóstico, gráficos de desenvolvimento, recomendações por IA, fotos, vídeos, chat, vários filhos, assinatura e distribuição institucional. Também ficam para depois a liberação de fr-CA, que depende de revisão nativa, e o catálogo com 40 ou mais brincadeiras.
