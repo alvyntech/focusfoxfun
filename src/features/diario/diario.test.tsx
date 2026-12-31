@@ -87,6 +87,7 @@ describe('dois toques', () => {
     ['Início', TelaInicial],
   ])('o primeiro, em %s, abre o tema', async (_nome, Tela) => {
     const tela = await abrir(Tela)
+    await esperar()
     for (const [nome, tema] of [
       ['Sono', 'sono'],
       ['Alimentação', 'alimentacao'],

@@ -13,8 +13,12 @@ import { inMemoryContext } from 'expo-router/build/testing-library/context-stubs
 import { createElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { conexaoDeTeste } from '@/data/banco/conexao-de-teste'
+import { migrar } from '@/data/banco/migrar'
+import { criarRepositorios } from '@/data/repositorios'
 import { TelaAjustes } from '@/features/ajustes/TelaAjustes'
 import { TelaDiario } from '@/features/diario/TelaDiario'
+import { TelaExportar } from '@/features/exportar/TelaExportar'
 import { TelaInicial } from '@/features/inicio/TelaInicial'
 import { TelaJuntos } from '@/features/juntos/TelaJuntos'
 import { TelaSessao } from '@/features/juntos/TelaSessao'
@@ -28,31 +32,27 @@ import NaoEncontrada from '../app/+not-found'
 import { unstable_settings } from '../app/_layout'
 import { ComPerfil } from './apoio/perfil'
 import { Platform } from './apoio/react-native'
-import { renderizar, textoDe, tocar, todos } from './apoio/renderizar'
+import { esperarOBanco, renderizar, textoDe, tocar, todos } from './apoio/renderizar'
 
 const router = vi.hoisted(() => ({
   canGoBack: vi.fn(),
   back: vi.fn(),
   replace: vi.fn(),
   navigate: vi.fn(),
+  dismissTo: vi.fn(),
 }))
+const aparelho = vi.hoisted(() => ({ repositorios: undefined as unknown }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco: vi.fn() }))
-// Um diário vazio, em um SQLite de verdade.
-vi.mock('@/features/banco/useRepositorios', async () => {
-  const { conexaoDeTeste } = await import('@/data/banco/conexao-de-teste')
-  const { migrar } = await import('@/data/banco/migrar')
-  const { criarRepositorios } = await import('@/data/repositorios')
-  const conexao = conexaoDeTeste()
-  await migrar(conexao)
-  const repositorios = criarRepositorios(conexao, { novoId: () => 'id', agora: () => new Date() })
-  return { useRepositorios: () => repositorios }
-})
+vi.mock('@/features/banco/useRepositorios', () => ({
+  useRepositorios: () => aparelho.repositorios,
+}))
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
 vi.mock('expo-router', async () => ({
   ...(await import('./apoio/foco')),
+  Stack: { Screen: () => null },
   DefaultTheme: { colors: {} },
   Redirect: ({ href }: { href: string }) => createElement('Redirect', { href }),
   useRouter: () => router,
@@ -63,17 +63,29 @@ vi.mock('expo-router/js-tabs', () => ({
   }),
 }))
 
-beforeEach(() => vi.clearAllMocks())
+// Vazio, como logo depois das boas-vindas.
+beforeEach(async () => {
+  vi.clearAllMocks()
+  const conexao = conexaoDeTeste()
+  await migrar(conexao)
+  aparelho.repositorios = criarRepositorios(conexao, {
+    novoId: () => 'id',
+    agora: () => new Date(2026, 2, 10, 12),
+  })
+})
 
 const raiz = fileURLToPath(new URL('..', import.meta.url))
-const abrir = (Tela: () => React.ReactNode) =>
-  renderizar(
+async function abrir(Tela: () => React.ReactNode) {
+  const tela = await renderizar(
     <PreferenciasProvider>
       <ComPerfil>
         <Tela />
       </ComPerfil>
     </PreferenciasProvider>,
   )
+  await esperarOBanco()
+  return tela
+}
 
 const arquivos = readdirSync(`${raiz}app`, { recursive: true, encoding: 'utf8' })
   .filter((arquivo) => arquivo.endsWith('.tsx'))
@@ -85,7 +97,8 @@ it('o app só tem as rotas previstas', () => {
     [
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
-      ...['ajustes', 'novo-registro', 'registro/[id]', 'seguranca', 'sessao'],
+      ...['ajustes', 'apagar-tudo', 'exportar', 'guardar-copia', 'microaula/[id]'],
+      ...['novo-registro', 'registro/[id]', 'seguranca', 'sessao', 'trazer-copia'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -132,6 +145,11 @@ describe('por link', () => {
     ['/seguranca', 'seguranca'],
     ['/novo-registro?tema=sono', 'novo-registro'],
     ['/registro/abc', 'registro/[id]'],
+    ['/apagar-tudo', 'apagar-tudo'],
+    ['/exportar', 'exportar'],
+    ['/microaula/um-livro-do-jeito-de-voces', 'microaula/[id]'],
+    ['/guardar-copia', 'guardar-copia'],
+    ['/trazer-copia', 'trazer-copia'],
     ['/nao-existe', '+not-found'],
   ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
 
@@ -220,28 +238,17 @@ it.each([
   }
 })
 
-it('o início abre com a microaula, a tela B, e leva às outras partes', async () => {
-  const tela = await abrir(TelaInicial)
-  expect(titulosDe(tela)).toEqual(['Olá, família!', 'Microaula do dia', 'Diário rápido', 'Juntos'])
-  for (const [botao, rota] of [
-    ['Ver microaulas', '/microaulas'],
-    ['Ver diário', '/diario'],
-    ['Ver brincadeiras', '/juntos'],
-  ] as const) {
-    await tocar(tela, 'Pressable', botao)
-    expect(router.navigate).toHaveBeenLastCalledWith(rota)
-  }
-})
-
-it('a sessão abre a partir de Juntos', async () => {
-  await tocar(await abrir(TelaJuntos), 'Pressable', 'Abrir a sessão')
-  expect(router.navigate).toHaveBeenCalledExactlyOnceWith('/sessao')
+it('o início abre com a microaula, a tela B', async () => {
+  expect(titulosDe(await abrir(TelaInicial))).toEqual([
+    ...['Olá, família!', 'Siga a curiosidade', 'Diário rápido', 'Juntos'],
+    'Para a próxima consulta',
+  ])
 })
 
 describe.each([
   ['Ajustes', TelaAjustes],
   ['Segurança', TelaSeguranca],
-  ['Sessão', TelaSessao],
+  ['Exportar tudo', TelaExportar],
 ])('%s', (titulo, Tela) => {
   it.each([
     [true, 'back'],
@@ -253,4 +260,10 @@ describe.each([
     await tocar(tela, 'Pressable', 'Voltar')
     expect(router[acao]).toHaveBeenCalledOnce()
   })
+})
+
+it('um link para a sessão, sem nenhuma aberta, leva à preparação, sem empilhar outras abas', async () => {
+  const tela = await abrir(TelaSessao)
+  expect(textoDe(tela)).toBe('')
+  expect(router.dismissTo).toHaveBeenCalledExactlyOnceWith('/juntos')
 })

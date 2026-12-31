@@ -3,7 +3,7 @@ import LifeBuoy from 'lucide-react-native/icons/life-buoy'
 import Menu from 'lucide-react-native/icons/menu'
 import Settings from 'lucide-react-native/icons/settings'
 import { useState, type ReactElement, type ReactNode } from 'react'
-import { StyleSheet, useWindowDimensions, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { Botao } from '@/design-system/Botao'
@@ -12,11 +12,9 @@ import { Dialogo } from '@/design-system/Dialogo'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, TEXTO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 import { useTextos } from '@/features/idioma/useTextos'
 import { RolagemComTeclado } from './RolagemComTeclado'
-
-/** A partir daqui, o menu rola com a tela: preso no topo, deixaria pouco espaço entre ele e as abas. */
-const LETRA_GRANDE = 1.5
 
 type Props = { titulo: string } & (
   | { children: ReactNode; lista?: undefined }
@@ -29,7 +27,8 @@ export function TelaDeAba({ titulo, children, lista }: Props) {
   const cores = useCores()
   const router = useRouter()
   const { navegacao } = useTextos()
-  const topoRola = useWindowDimensions().fontScale >= LETRA_GRANDE
+  // Com letra grande, preso no topo ele deixaria pouco espaço até as abas.
+  const topoRola = useLetra().grande
   const [menuAberto, setMenuAberto] = useState(false)
 
   const abrir = (rota: '/seguranca' | '/ajustes') => {

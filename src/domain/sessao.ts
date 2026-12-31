@@ -30,3 +30,21 @@ export function prepararBrincadeiras(ids: readonly string[]): readonly string[] 
   }
   return ids
 }
+
+/** As três seguintes do catálogo, a partir da última escolhida. Dá a volta: nada é sorteado nem indicado. */
+export function outraCombinacao(
+  catalogo: readonly string[],
+  escolhidas: readonly string[],
+): string[] {
+  const inicio = catalogo.indexOf(escolhidas.at(-1) ?? '') + 1
+  return [...catalogo.slice(inicio), ...catalogo.slice(0, inicio)].slice(0, BRINCADEIRAS_POR_SESSAO)
+}
+
+/** De qual brincadeira sai a ideia para depois: a última feita ou, sem nenhuma, a que estava na tela. */
+export function brincadeiraDaIdeia(etapas: readonly Etapa[]): string | undefined {
+  const etapa =
+    etapas.findLast(({ situacao }) => situacao === 'feita') ??
+    etapas.find(({ situacao }) => situacao === 'a_fazer') ??
+    etapas.at(-1)
+  return etapa?.brincadeira
+}

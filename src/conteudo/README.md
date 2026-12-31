@@ -22,6 +22,8 @@ O protótipo não dizia a faixa das microaulas. Elas estão nas três, como no P
 
 A ordem dos itens, as faixas e as artes são iguais nos três idiomas. Um campo que não está na tabela é recusado, porque ficaria fora da revisão.
 
+Uma brincadeira nova pede também uma interação, em `src/features/juntos/brincadeiras/Brincar.tsx`. As palavras dentro do quadro, como “Tum” e “Uma pausa”, ficam em `sessao.brincar`, em `src/locales/`, e **não** entram na impressão digital: mostre-as à parte a quem revisa.
+
 ## Aprovar
 
 1. Mostre à pessoa o texto final e a impressão digital dele:

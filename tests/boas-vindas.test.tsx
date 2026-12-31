@@ -15,6 +15,7 @@ import { apertarVoltar, mudarMovimentoDoAparelho, Platform, sistema } from './ap
 import {
   achar,
   desmontarTudo,
+  esperarOBanco,
   estaMarcada,
   renderizar,
   textoDe,
@@ -34,7 +35,8 @@ vi.mock('@/data/banco/banco', () => ({
 }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
-vi.mock('expo-router', () => ({
+vi.mock('expo-router', async () => ({
+  ...(await import('./apoio/foco')),
   DefaultTheme: { colors: {} },
   Stack: () => createElement(aparelho.Telas),
   ThemeProvider: ({ children }: { children: ReactNode }) => children,
@@ -79,15 +81,14 @@ beforeEach(async () => {
 
 afterEach(desmontarTudo)
 
-const esperar = () => act(async () => new Promise<void>((seguir) => setTimeout(seguir, 5)))
 async function abrir() {
   const app = await renderizar(<Layout />)
-  await esperar()
+  await esperarOBanco()
   return app
 }
 async function tocarE(app: TestInstance, nome: string) {
   await tocar(app, 'Pressable', nome)
-  await esperar()
+  await esperarOBanco()
 }
 const digitar = (app: TestInstance, texto: string) =>
   act(async () =>
