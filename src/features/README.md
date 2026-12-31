@@ -7,3 +7,21 @@ export { TelaInicial as default } from '@/features/inicio/TelaInicial'
 ```
 
 Importe direto do arquivo, sem `index.ts` que junte tudo. Assim duas pessoas podem trabalhar em funcionalidades diferentes sem mexer nos mesmos arquivos.
+
+## Navegação
+
+Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova entra também na lista de `tests/rotas.test.tsx`.
+
+| Endereço | Tela |
+|---|---|
+| `/`, `/juntos`, `/microaulas`, `/diario`, `/resumo` | As abas, em `app/(abas)/`. Usam a moldura `TelaDeAba`, que traz o menu |
+| `/ajustes`, `/seguranca` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
+| `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
+
+Em outra aba, o Voltar do Android leva ao Início antes de sair do app. Um endereço que não existe abre o Início.
+
+O início abre com a microaula (tela B). É o desempate do PRD, e [a decisão](../../docs/validacao/decisao-tela-inicial.md) será revista quando houver testes com famílias.
+
+## Preferências
+
+`usePreferencias()`, de `preferencias/PreferenciasProvider.tsx`, lê e muda o idioma, o tema, o movimento e o texto maior. Vale na hora e antes de o banco abrir. Nos testes de telas, troque o arquivo do aparelho pelo de `tests/apoio/preferencias.ts`.

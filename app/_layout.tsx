@@ -1,14 +1,28 @@
-import { Stack } from 'expo-router'
+import { Stack, ThemeProvider } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 
 import { useReduzirMovimento } from '@/design-system/useReduzirMovimento'
 import { PortaDoBanco } from '@/features/banco/PortaDoBanco'
+import { useTemaDaNavegacao } from '@/features/navegacao/useTemaDaNavegacao'
+import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 
+// Quem chega por um link direto, como pipali://seguranca, também encontra as abas ao voltar.
+export const unstable_settings = { anchor: '(abas)' }
+
+// O idioma, o tema e o movimento valem também na tela que explica que o banco não abriu.
 export default function Layout() {
+  return (
+    <PreferenciasProvider>
+      <App />
+    </PreferenciasProvider>
+  )
+}
+
+function App() {
   const reduzirMovimento = useReduzirMovimento()
 
   return (
-    <>
+    <ThemeProvider value={useTemaDaNavegacao()}>
       <StatusBar style="auto" />
       <PortaDoBanco>
         <Stack
@@ -19,6 +33,6 @@ export default function Layout() {
           }}
         />
       </PortaDoBanco>
-    </>
+    </ThemeProvider>
   )
 }

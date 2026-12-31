@@ -6,7 +6,7 @@ Pipali é um projeto de app para famílias com crianças de 0 a 5 anos que aguar
 
 O primeiro mercado é Ontário, no Canadá, com atenção às famílias recém-chegadas: a interface pode ficar em português e o resumo da consulta, em inglês.
 
-**Situação:** o protótipo está pronto. O app para iOS e Android está no começo: por enquanto, só abre uma tela provisória. As brincadeiras e microaulas são exemplos, sem revisão profissional nem de pessoas autistas. Pipali é um nome em teste.
+**Situação:** o protótipo está pronto. O app para iOS e Android está no começo: por enquanto, tem a navegação e telas provisórias. As brincadeiras e microaulas são exemplos, sem revisão profissional nem de pessoas autistas. Pipali é um nome em teste.
 
 [Protótipo](docs/prototype/README.md) · [PRD](docs/prd-pipali.md) · [Board](https://github.com/orgs/alvyntech/projects/12) · [Issues](../../issues) · [In English](#in-english) · [En français](#en-français)
 
@@ -93,7 +93,7 @@ Cada pull request passa por essas verificações e pelo bundle de iOS e Android 
 | [`src/features/`](src/features/README.md) | Telas, componentes e hooks, uma pasta por funcionalidade |
 | [`src/domain/`](src/domain/README.md) | Regras puras. Não importa React, Expo nem o banco, e o lint barra |
 | [`src/data/`](src/data/README.md) | O banco, as migrações e os repositórios |
-| `src/locales/` | Os textos da interface, uma pasta por idioma. Por enquanto, os de privacidade e os da abertura do banco |
+| `src/locales/` | Os textos da interface, uma pasta por idioma e um arquivo por funcionalidade |
 | `plugins/` | O que o app muda nos projetos nativos: backup e lista de recentes |
 | [`src/design-system/`](src/design-system/README.md) | Cores, textos, componentes e ilustrações que todas as telas usam |
 | [`src/conteudo/`](src/conteudo/README.md) | As brincadeiras e microaulas, por idioma, e as revisões de cada uma |
@@ -130,11 +130,11 @@ Não coloque nome, foto, relato ou documento de nenhuma criança em issues, capt
 
 ## In English
 
-**Pipali is a planned family app with short play ideas, mini lessons and a private journal for parents and caregivers of children aged 0 to 5 who are waiting for a developmental or autism assessment, or for services, starting in Ontario, Canada.** Families will be able to bring a one-page summary to their next appointment. No account, no ads, and data stays on the device. Pipali does not screen or diagnose, and it does not replace health professionals. A working [HTML prototype](docs/prototype/README.md) is available in English, French and Portuguese. The iOS and Android app is at an early stage and only shows a placeholder screen.
+**Pipali is a planned family app with short play ideas, mini lessons and a private journal for parents and caregivers of children aged 0 to 5 who are waiting for a developmental or autism assessment, or for services, starting in Ontario, Canada.** Families will be able to bring a one-page summary to their next appointment. No account, no ads, and data stays on the device. Pipali does not screen or diagnose, and it does not replace health professionals. A working [HTML prototype](docs/prototype/README.md) is available in English, French and Portuguese. The iOS and Android app is at an early stage and only has navigation and placeholder screens.
 
 ## En français
 
-**Pipali est un projet d’appli pour les familles d’enfants de 0 à 5 ans en attente d’une évaluation du développement ou de services, d’abord en Ontario.** Elle proposera de courts jeux à deux, des mini-leçons et un journal conservé sur l’appareil. Pipali ne fait ni dépistage ni diagnostic et ne remplace pas les professionnels de la santé. Un [prototype HTML](docs/prototype/README.md) est disponible en français, en anglais et en portugais. L’application iOS et Android en est à ses débuts et n’affiche qu’un écran provisoire.
+**Pipali est un projet d’appli pour les familles d’enfants de 0 à 5 ans en attente d’une évaluation du développement ou de services, d’abord en Ontario.** Elle proposera de courts jeux à deux, des mini-leçons et un journal conservé sur l’appareil. Pipali ne fait ni dépistage ni diagnostic et ne remplace pas les professionnels de la santé. Un [prototype HTML](docs/prototype/README.md) est disponible en français, en anglais et en portugais. L’application iOS et Android en est à ses débuts : navigation et écrans provisoires seulement.
 
 ---
 
