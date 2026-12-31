@@ -24,6 +24,10 @@
       "expo-router",
       "expo-status-bar",
       "expo-system-ui",
+      ["expo-sqlite", { "useSQLCipher": true }],
+      ["expo-secure-store", { "configureAndroidBackup": false, "faceIDPermission": false }],
+      "./plugins/banco-fora-do-backup",
+      "./plugins/cobrir-nos-recentes",
       [
         "expo-font",
         {
