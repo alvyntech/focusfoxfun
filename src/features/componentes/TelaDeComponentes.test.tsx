@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { contraste } from '../../../tests/apoio/contraste'
 import { ancestrais, ehVeu, fundoDe } from '../../../tests/apoio/fundo'
 import { Platform, sistema } from '../../../tests/apoio/react-native'
-import { estiloDe, renderizar, textoDe, tocar, todos } from '../../../tests/apoio/renderizar'
+import { achar, estiloDe, renderizar, textoDe, tocar, todos } from '../../../tests/apoio/renderizar'
 import { TelaDeComponentes } from './TelaDeComponentes'
 
 // A tela interna tem todos os componentes e estados, então contraste, toque e letra
@@ -115,6 +115,45 @@ describe('letra grande', () => {
       if (estiloDe(pai).flexDirection !== 'row') continue
       const { flex, flexShrink } = estiloDe(texto)
       expect(flex ?? flexShrink, textoDe(texto)).toBe(1)
+    }
+  })
+
+  // O jeito das telas acima com a letra grande do aparelho, a do app e as duas somadas.
+  it.each([
+    [1, true],
+    [2, false],
+    [3.1, true],
+  ])('em %f vezes, com texto maior: %s, nada corta e tudo pode quebrar', async (escala, maior) => {
+    const tamanhos = (tela: TestInstance) =>
+      todos(tela, 'Text', 'TextInput').map((no) => estiloDe(no).fontSize as number)
+    const normais = tamanhos(await abrirTudo())
+    sistema.fontScale = escala
+    const tela = await abrirTudo()
+    if (maior) await tocar(tela, 'Pressable', 'Texto maior')
+
+    tamanhos(tela).forEach((tamanho, i) => {
+      if (maior) expect(tamanho).toBeGreaterThan(normais[i]!)
+      else expect(tamanho).toBe(normais[i])
+    })
+    for (const texto of todos(tela, 'Text', 'TextInput')) {
+      for (const item of [texto, ...ancestrais(texto)]) {
+        const { height, maxHeight } = estiloDe(item)
+        expect([height, maxHeight], textoDe(texto)).toEqual([undefined, undefined])
+      }
+      const { flexDirection } = estiloDe(texto.parent!)
+      const { flex, flexShrink } = estiloDe(texto)
+      if (flexDirection === 'row') expect(flex ?? flexShrink, textoDe(texto)).toBe(1)
+    }
+  })
+
+  it('com letra grande, o ícone sai do lado do texto nos botões, opções e alternadores', async () => {
+    const direcao = async (escala: number, nome: string) => {
+      sistema.fontScale = escala
+      return estiloDe(achar(await abrir(), 'Pressable', nome)).flexDirection
+    }
+    for (const nome of ['Começar', 'Claro', 'Som']) {
+      expect(await direcao(1, nome)).toBe('row')
+      expect(await direcao(1.5, nome)).toBe('column')
     }
   })
 

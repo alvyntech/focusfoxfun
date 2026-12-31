@@ -2,7 +2,15 @@ import { describe, expect, it } from 'vitest'
 
 import { contraste } from '../../tests/apoio/contraste'
 import { ESCALAS_ANDROID, spParaDp } from '../../tests/apoio/escala-android'
-import { ALVO_INFANTIL, CORES, TEXTO, TOQUE_MINIMO, type Cor } from './tokens'
+import {
+  ALVO_INFANTIL,
+  CORES,
+  estiloDaLetra,
+  TEXTO,
+  TOQUE_MINIMO,
+  type Cor,
+  type VarianteDeTexto,
+} from './tokens'
 
 // Texto: 4,5:1 (WCAG 1.4.3).
 const TEXTOS: [Cor, Cor[]][] = [
@@ -76,3 +84,25 @@ it.each(Object.entries(TEXTO))(
     }
   },
 )
+
+describe.each(Object.keys(TEXTO) as VarianteDeTexto[])('“Texto maior” em %s', (variante) => {
+  it('aumenta a letra e, no tamanho normal do aparelho, a linha junto', () => {
+    const { fontSize, lineHeight }: { fontSize: number; lineHeight?: number } = TEXTO[variante]
+    const maior = estiloDaLetra(variante, true, 1)
+    expect(maior.fontSize).toBeGreaterThan(fontSize)
+    expect(maior.fontFamily).toBe(TEXTO[variante].fontFamily)
+    if (lineHeight) {
+      expect(maior.lineHeight! / maior.fontSize).toBeCloseTo(lineHeight / fontSize, 5)
+    }
+    expect(estiloDaLetra(variante, false, 2)).toEqual(TEXTO[variante])
+  })
+
+  it('a linha cabe a letra em toda escala do Android', () => {
+    for (const escala of ESCALAS_ANDROID) {
+      const { fontSize, lineHeight } = estiloDaLetra(variante, true, escala)
+      if (!lineHeight) continue
+      const proporcao = spParaDp(lineHeight, escala) / spParaDp(fontSize, escala)
+      expect(proporcao, `letra em ${escala}`).toBeGreaterThanOrEqual(ALTURA_DA_INTER)
+    }
+  })
+})
