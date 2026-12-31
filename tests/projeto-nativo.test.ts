@@ -5,6 +5,8 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
+import { IDIOMAS_LIBERADOS } from '@/domain/conteudo'
+
 // Gera os projetos nativos como o build faz, em uma cópia, e lê o resultado. É aqui que aparece um
 // app.json sem SQLCipher ou uma atualização do Expo que mude o código em que os plugins se encaixam.
 // Não compila nada: se o código gerado funciona, quem diz é o aparelho.
@@ -117,4 +119,12 @@ describe('imagem na lista de recentes', () => {
 
 it('não pede Face ID, que o app não usa', () => {
   expect(ler('ios/Pipali/Info.plist')).not.toContain('NSFaceIDUsageDescription')
+})
+
+// Sem isto, o iPhone mostraria a folha de compartilhar e o teclado em inglês para quem usa português.
+it('declara no iPhone os idiomas liberados, e o francês não', () => {
+  const [, declarados] = /<key>CFBundleLocalizations<\/key>\s*<array>(.*?)<\/array>/s.exec(
+    ler('ios/Pipali/Info.plist'),
+  )!
+  expect(declarados!.match(/[a-z]{2}-[A-Z]{2}/g)).toEqual([...IDIOMAS_LIBERADOS])
 })

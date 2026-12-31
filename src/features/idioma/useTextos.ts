@@ -1,8 +1,5 @@
-import { usePreferencias } from '@/features/preferencias/PreferenciasProvider'
-import { textosDe, type Textos } from '@/locales'
+import { IDIOMAS, type Textos } from '@/locales'
+import { useIdioma } from './useIdioma'
 
 /** Os textos da interface no idioma atual. Leia dentro do componente. */
-export function useTextos(): Textos {
-  const { idioma } = usePreferencias().preferencias
-  return textosDe(idioma ?? Intl.DateTimeFormat().resolvedOptions().locale)
-}
+export const useTextos = (): Textos => IDIOMAS[useIdioma().idioma]

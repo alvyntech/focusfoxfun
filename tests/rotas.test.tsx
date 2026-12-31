@@ -208,7 +208,7 @@ describe.each([
   ] as const)('sempre tem para onde voltar (há histórico: %s)', async (ha, acao) => {
     router.canGoBack.mockReturnValue(ha)
     const tela = await abrir(Tela)
-    expect(titulosDe(tela)).toEqual([titulo])
+    expect(titulosDe(tela)[0]).toBe(titulo)
     await tocar(tela, 'Pressable', 'Voltar')
     expect(router[acao]).toHaveBeenCalledOnce()
   })

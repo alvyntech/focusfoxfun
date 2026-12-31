@@ -93,7 +93,7 @@ Cada pull request passa por essas verificações e pelo bundle de iOS e Android 
 | [`src/features/`](src/features/README.md) | Telas, componentes e hooks, uma pasta por funcionalidade |
 | [`src/domain/`](src/domain/README.md) | Regras puras. Não importa React, Expo nem o banco, e o lint barra |
 | [`src/data/`](src/data/README.md) | O banco, as migrações e os repositórios |
-| `src/locales/` | Os textos da interface, uma pasta por idioma e um arquivo por funcionalidade |
+| [`src/locales/`](src/locales/README.md) | Os textos da interface, uma pasta por idioma e um arquivo por funcionalidade |
 | `plugins/` | O que o app muda nos projetos nativos: backup e lista de recentes |
 | [`src/design-system/`](src/design-system/README.md) | Cores, textos, componentes e ilustrações que todas as telas usam |
 | [`src/conteudo/`](src/conteudo/README.md) | As brincadeiras e microaulas, por idioma, e as revisões de cada uma |
