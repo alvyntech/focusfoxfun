@@ -57,6 +57,7 @@ Expo, React Native e TypeScript, com SQLite local cifrado e PDF gerado no aparel
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
+| [Validação](docs/validacao/README.md) | Termo, roteiros e modelo de achados. As conversas ainda não aconteceram |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |
 
