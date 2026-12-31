@@ -1,3 +1,4 @@
+import { act } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { listarBrincadeiras, listarMicroaulas } from '@/conteudo'
@@ -6,6 +7,9 @@ import { migrar } from '@/data/banco/migrar'
 import { criarRepositorios } from '@/data/repositorios'
 import { FAIXAS_ETARIAS } from '@/domain/faixa-etaria'
 import { temJuntos } from '@/domain/perfil'
+import { TEMAS_DO_DIARIO } from '@/domain/registro'
+import { TelaDiario } from '@/features/diario/TelaDiario'
+import { TelaNovoRegistro } from '@/features/diario/TelaNovoRegistro'
 import { TelaInicial } from '@/features/inicio/TelaInicial'
 import { BrincadeiraDaVez } from '@/features/juntos/BrincadeiraDaVez'
 import { TelaJuntos } from '@/features/juntos/TelaJuntos'
@@ -15,12 +19,20 @@ import { larguraDe, medir } from './apoio/medir'
 import { ComPerfil } from './apoio/perfil'
 import { escolher } from './apoio/preferencias'
 import { sistema } from './apoio/react-native'
-import { desmontarTudo, esperarOBanco, renderizar, textoDe, todos } from './apoio/renderizar'
+import {
+  desmontarTudo,
+  estaMarcada,
+  esperarOBanco,
+  renderizar,
+  textoDe,
+  todos,
+} from './apoio/renderizar'
 
-const aparelho = vi.hoisted(() => ({ repositorios: undefined as unknown }))
+const aparelho = vi.hoisted(() => ({ repositorios: undefined as unknown, tema: '' }))
 vi.mock('expo-router', async () => ({
   ...(await import('./apoio/foco')),
   useRouter: () => ({}),
+  useLocalSearchParams: () => ({ tema: aparelho.tema }),
 }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/features/banco/useRepositorios', () => ({
@@ -113,5 +125,48 @@ it.each([320, 360, 390])(
           await desmontarTudo()
         }
       }
+  },
+)
+
+it.each([320, 360, 390])(
+  'no Diário, em %s px de largura, nenhuma palavra se parte com a letra de 1x a 2x',
+  async (largura) => {
+    const telas = [
+      ['', TelaDiario] as const,
+      ...TEMAS_DO_DIARIO.map((tema) => [tema, TelaNovoRegistro] as const),
+    ]
+    for (const textoMaior of [false, true])
+      for (const fontScale of [1, 1.15, 1.3, 1.45, 2])
+        for (const [tema, Tela] of telas) {
+          escolher({ textoMaior })
+          Object.assign(sistema, { largura, fontScale })
+          aparelho.tema = tema
+          const tela = await renderizar(
+            <PreferenciasProvider>
+              <ComPerfil>
+                <Tela />
+              </ComPerfil>
+            </PreferenciasProvider>,
+          )
+          await esperarOBanco()
+          // A ficha marcada ganha um sinal ao lado da palavra.
+          for (const ficha of todos(tela, 'Pressable'))
+            if (estaMarcada(ficha) === false && tema)
+              await act(async () => (ficha.props.onPress as () => void)())
+          const caixa = medir(todos(tela, 'SafeAreaView')[0]!, {
+            largura,
+            altura: 640,
+            fontScale,
+          })
+          for (const no of todos(tela, 'Text')) {
+            const { esquerda, direita } = caixa(no)
+            for (const palavra of textoDe(no).split(' '))
+              expect(
+                larguraDe(palavra, no, fontScale),
+                `${palavra}, letra ${fontScale}, texto maior ${textoMaior}, ${tema || 'Diário'}`,
+              ).toBeLessThanOrEqual(direita - esquerda + 0.1)
+          }
+          await desmontarTudo()
+        }
   },
 )

@@ -16,6 +16,7 @@ Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova 
 |---|---|
 | `/`, `/juntos`, `/microaulas`, `/diario`, `/resumo` | As abas, em `app/(abas)/`. Usam a moldura `TelaDeAba`, que traz o menu |
 | `/ajustes`, `/seguranca`, `/exportar`, `/guardar-copia`, `/trazer-copia`, `/apagar-tudo` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
+| `/novo-registro?tema=sono` | Um registro novo no diário. Sem um tema válido, a tela pergunta qual |
 | `/microaula/[id]` | A leitura de uma microaula. Abre por cima das abas, e um id fora do catálogo leva à lista |
 | `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
 

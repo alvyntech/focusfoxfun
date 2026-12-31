@@ -6,6 +6,8 @@ import { ESPACO } from '@/design-system/tokens'
 type Props = {
   /** Fica preso acima do que rola. */
   topo?: ReactNode
+  /** Fica preso abaixo do que rola. */
+  rodape?: ReactNode
   /** O gesto de voltar do VoiceOver, um Z com dois dedos. */
   aoVoltar?: () => void
   children: ReactNode
@@ -15,7 +17,7 @@ type Props = {
  * O corpo de uma tela: rola e abre espaço para o teclado, para o campo não ficar escondido atrás dele. Ponha
  * direto dentro do `SafeAreaView`, porque a conta do teclado usa a posição em relação a quem está em volta.
  */
-export function RolagemComTeclado({ topo, aoVoltar, children }: Props) {
+export function RolagemComTeclado({ topo, rodape, aoVoltar, children }: Props) {
   return (
     // No iPhone, quem abre espaço para o teclado é a própria ScrollView.
     <KeyboardAvoidingView
@@ -34,6 +36,7 @@ export function RolagemComTeclado({ topo, aoVoltar, children }: Props) {
       >
         {children}
       </ScrollView>
+      {rodape}
     </KeyboardAvoidingView>
   )
 }

@@ -4,6 +4,11 @@ export const registro: Textos['registro'] = {
   titulo: 'Add an entry',
   dia: 'Date',
   hora: 'Time',
+  escolherDia: 'Choose the date',
+  escolherHora: 'Choose the time',
+  usar: 'Use',
+  dicaDoMomento: 'Opens the picker',
+  noFuturo: 'This moment hasn’t happened yet. Choose a date and time up to now.',
   observacao: 'Note (optional)',
   exemploDaObservacao: 'What happened?',
   ajuda: 'Choose what to share. Only the date and time are required.',
@@ -15,6 +20,13 @@ export const registro: Textos['registro'] = {
     banheiro: 'Toileting',
     momento_dificil: 'Tough moment',
     momento_bom: 'Good moment',
+  },
+  grupos: {
+    sono: { como: 'How it went' },
+    alimentacao: { refeicao: 'Meal', como: 'How it went' },
+    banheiro: { oQue: 'What it was', onde: 'Where' },
+    momento_dificil: { duracao: 'How long it lasted', contexto: 'Context' },
+    momento_bom: { contexto: 'Context' },
   },
   detalhes: {
     sono: {

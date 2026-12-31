@@ -3,6 +3,11 @@ export const registro = {
   titulo: 'Anotar no diário',
   dia: 'Data',
   hora: 'Hora',
+  escolherDia: 'Escolher a data',
+  escolherHora: 'Escolher a hora',
+  usar: 'Usar',
+  dicaDoMomento: 'Abre a escolha',
+  noFuturo: 'Este momento ainda não chegou. Escolha uma data e uma hora até agora.',
   observacao: 'Observação (opcional)',
   exemploDaObservacao: 'O que aconteceu?',
   ajuda: 'Escolha o que quiser. Apenas a data e a hora são necessárias.',
@@ -14,6 +19,14 @@ export const registro = {
     banheiro: 'Banheiro',
     momento_dificil: 'Momento difícil',
     momento_bom: 'Momento bom',
+  },
+  /** O nome de cada grupo de `detalhes`. */
+  grupos: {
+    sono: { como: 'Como foi' },
+    alimentacao: { refeicao: 'Refeição', como: 'Como foi' },
+    banheiro: { oQue: 'O que foi', onde: 'Onde' },
+    momento_dificil: { duracao: 'Quanto durou', contexto: 'Contexto' },
+    momento_bom: { contexto: 'Contexto' },
   },
   detalhes: {
     sono: {
