@@ -56,6 +56,7 @@ Expo, React Native e TypeScript, com SQLite local cifrado e PDF gerado no aparel
 | [Glossário](docs/GLOSSARY.md) | Os termos do projeto, e os que evitamos |
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
+| [Guia de revisão](docs/conteudo/guia-de-revisao.md) | Como uma brincadeira ou microaula é revisada e aprovada, com o dossiê-modelo |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |
