@@ -52,7 +52,7 @@ O plugin `plugins/cobrir-nos-recentes.js` põe a cobertura no código nativo, pa
 
 **Consequências**
 
-- Quem reinstala o app ou troca de aparelho sem a cópia cifrada ([#48](https://github.com/alvyntech/pipali/issues/48)) perde o diário. O texto de privacidade em `src/locales/` diz isso.
+- Quem reinstala o app ou troca de aparelho sem a cópia cifrada ([ADR 0009](0009-formato-da-copia-cifrada.md)) perde o diário. O texto de privacidade em `src/locales/` diz isso.
 - Mudar o nome da chave, o nome do arquivo ou a pasta do banco deixa sem abrir os diários que já existem.
 - No iPhone, a cobertura também aparece em interrupções curtas, como a Central de Controle.
 - `tests/projeto-nativo.test.ts` gera os projetos nativos e confere cada item. O efeito em um aparelho precisa ser visto em um aparelho.
