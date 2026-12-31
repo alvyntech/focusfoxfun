@@ -81,7 +81,10 @@ beforeEach(async () => {
   await repositorios.perfil.guardar({ apelido: 'Lia', faixa: '2_a_3' })
   Object.assign(aparelho, { banco: conexao, rota: '/juntos' })
 })
-afterEach(desmontarTudo)
+afterEach(async () => {
+  await desmontarTudo()
+  vi.useRealTimers()
+})
 
 async function abrir(rota = aparelho.rota) {
   aparelho.rota = rota
@@ -298,5 +301,66 @@ describe('a sessão', () => {
     expect(aparelho.rota).toBe('/sessao')
     await tocarE(app, IDIOMAS['pt-BR'].banco.tentarDeNovo)
     expect(textoDe(app)).toContain(sessao.etapa(1, 3))
+  })
+})
+
+describe('o aviso da segunda sessão do dia', () => {
+  const agora = (dia: number, hora: number, minuto = 0) => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 2, dia, hora, minuto))
+  }
+  const avisa = (app: TestInstance) => textoDe(app).includes(juntos.segundaSessao)
+  /** Sai para outra aba e volta, como quem reabre a preparação. */
+  const voltarAJuntos = async () => {
+    await act(async () => mudarFoco(false))
+    await act(async () => mudarFoco(true))
+    await esperarOBanco()
+  }
+
+  it('aparece na preparação, não impede de começar e não vai para a tela da criança', async () => {
+    agora(10, 9)
+    const app = await abrir()
+    expect(avisa(app)).toBe(false)
+    await tocarE(app, juntos.comecar, sessao.proxima, sessao.encerrar)
+    expect(avisa(app)).toBe(false)
+
+    aparelho.rota = '/juntos'
+    await act(async () => aparelho.mudou())
+    await esperarOBanco()
+    expect(avisa(app)).toBe(true)
+    await tocarE(app, juntos.comecar)
+    expect(aparelho.rota).toBe('/sessao')
+    expect(textoDe(app)).toContain(sessao.etapa(1, 3))
+    expect(avisa(app)).toBe(false)
+  })
+
+  it('some no dia seguinte, também com o app aberto desde a véspera', async () => {
+    agora(10, 23)
+    await repositorios.sessoes.comecar(ids(0, 1, 2))
+    await repositorios.sessoes.marcar(0, 'feita')
+    await repositorios.sessoes.encerrar()
+    const app = await abrir()
+    expect(avisa(app)).toBe(true)
+    agora(11, 0, 5)
+    await voltarAJuntos()
+    expect(avisa(app)).toBe(false)
+  })
+
+  it('conta no dia em que a sessão começou, mesmo que termine depois da meia-noite', async () => {
+    agora(10, 23, 55)
+    const app = await abrir()
+    await tocarE(app, juntos.comecar)
+    agora(11, 0, 5)
+    await tocarE(app, sessao.proxima, sessao.encerrar)
+    expect((await repositorios.sessoes.listar())[0]!.dia).toBe('2026-03-10')
+    await desmontarTudo()
+    expect(avisa(await abrir('/juntos'))).toBe(false)
+  })
+
+  it('não conta uma sessão em que nada foi feito', async () => {
+    const app = await abrir()
+    await tocarE(app, juntos.comecar, sessao.pular, sessao.encerrar)
+    await desmontarTudo()
+    expect(avisa(await abrir('/juntos'))).toBe(false)
   })
 })

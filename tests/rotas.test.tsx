@@ -43,7 +43,7 @@ vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
 vi.mock('@/features/banco/useRepositorios', () => {
-  const repositorios = { sessoes: { emAndamento: async () => null } }
+  const repositorios = { sessoes: { emAndamento: async () => null, houveHoje: async () => false } }
   return { useRepositorios: () => repositorios }
 })
 vi.mock('expo-router', async () => ({

@@ -17,8 +17,13 @@ import { useTextos } from '@/features/idioma/useTextos'
 import { usePerfil } from '@/features/perfil/usePerfil'
 import { OpcaoDeBrincadeira } from './OpcaoDeBrincadeira'
 
+type Props = {
+  /** Já houve uma sessão hoje, contando o dia em que ela começou. */
+  houveHoje: boolean
+}
+
 /** O adulto começa com as três propostas ou troca o que quiser, na ordem que preferir. */
-export function Preparacao() {
+export function Preparacao({ houveHoje }: Props) {
   const router = useRouter()
   const { juntos } = useTextos()
   const { sessoes } = useRepositorios()
@@ -80,6 +85,8 @@ export function Preparacao() {
             {juntos.selecionadas(escolhidas.length)}
           </Texto>
         </View>
+        {/* Um lembrete, e não um bloqueio: o botão continua igual. */}
+        {houveHoje && <Texto>{juntos.segundaSessao}</Texto>}
         {naoComecou && <MensagemDeErro texto={juntos.naoComecou} />}
         <Botao
           rotulo={juntos.comecar}
