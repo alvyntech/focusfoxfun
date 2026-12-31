@@ -40,12 +40,14 @@ const router = vi.hoisted(() => ({
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco: vi.fn() }))
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
+// Um banco sem nada guardado, só com as leituras das telas abaixo.
+const vazio = vi.hoisted(() => ({
+  microaulas: { ideiaDeHoje: async () => null, leituras: async () => [] },
+  sessoes: { emAndamento: async () => null, houveHoje: async () => false },
+}))
+vi.mock('@/features/banco/useRepositorios', () => ({ useRepositorios: () => vazio }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
-vi.mock('@/features/banco/useRepositorios', () => {
-  const repositorios = { sessoes: { emAndamento: async () => null, houveHoje: async () => false } }
-  return { useRepositorios: () => repositorios }
-})
 vi.mock('expo-router', async () => ({
   ...(await import('./apoio/foco')),
   Stack: { Screen: () => null },
@@ -81,7 +83,7 @@ it('o app só tem as rotas previstas', () => {
     [
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
-      ...['ajustes', 'seguranca', 'sessao'],
+      ...['ajustes', 'microaula/[id]', 'seguranca', 'sessao'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -126,6 +128,7 @@ describe('por link', () => {
     ['/resumo', '(abas)/resumo'],
     ['/ajustes', 'ajustes'],
     ['/seguranca', 'seguranca'],
+    ['/microaula/um-livro-do-jeito-de-voces', 'microaula/[id]'],
     ['/nao-existe', '+not-found'],
   ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
 
