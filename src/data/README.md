@@ -37,8 +37,12 @@ Em `preferencias/`. O idioma do app, o tema, o movimento e o texto maior ficam e
 
 Em `apagar/`. `pedirApagamento()`, em `banco/banco.ts`, deixa uma marca ao lado do banco. A próxima `abrirBanco()` apaga tudo, tira a marca e cria um banco vazio, mesmo que o app feche no meio. A ordem e os motivos estão no [ADR 0010](../../docs/adr/0010-apagar-tudo-com-marca.md).
 
-- O que fica na pasta do banco ou na pasta temporária do app já é apagado. Um dado guardado em outro lugar, ou uma notificação agendada, pede um passo novo em `partesDoApagamento`.
+- O que fica na pasta do banco ou na pasta temporária do app já é apagado. Um dado guardado em outro lugar, como o lembrete do piloto, pede um passo novo em `partesDoApagamento`.
 - Um arquivo para compartilhar vai em `Paths.cache`, com a extensão `.pipali` ou `.pdf`, ou com um nome `pipali….json`. É assim que o app sabe avisar se um deles não saiu.
+
+## O lembrete do piloto
+
+Em `lembrete/`. Os avisos ficam na lista do sistema, e não no banco. Só `expo-notifications.piloto.ts` importa a biblioteca, e só as partes de avisos locais. Fora do pacote do piloto vale `cancelar.ts`, que não faz nada ([ADR 0002](../../docs/adr/0002-notificacao-local-sem-fcm.md)).
 
 ## A cópia cifrada
 
