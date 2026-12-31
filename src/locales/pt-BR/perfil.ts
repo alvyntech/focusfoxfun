@@ -10,4 +10,8 @@ export const perfil = {
   },
   soOAdulto: 'Nesta idade, só o adulto usa o app. As microaulas e o diário continuam disponíveis.',
   atualizado: 'Perfil atualizado.',
+  semApelido: 'Sem apelido',
+  mudar: 'Mudar perfil',
+  trocarNaoApaga: 'Trocar a faixa etária não apaga registros.',
+  faltaFaixa: 'Escolha a faixa etária para continuar.',
 }

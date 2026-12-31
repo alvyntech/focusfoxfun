@@ -3,8 +3,15 @@ import { createRoot, type TestInstance } from 'test-renderer'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
+const abertas: ReturnType<typeof createRoot>[] = []
+
+/** Para `afterEach`, quando o que ficou montado atrapalha o próximo teste, como quem escuta o Voltar. */
+export const desmontarTudo = () =>
+  act(async () => abertas.splice(0).forEach((raiz) => raiz.unmount()))
+
 export async function renderizar(elemento: ReactElement) {
   const raiz = createRoot()
+  abertas.push(raiz)
   await act(async () => raiz.render(elemento))
   return raiz.container
 }

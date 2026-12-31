@@ -19,4 +19,7 @@ export const boasVindas: Textos['boasVindas'] = {
   },
   oQueNaoFaz:
     'L’appli ne surveille pas les notes, ne fait pas de dépistage ni de diagnostic et ne remplace pas la thérapie ou les soins médicaux.',
+  semConta:
+    'L’appli fonctionne sans compte ni connexion Internet. Ce que vous écrivez reste sur cet appareil.',
+  passo: (atual, total) => `Étape ${atual} sur ${total}`,
 }

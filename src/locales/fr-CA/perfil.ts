@@ -13,4 +13,8 @@ export const perfil: Textos['perfil'] = {
   soOAdulto:
     'À cet âge, seul l’adulte utilise l’appli. Les mini-leçons et le journal restent accessibles.',
   atualizado: 'Profil mis à jour.',
+  semApelido: 'Sans surnom',
+  mudar: 'Modifier le profil',
+  trocarNaoApaga: 'Changer de groupe d’âge ne supprime aucune note.',
+  faltaFaixa: 'Choisissez un groupe d’âge pour continuer.',
 }

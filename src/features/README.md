@@ -24,6 +24,22 @@ Em outra aba, o Voltar do Android leva ao Início antes de sair do app. Um ender
 
 O início abre com a microaula (tela B). É o desempate do PRD, e [a decisão](../../docs/validacao/decisao-tela-inicial.md) será revista quando houver testes com famílias.
 
+## Boas-vindas e perfil
+
+O layout raiz tem três camadas, nesta ordem: preferências, `PortaDoBanco` e `PortaDoPerfil`. Sem perfil guardado, a última mostra as boas-vindas no lugar das rotas, também para quem chega por link.
+
+```tsx
+const { perfil, guardarPerfil } = usePerfil() // perfil: { apelido, faixa }
+```
+
+`usePerfil()`, de `perfil/usePerfil.ts`, traz o perfil sem ler o banco, e uma mudança vale na hora em todas as telas abertas. Mude sempre por `guardarPerfil()`: pelo repositório, as telas não ficariam sabendo. Nos testes, ponha a tela dentro de `ComPerfil`, de `tests/apoio/perfil.tsx`.
+
+As boas-vindas não são uma rota, e nelas não há `useRouter`, `useLeitura` nem `usePerfil`.
+
+**Para trazer uma cópia ([#48](https://github.com/alvyntech/pipali/issues/48)):** o botão entra no primeiro passo de `boas-vindas/TelaBoasVindas.tsx`, depois de “Começar”, no lugar marcado por um comentário. Abra um `Dialogo`. Depois de restaurar, `PortaDoPerfil` precisa ler o perfil de novo, como já faz em “Tentar de novo”, somando 1 a `tentativa`.
+
+`conforto/ControlesDeConforto.tsx` são os controles de som, animações e tema do último passo. Ajustes pode usar os mesmos.
+
 ## Preferências
 
 `usePreferencias()`, de `preferencias/PreferenciasProvider.tsx`, lê e muda o idioma, o tema, o movimento e o texto maior. Vale na hora e antes de o banco abrir. Para o idioma, use `useIdioma()` e `useTextos()`, de `idioma/`. Nos testes de telas, troque o arquivo do aparelho pelo de `tests/apoio/preferencias.ts`.

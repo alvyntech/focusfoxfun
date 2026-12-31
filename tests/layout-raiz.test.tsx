@@ -14,6 +14,7 @@ const { abrirBanco, pintarJanela } = vi.hoisted(() => ({
 }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco }))
+vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: pintarJanela }))
 vi.mock('expo-router', () => ({
@@ -26,7 +27,9 @@ vi.mock('expo-router', () => ({
 beforeEach(() => {
   escolher()
   sistema.reduzirMovimento = false
-  abrirBanco.mockResolvedValue({ tipo: 'aberto', banco: {} })
+  // O bastante para a porta do perfil achar um. As boas-vindas têm o próprio teste.
+  const banco = { getFirstAsync: async () => ({ apelido: null, faixa: '2_a_3' }) }
+  abrirBanco.mockResolvedValue({ tipo: 'aberto', banco })
 })
 afterEach(() => Appearance.setColorScheme('auto'))
 
