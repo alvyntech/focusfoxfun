@@ -33,7 +33,7 @@ Ainda não mostre nada. Se a resposta for geral, peça a última vez.
 
 ## 3. O que você faria hoje? (15 minutos)
 
-Mostre a tela inicial e entregue o aparelho.
+Mostre as telas na ordem do rodízio e siga o [protocolo de comparação](comparacao-das-telas.md). Repita a pergunta em cada uma.
 
 | pt-BR | en-CA |
 |---|---|
@@ -80,7 +80,7 @@ Copie para o lugar privado e preencha no mesmo dia.
 |---|---|
 | Código, idioma e faixa | |
 | Como se prepara hoje | |
-| O que faria hoje, e onde parou | |
+| O que faria hoje | Na [folha da comparação](comparacao-das-telas.md#folha-de-anotação) |
 | Microaula e brincadeira vistas | |
 | Entendeu algo como teste? Qual item e qual trecho? | |
 | O que levaria para a consulta | |
