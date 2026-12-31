@@ -43,7 +43,7 @@ Em Ontário, toda pessoa com motivos razoáveis para suspeitar que uma criança 
 
 ## Dúvidas para o advogado
 
-As fontes são ponto de partida, não parecer. Consulta em 31/12/2026.
+As fontes são ponto de partida, não parecer. Consulta em 31/12/2026. Aqui ficam as dúvidas sobre as conversas; as do app estão em [privacidade](../privacidade/duvidas-juridicas.md).
 
 1. A PIPEDA se aplica a estas conversas? Ela alcança organizações privadas que tratam dados pessoais em [atividade comercial](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/). E a LGPD, se a equipe ou os arquivos estiverem no Brasil?
 2. O termo atende à [orientação federal sobre consentimento](https://www.priv.gc.ca/en/privacy-topics/collecting-personal-information/consent/gl_omc_201805/)? O aceite por mensagem basta?
