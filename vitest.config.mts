@@ -1,0 +1,19 @@
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vitest/config'
+
+const caminho = (arquivo: string) => fileURLToPath(new URL(arquivo, import.meta.url))
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      '@': caminho('./src'),
+      // O React Native de verdade só roda no aparelho.
+      'react-native': caminho('./tests/apoio/react-native.ts'),
+      'react-native-safe-area-context': caminho('./tests/apoio/react-native-safe-area-context.ts'),
+    },
+  },
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
+  },
+})
