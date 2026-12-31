@@ -28,7 +28,7 @@ export const copia = {
     semRecuperacao:
       'A senha não pode ser recuperada, nem por nós. Sem ela, a cópia não abre. Anote em um lugar seguro.',
     foraDoAparelho:
-      'Guarde o arquivo fora deste aparelho. Se ele se perder ou o app for apagado, só a cópia traz tudo de volta.',
+      'Guarde o arquivo fora deste aparelho. Se o aparelho se perder ou o app for apagado, só a cópia traz tudo de volta.',
     senha: 'Crie uma senha para a cópia',
     ajudaDaSenha:
       'Pelo menos 10 caracteres. Três ou quatro palavras que só você juntaria funcionam bem.',
