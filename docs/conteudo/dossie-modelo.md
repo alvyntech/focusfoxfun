@@ -6,6 +6,8 @@ Material para a primeira revisão, conforme o [guia](guia-de-revisao.md). *Engli
 
 Os arquivos do protótipo têm uma versão só para o conjunto (`1`), e não por item. Até a [issue #19](https://github.com/alvyntech/pipali/issues/19) definir a versão de cada um, a referência é essa versão mais o texto abaixo.
 
+Este modelo descreve o protótipo. O que o app mostra hoje, com todos os itens, está no [dossiê](dossie.md).
+
 ---
 
 ## 1. Uma torre a dois · A tower for two
