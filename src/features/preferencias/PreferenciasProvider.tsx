@@ -2,6 +2,7 @@ import { createContext, use, useLayoutEffect, useRef, useState, type ReactNode }
 import { Appearance } from 'react-native'
 
 import { guardarPreferencias, lerPreferencias } from '@/data/preferencias/arquivo'
+import { TextoMaior } from '@/design-system/useLetra'
 import { SemMovimento } from '@/design-system/useReduzirMovimento'
 import type { Preferencias } from '@/domain/preferencias'
 
@@ -20,7 +21,7 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
   const [preferencias, setPreferencias] = useState(lerPreferencias)
   // Duas mudanças seguidas, antes de a tela se redesenhar, se somam em vez de a última desfazer a outra.
   const atuais = useRef(preferencias)
-  const { tema, movimento } = preferencias
+  const { tema, movimento, textoMaior } = preferencias
 
   // Muda o modo do app inteiro: as nossas cores, o teclado e as perguntas do sistema.
   useLayoutEffect(() => Appearance.setColorScheme(MODO[tema]), [tema])
@@ -34,7 +35,9 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
 
   return (
     <Contexto value={{ preferencias, mudarPreferencias }}>
-      <SemMovimento value={movimento === 'reduzido'}>{children}</SemMovimento>
+      <SemMovimento value={movimento === 'reduzido'}>
+        <TextoMaior value={textoMaior}>{children}</TextoMaior>
+      </SemMovimento>
     </Contexto>
   )
 }

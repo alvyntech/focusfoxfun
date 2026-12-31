@@ -6,6 +6,7 @@ import { Icone } from '@/design-system/Icone'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, RAIO, TOQUE_MINIMO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 import { useTextos } from '@/features/idioma/useTextos'
 import { ABAS } from './abas'
 
@@ -18,14 +19,15 @@ type Props = Pick<BottomTabBarProps, 'state' | 'emitter' | 'navigateToTab'>
 export function BarraDeAbas({ state, emitter, navigateToTab }: Props) {
   const cores = useCores()
   const { navegacao } = useTextos()
-  const { width, fontScale } = useWindowDimensions()
+  const { width } = useWindowDimensions()
+  const { escala } = useLetra()
   const margens = useSafeAreaInsets()
   const largura = Math.min(width - margens.left - margens.right, LARGURA_MAXIMA)
 
   // Quando a letra cresce, cinco colunas partiriam as palavras. Aí os itens ficam sem ícone e
   // ocupam quantas linhas precisarem.
   const emColunas =
-    (largura - 2 * ESPACO.pp) / ABAS.length >= PALAVRA_MAIS_LONGA * fontScale + ESPACO.pp
+    (largura - 2 * ESPACO.pp) / ABAS.length >= PALAVRA_MAIS_LONGA * escala + ESPACO.pp
 
   const tocar = (chave: string, atual: boolean) => {
     const evento = emitter.emit({ type: 'tabPress', target: chave, canPreventDefault: true })

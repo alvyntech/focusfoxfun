@@ -22,6 +22,7 @@ await registros.criar({ tema: 'sono', dia, hora, detalhes: { como: 'acordou' }, 
 | `sessoes` | `comecar`, `marcar`, `encerrar`, `emAndamento`, `houveHoje` e `listar` |
 | `microaulas` | `marcarLida`, `tentarHoje`, `ideiaDeHoje`, `tirarIdeia` e `leituras` |
 | `uso` | `dias`, para a mensagem semanal do piloto |
+| `exportacao` | `ler`, com tudo de uma vez, para o arquivo da família |
 
 - Os dados passam pelas regras de `src/domain/` antes de entrar. O que não pode ser guardado dá `DadosInvalidos`, com o nome do campo e sem o que a família escreveu.
 - Toda escrita passa por `emTransacao()`, em `banco/conexao.ts`. Uma escrita fora dela pode ser desfeita junto com outra.
@@ -44,5 +45,6 @@ Em `copia/`. `criarCopia()` lê todas as tabelas e devolve o arquivo `.pipali`. 
 
 1. Crie `banco/migracoes/NNNN-<o-que-muda>.ts` com o SQL e acrescente no fim da lista em `index.ts`. Não mude uma migração que já saiu em uma versão do app.
 2. Atualize [o diagrama do banco](../../docs/diagrams/database.md). Um teste compara as colunas.
+3. Leve a coluna nova à exportação: `repositorios/exportacao.ts` e `src/features/exportar/montarArquivo.ts`. `tests/exportacao-completa.test.ts` falha enquanto ela não aparecer no arquivo.
 
 `npm test` leva um diário fictício da versão 1 até a atual e confere se tudo continua lá. O motivo de não haver um ORM está no [ADR 0006](../../docs/adr/0006-migracoes-em-sql.md).

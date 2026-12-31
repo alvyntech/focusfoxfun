@@ -95,3 +95,35 @@ export const TEXTO = {
 } as const
 
 export type VarianteDeTexto = keyof typeof TEXTO
+
+type EstiloDaLetra = {
+  fontFamily: string
+  fontWeight: '400' | '600' | '700'
+  fontSize: number
+  lineHeight?: number
+}
+
+/**
+ * Quanto o “Texto maior” do app aumenta a letra, por cima do que o aparelho já pede: um quarto, até 4 sp.
+ * Como no Android, o que já é grande cresce menos, para um título não partir as palavras.
+ */
+export const aumentoDoApp = (fontSize: number) => Math.min(1.25, (fontSize + 4) / fontSize)
+
+/**
+ * O estilo de um texto, com o aumento do app se `maior`. A escala do aparelho só decide a altura da linha:
+ * na curva do Android, as folgas acima não bastam para letras deste tamanho, e as linhas se encostariam. Aí
+ * vale a altura natural da fonte, como nos títulos.
+ */
+export function estiloDaLetra(
+  variante: VarianteDeTexto,
+  maior: boolean,
+  escalaDoAparelho: number,
+): EstiloDaLetra {
+  if (!maior) return TEXTO[variante]
+  const { lineHeight, ...texto }: EstiloDaLetra = TEXTO[variante]
+  const aumento = aumentoDoApp(texto.fontSize)
+  const maiorQueOPadrao = { ...texto, fontSize: texto.fontSize * aumento }
+  return lineHeight && escalaDoAparelho <= 1
+    ? { ...maiorQueOPadrao, lineHeight: lineHeight * aumento }
+    : maiorQueOPadrao
+}

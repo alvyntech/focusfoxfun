@@ -9,7 +9,7 @@ export default defineConfig({
       '@': caminho('./src'),
       // O React Native de verdade só roda no aparelho.
       'react-native': caminho('./tests/apoio/react-native.ts'),
-      'expo-file-system': caminho('./tests/apoio/expo-arquivos.ts'),
+      'expo-file-system': caminho('./tests/apoio/expo-file-system.ts'),
       'expo-localization': caminho('./tests/apoio/expo-localization.ts'),
       'expo-sharing': caminho('./tests/apoio/expo-sharing.ts'),
       'expo-sqlite': caminho('./tests/apoio/expo-sqlite.ts'),

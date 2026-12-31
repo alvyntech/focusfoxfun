@@ -5,6 +5,7 @@ import { Icone } from './Icone'
 import { Texto } from './Texto'
 import { ESPACO, RAIO, TOQUE_MINIMO } from './tokens'
 import { useCores } from './useCores'
+import { useLetra } from './useLetra'
 
 type Props = {
   rotulo: string
@@ -19,6 +20,7 @@ type Props = {
 /** Liga ou desliga na hora. A linha inteira é o alvo, e a posição da bolinha diz o estado sem depender da cor. */
 export function Alternador({ rotulo, ligado, aoMudar, icone, ajuda, desativado = false }: Props) {
   const cores = useCores()
+  const { grande } = useLetra()
 
   return (
     <Pressable
@@ -28,10 +30,14 @@ export function Alternador({ rotulo, ligado, aoMudar, icone, ajuda, desativado =
       accessibilityState={{ checked: ligado, disabled: desativado }}
       disabled={desativado}
       onPress={() => aoMudar(!ligado)}
-      style={({ pressed }) => [estilos.linha, pressed && { backgroundColor: cores.destaqueSuave }]}
+      style={({ pressed }) => [
+        estilos.linha,
+        grande && estilos.emColuna,
+        pressed && { backgroundColor: cores.destaqueSuave },
+      ]}
     >
       {icone && <Icone desenho={icone} cor={desativado ? 'textoSecundario' : 'destaque'} />}
-      <View style={estilos.textos}>
+      <View style={!grande && estilos.textos}>
         <Texto variante="rotulo" cor={desativado ? 'textoSecundario' : 'texto'}>
           {rotulo}
         </Texto>
@@ -64,6 +70,7 @@ const estilos = StyleSheet.create({
     paddingVertical: ESPACO.p,
     borderRadius: RAIO.campo,
   },
+  emColuna: { flexDirection: 'column', alignItems: 'flex-start' },
   textos: { flex: 1 },
   trilho: { width: 50, height: 30, borderRadius: 15, padding: 4, alignItems: 'flex-start' },
   trilhoLigado: { alignItems: 'flex-end' },
