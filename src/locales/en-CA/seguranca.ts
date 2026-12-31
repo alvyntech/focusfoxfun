@@ -6,6 +6,7 @@ export const seguranca: Textos['seguranca'] = {
     pergunta: 'Help contacts',
     ajuda: 'The region does not change with the language.',
     opcoes: { ontario: 'Ontario, Canada', outro_lugar: 'Somewhere else' },
+    semDiario: 'The journal didn’t open. The region you choose here won’t be saved.',
     naoGuardou:
       'The region changed for now, but we couldn’t save it. It may go back when the app closes.',
   },

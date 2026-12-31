@@ -548,7 +548,7 @@ describe('quando o diário não abre', () => {
     it('oferece as saídas, e nenhum toque antes da segunda confirmação apaga', async () => {
       const app = await appQueNaoAbre(falha)
       const antes = guardado()
-      expect(botoes(app)).toEqual(['Tentar de novo', ...SAIDAS])
+      expect(botoes(app)).toEqual(['Tentar de novo', 'Contatos de ajuda', ...SAIDAS])
 
       await tocar(app, 'Pressable', 'Começar de novo')
       expect(textoDe(app)).toContain('ninguém consegue recuperar o que está nele')
@@ -613,7 +613,7 @@ describe('quando o diário não abre', () => {
     escolherArquivo.mockResolvedValue(null)
     await tocar(app, 'Pressable', 'Escolher o arquivo')
     await tocar(app, 'Pressable', 'Fechar')
-    expect(botoes(app)).toEqual(['Tentar de novo', ...SAIDAS])
+    expect(botoes(app)).toEqual(['Tentar de novo', 'Contatos de ajuda', ...SAIDAS])
     expect(guardado()).toEqual(antes)
 
     await conferirCopia(app)
@@ -639,7 +639,7 @@ describe('quando o diário não abre', () => {
     ],
   ])('se %s, não oferece apagar', async (...falha) => {
     const app = await appQueNaoAbre(falha as (typeof FALHAS)[number])
-    expect(botoes(app)).toEqual(['Tentar de novo'])
+    expect(botoes(app)).toEqual(['Tentar de novo', 'Contatos de ajuda'])
   })
 
   describe('se a falha era passageira, confere de novo e não apaga', () => {
@@ -686,7 +686,7 @@ describe('quando o diário não abre', () => {
       aparelho.cofreNaoLe = true
       await responder('Apagar e começar de novo')
       await ate(app, 'Não foi possível ler a chave do diário')
-      expect(botoes(app)).toEqual(['Tentar de novo'])
+      expect(botoes(app)).toEqual(['Tentar de novo', 'Contatos de ajuda'])
       expect(guardado()).toEqual(antes)
 
       aparelho.cofreNaoLe = false
@@ -799,7 +799,7 @@ describe('quando o diário não abre', () => {
     await responder('Apagar e começar de novo')
     await ate(app, 'Tudo foi apagado, como você pediu.')
     expect(textoDe(app)).toContain('Não foi possível abrir o diário')
-    expect(botoes(app)).toEqual(['Tentar de novo'])
+    expect(botoes(app)).toEqual(['Tentar de novo', 'Contatos de ajuda'])
 
     aparelho.bancoNaoAbre = false
     await tocar(app, 'Pressable', 'Tentar de novo')
@@ -824,7 +824,7 @@ describe('quando o diário não abre', () => {
     ])('%s: a cópia entra ao tentar de novo', async (_, estragar, espera) => {
       const app = await trocaQueNaoTermina(estragar, espera)
       expect(textoDe(app)).toContain('A cópia que você escolheu está pronta para entrar.')
-      expect(botoes(app)).toEqual(['Tentar de novo'])
+      expect(botoes(app)).toEqual(['Tentar de novo', 'Contatos de ajuda'])
       aparelho.presos.clear()
       aparelho.cofreNaoGuarda = false
       await tocar(app, 'Pressable', 'Tentar de novo')

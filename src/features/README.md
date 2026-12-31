@@ -85,6 +85,8 @@ Os telefones, as páginas e as datas ficam em [`src/domain/contatos.ts`](../doma
 
 `<AcaoExterna>`, de `seguranca/`, liga ou abre uma página. Se o aparelho não abrir, mostra o número ou o endereço para copiar.
 
+Os contatos abrem também quando o diário não abre. Nesse caso não há rotas: `<ContatosSemDiario>` os mostra em um diálogo na tela da falha, pelo botão ou pelo link `pipali://seguranca`. Por isso `<ContatosDeAjuda>` não pode usar banco nem navegação.
+
 ## Exportar
 
 `/exportar` gera um JSON com tudo, no idioma do app, e abre a folha de compartilhamento. O arquivo pode ser lido por qualquer pessoa e não serve para restaurar. Ele tem `versao`: suba `VERSAO_DA_EXPORTACAO` quando a forma mudar.

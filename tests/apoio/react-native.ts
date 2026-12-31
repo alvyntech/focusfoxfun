@@ -84,6 +84,8 @@ export const sistema = {
   animacoes: 0,
   /** Tudo o que o app mandou o aparelho abrir: páginas e ligações. */
   linksAbertos: [] as string[],
+  /** O link que abriu o app. */
+  linkInicial: null as string | null,
   /** Como um tablet que não liga, ou um aparelho sem navegador. */
   naoAbreLinks: false,
   /** As perguntas do sistema, da mais antiga para a mais nova. Responda chamando `onPress`. */
@@ -95,7 +97,15 @@ export const Alert = {
     void sistema.alertas.push({ titulo, mensagem, botoes }),
 }
 
+const escutasDeLinks = new Set<(evento: { url: string }) => void>()
+/** Como quando a pessoa toca em um link do app com ele já aberto. */
+export const chegarPorLink = (url: string) => escutasDeLinks.forEach((escuta) => escuta({ url }))
 export const Linking = {
+  getInitialURL: async () => sistema.linkInicial,
+  addEventListener: (_: 'url', escuta: (evento: { url: string }) => void) => {
+    escutasDeLinks.add(escuta)
+    return { remove: () => void escutasDeLinks.delete(escuta) }
+  },
   openURL: async (url: string) => {
     if (sistema.naoAbreLinks) throw new Error('Nenhum app abre este endereço')
     sistema.linksAbertos.push(url)

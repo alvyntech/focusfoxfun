@@ -67,6 +67,7 @@ export function PortaDoPerfil({ children }: { children: ReactNode }) {
           setTentando(true)
           recarregar()
         }}
+        lerRegiao={async () => (await ajustes.ler()).regiao}
         aoRecomecar={(copia) => recomecar(copia, aindaNaoAbre)}
       />
     )
