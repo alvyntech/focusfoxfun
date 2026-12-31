@@ -1,3 +1,4 @@
+import AArrowUp from 'lucide-react-native/icons/a-arrow-up'
 import Volume2 from 'lucide-react-native/icons/volume-2'
 import Wind from 'lucide-react-native/icons/wind'
 import { useState } from 'react'
@@ -16,7 +17,7 @@ type Props = {
   aoMudarSom: (som: boolean) => void
 }
 
-/** Som, animações e tema. O texto maior entra quando fizer efeito (#33). */
+/** Som, animações, texto maior e tema, nas boas-vindas e em Ajustes. */
 export function ControlesDeConforto({ som, aoMudarSom }: Props) {
   const { conforto, naoGuardou } = useTextos().ajustes
   const { preferencias, mudarPreferencias } = usePreferencias()
@@ -37,6 +38,13 @@ export function ControlesDeConforto({ som, aoMudarSom }: Props) {
         desativado={reduzidoNoAparelho}
         ajuda={reduzidoNoAparelho ? conforto.reduzidoNoAparelho : undefined}
         aoMudar={(ligado) => mudar({ movimento: ligado ? 'sistema' : 'reduzido' })}
+      />
+      <Alternador
+        rotulo={conforto.textoMaior}
+        icone={AArrowUp}
+        ligado={preferencias.textoMaior}
+        ajuda={conforto.somaAoAparelho}
+        aoMudar={(textoMaior) => mudar({ textoMaior })}
       />
       <ListaDeOpcoes
         rotulo={conforto.tema}

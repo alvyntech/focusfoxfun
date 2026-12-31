@@ -64,3 +64,12 @@ export async function tocar(no: TestInstance, tipo: string, texto: string) {
   if (alvo.props.disabled) return
   await act(async () => (alvo.props.onPress as () => void)())
 }
+
+/**
+ * Deixa terminar o que foi pedido ao banco de teste, que responde uma volta do Node por comando. Conta voltas,
+ * e não tempo: com a máquina ocupada, alguns milissegundos passam antes de o banco responder.
+ */
+export const esperarOBanco = () =>
+  act(async () => {
+    for (let volta = 0; volta < 60; volta++) await new Promise((seguir) => setImmediate(seguir))
+  })

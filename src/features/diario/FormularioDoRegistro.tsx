@@ -8,6 +8,7 @@ import { Figura } from '@/design-system/ilustracoes/Figura'
 import { MensagemDeErro } from '@/design-system/MensagemDeErro'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
+import { useLetra } from '@/design-system/useLetra'
 import { aindaNaoChegou, dataDe } from '@/domain/data'
 import {
   DETALHES,
@@ -33,6 +34,7 @@ type Props = {
 /** Os campos de um registro. Só a data e a hora são necessárias, e elas já vêm preenchidas. */
 export function FormularioDoRegistro({ titulo, inicial, aoGuardar, children }: Props) {
   const { registro: textos, comum } = useTextos()
+  const { grande } = useLetra()
   const [dados, setDados] = useState(inicial)
   const [situacao, setSituacao] = useState<'parada' | 'guardando' | 'falhou' | 'noFuturo'>('parada')
   const ocupado = useRef(false)
@@ -79,9 +81,10 @@ export function FormularioDoRegistro({ titulo, inicial, aoGuardar, children }: P
       }
     >
       <Cartao>
-        <View style={estilos.linha}>
+        <View style={[estilos.linha, grande && estilos.emColuna]}>
           <Figura nome={FIGURA_DO_TEMA[tema]} />
-          <Texto variante="secao" cabecalho estilo={estilos.tema}>
+          {/* Com letra grande, “Alimentação” no tamanho de um título não caberia em 320 px. */}
+          <Texto variante={grande ? 'rotulo' : 'secao'} cabecalho estilo={!grande && estilos.tema}>
             {textos.temas[tema]}
           </Texto>
         </View>
@@ -133,6 +136,7 @@ export function FormularioDoRegistro({ titulo, inicial, aoGuardar, children }: P
 
 const estilos = StyleSheet.create({
   linha: { flexDirection: 'row', alignItems: 'center', gap: ESPACO.m },
+  emColuna: { flexDirection: 'column', alignItems: 'flex-start' },
   tema: { flex: 1 },
   momento: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACO.m },
 })

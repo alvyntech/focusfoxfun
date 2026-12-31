@@ -7,9 +7,10 @@ Cores, textos, espaços, raios, ilustrações e os componentes que todas as tela
 | `tokens.ts` | Os valores, nos temas claro e escuro, e os tamanhos mínimos de toque |
 | `useCores.ts` | As cores do tema atual |
 | `useReduzirMovimento.ts` | Diz se o aparelho ou o app pede menos movimento. Toda animação consulta |
+| `useLetra.ts` | O tamanho da letra, com o do aparelho e o “Texto maior” do app somados. Use no lugar de `fontScale` |
 | `useAnuncioNoIOS.ts` | Faz o VoiceOver ler uma mensagem que surge na tela |
 | `Texto` | Todo texto. Escolhe a fonte, o peso e a cor |
-| `Icone` | Um ícone do Lucide na cor do tema. Cresce com a letra do sistema |
+| `Icone` | Um ícone do Lucide na cor do tema. Cresce com a letra |
 | `Botao`, `BotaoDeIcone` | Ações. O de ícone pede um rótulo para o leitor de tela |
 | `Cartao` | Agrupa conteúdo |
 | `Campo` | Texto digitado, com ajuda e erro |
@@ -21,6 +22,7 @@ Cores, textos, espaços, raios, ilustrações e os componentes que todas as tela
 | `ilustracoes/Figura` | Os desenhos pequenos, pelo nome do campo `arte` do conteúdo. `pipa` é o símbolo da marca |
 | `ilustracoes/Livro` | O livro aberto das microaulas |
 
+- Todo texto passa por `Texto` ou `Campo`, que aplicam o “Texto maior”. Com `useLetra().grande`, ponha um embaixo do outro o que ficaria lado a lado: ao lado de um ícone, a palavra se parte.
 - Os textos chegam prontos, por propriedade.
 - Use os tokens. Cor ou tamanho escrito direto na tela fica fora dos testes de contraste e de toque.
 - Importe cada ícone do próprio arquivo, `lucide-react-native/icons/<nome>`. O pacote inteiro iria para o app.

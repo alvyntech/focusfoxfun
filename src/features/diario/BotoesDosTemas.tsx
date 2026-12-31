@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native'
+import { Pressable, StyleSheet, View } from 'react-native'
 
 import { Figura } from '@/design-system/ilustracoes/Figura'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, RAIO, TOQUE_MINIMO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 import { TEMAS_DO_DIARIO, type TemaDoDiario } from '@/domain/registro'
 import { useTextos } from '@/features/idioma/useTextos'
 import { FIGURA_DO_TEMA } from './figuras'
@@ -15,7 +16,7 @@ const LARGURA = 100
 export function BotoesDosTemas({ aoEscolher }: { aoEscolher: (tema: TemaDoDiario) => void }) {
   const cores = useCores()
   const { registro } = useTextos()
-  const { fontScale } = useWindowDimensions()
+  const { escala } = useLetra()
 
   return (
     <View style={estilos.temas}>
@@ -27,7 +28,7 @@ export function BotoesDosTemas({ aoEscolher }: { aoEscolher: (tema: TemaDoDiario
           style={({ pressed }) => [
             estilos.tema,
             {
-              minWidth: LARGURA * fontScale,
+              minWidth: LARGURA * escala,
               backgroundColor: pressed ? cores.destaqueSuave : cores.suave,
             },
           ]}
