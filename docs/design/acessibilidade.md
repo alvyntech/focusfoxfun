@@ -1,6 +1,6 @@
 # Conferir o app em aparelhos: leitor de tela, 2 cm e letra grande
 
-Roteiro da [#36](https://github.com/alvyntech/pipali/issues/36), para quem tem um iPhone ou um Android com o app instalado. Cobre os [dois caminhos do PRD](../prd-pipali.md#dois-caminhos-para-testar) e o RF08.
+Roteiro da [#36](https://github.com/alvyntech/focusfoxfun/issues/36), para quem tem um iPhone ou um Android com o app instalado. Cobre os [dois caminhos do PRD](../prd-focusfoxfun.md#dois-caminhos-para-testar) e o RF08.
 
 > **Situação em 31/12/2026: ninguém percorreu este roteiro.** Não houve aparelho nem simulador. O que está em [Conferido no código](#conferido-no-código) veio de leitura e de testes automáticos, que não provam o que o leitor diz nem quanto um alvo mede.
 
@@ -62,7 +62,7 @@ Vem da ordem dos elementos no código. Marque onde o aparelho fizer diferente.
 
 | Tela | Ordem |
 |---|---|
-| Abas | Abrir menu, Pipali, título, conteúdo, barra de abas |
+| Abas | Abrir menu, FocusFoxFun, título, conteúdo, barra de abas |
 | Telas por cima das abas | Voltar, título, conteúdo, botão preso embaixo, se houver |
 | Diálogo | Título, Fechar, conteúdo. O que está atrás fica fora |
 | Sessão | Etapa, Fazer uma pausa, Encerrar a sessão, convite, quadro, texto para o adulto, Pular, Próxima |
@@ -74,7 +74,7 @@ Vem da ordem dos elementos no código. Marque onde o aparelho fizer diferente.
 O código pede 132 pontos de lado. A conta dá 2 cm em todas as telas que olhamos, mas a densidade que o Android informa é aproximada. Só a régua responde.
 
 1. Desligue o zoom de tela. Deixe o **tamanho da exibição** no padrão e anote. Depois repita no menor tamanho, que encolhe tudo.
-2. Em um build de desenvolvimento, abra `pipali://componentes`. O quadrado **Alvo da criança** tem o tamanho mínimo exato.
+2. Em um build de desenvolvimento, abra `focusfoxfun://componentes`. O quadrado **Alvo da criança** tem o tamanho mínimo exato.
 3. Meça a largura e a altura com uma régua rígida encostada na tela. Em milímetros, sem arredondar para cima. O brilho alto ajuda.
 4. Em **Bolhas no ar** e em **Bola ou livro?**, os alvos podem ser maiores que o desenho. Toque a 2 cm de distância, na horizontal e na vertical, e confira se os dois pontos respondem.
 5. Nas outras brincadeiras, o alvo é o quadro inteiro. Confira se um toque longe do desenho também responde.
@@ -143,4 +143,4 @@ O contraste das ilustrações não foi medido. Elas são decorativas, e a legend
 
 ## Anotar o resultado
 
-Comente na [#36](https://github.com/alvyntech/pipali/issues/36) o aparelho, a versão do sistema e a do app, o passo que travou e o que o leitor disse. Sem gravação nem captura com dados de uma criança. Preencha as tabelas em um pull request só com o que foi feito de verdade.
+Comente na [#36](https://github.com/alvyntech/focusfoxfun/issues/36) o aparelho, a versão do sistema e a do app, o passo que travou e o que o leitor disse. Sem gravação nem captura com dados de uma criança. Preencha as tabelas em um pull request só com o que foi feito de verdade.

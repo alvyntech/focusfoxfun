@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path')
 const app=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 const target=process.argv[2]||path.join(__dirname,'navegador.html')
-let html=`<html lang="pt-BR"><meta charset="utf-8"><title>Pipali · Medidas</title><style>body{font:18px system-ui;color:#181339}iframe{border:0;position:absolute;left:0;top:100%;transform:scale(.2);transform-origin:0 0}p{margin:8px}#out{font:16px monospace;white-space:pre-line}</style><body><h1>Pipali · Verificação responsiva</h1><div id="out"></div><div id="host"></div><script>
+let html=`<html lang="pt-BR"><meta charset="utf-8"><title>FocusFoxFun · Medidas</title><style>body{font:18px system-ui;color:#181339}iframe{border:0;position:absolute;left:0;top:100%;transform:scale(.2);transform-origin:0 0}p{margin:8px}#out{font:16px monospace;white-space:pre-line}</style><body><h1>FocusFoxFun · Verificação responsiva</h1><div id="out"></div><div id="host"></div><script>
 const spec=[[320,640],[360,770],[390,844],[430,895],[768,1024],[900,850],[1024,768],[1280,810],[1440,900],[1728,980]]
 const source=${JSON.stringify(app.replace("let theme='auto'","let theme='light'")).replaceAll('</script>','<\\/script>')};
 const host=document.getElementById('host'),output=document.getElementById('out')

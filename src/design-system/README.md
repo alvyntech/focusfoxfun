@@ -32,14 +32,14 @@ Cores, textos, espaços, raios, ilustrações e os componentes que todas as tela
 
 O que a criança toca usa `ALVO_INFANTIL` como `minWidth` e `minHeight`. São 132 dp, para dar pelo menos 2 cm. A conta está em `tokens.ts`.
 
-**Falta medir em aparelho** ([#36](https://github.com/alvyntech/pipali/issues/36)). A densidade que cada fabricante informa é aproximada, e o ajuste “tamanho da exibição” do Android muda o resultado. A tela interna tem um quadrado desse tamanho para conferir com uma régua.
+**Falta medir em aparelho** ([#36](https://github.com/alvyntech/focusfoxfun/issues/36)). A densidade que cada fabricante informa é aproximada, e o ajuste “tamanho da exibição” do Android muda o resultado. A tela interna tem um quadrado desse tamanho para conferir com uma régua.
 
 ## Tela interna
 
 Mostra cada componente em cada estado. Com o build de desenvolvimento aberto:
 
 ```bash
-npx uri-scheme open pipali://componentes --android   # ou: --ios
+npx uri-scheme open focusfoxfun://componentes --android   # ou: --ios
 ```
 
 Ela não existe na versão de produção: a rota volta ao início, e o código nem entra no bundle.

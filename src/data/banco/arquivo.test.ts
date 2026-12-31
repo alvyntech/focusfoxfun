@@ -7,7 +7,7 @@ import { expect, it } from 'vitest'
 import { estadoPeloInicio, TAMANHO_DO_INICIO } from './arquivo'
 
 it('reconhece um banco SQLite de verdade, sem cifra', () => {
-  const pasta = mkdtempSync(join(tmpdir(), 'pipali-'))
+  const pasta = mkdtempSync(join(tmpdir(), 'focusfoxfun-'))
   try {
     const caminho = join(pasta, 'aberto.db')
     const banco = new DatabaseSync(caminho)

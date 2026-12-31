@@ -86,7 +86,7 @@ function semFirebase(config) {
 }
 
 module.exports = (config) => {
-  if (escolherPacote(process.env.PIPALI_PACOTE) !== 'piloto') {
+  if (escolherPacote(process.env.FOCUSFOXFUN_PACOTE) !== 'piloto') {
     // O prebuild aplica sozinho o plugin da biblioteca, com push ligado, se ninguém o aplicou antes.
     const nenhum = createRunOncePlugin((semMudar) => semMudar, 'expo-notifications')
     return semCompilar(nenhum(config), ['expo-notifications', SO_PARA_PUSH])

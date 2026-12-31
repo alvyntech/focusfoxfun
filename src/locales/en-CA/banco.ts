@@ -34,15 +34,15 @@ const falhas = (oQueApagou: string): Textos['banco']['falhas'] => ({
     paragrafos: [
       'Your journal opened, but the app could not prepare it for this version. Nothing in it has changed.',
       oQueApagou,
-      'Check that your device has free space and try again. If this keeps happening, install the latest version of Pipali.',
+      'Check that your device has free space and try again. If this keeps happening, install the latest version of FocusFoxFun.',
     ],
   },
   'banco-mais-novo': {
     titulo: 'Your journal needs a newer version of the app',
     paragrafos: [
-      'This journal was saved by a newer version of Pipali, and this version cannot read everything in it.',
+      'This journal was saved by a newer version of FocusFoxFun, and this version cannot read everything in it.',
       oQueApagou,
-      'Install the latest version of Pipali to open your journal.',
+      'Install the latest version of FocusFoxFun to open your journal.',
     ],
   },
   'apagar-incompleto': {
@@ -64,7 +64,7 @@ const falhas = (oQueApagou: string): Textos['banco']['falhas'] => ({
     paragrafos: [
       'The app could not confirm that your journal would be encrypted, so it will not save anything.',
       oQueApagou,
-      'Install the latest version of Pipali.',
+      'Install the latest version of FocusFoxFun.',
     ],
   },
 })

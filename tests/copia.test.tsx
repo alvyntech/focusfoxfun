@@ -158,7 +158,7 @@ describe('guardar uma cópia', () => {
     await tocar(app, 'Pressable', 'Compartilhar ou salvar')
 
     const [bytes, nome] = arquivos.compartilhar.mock.calls[0] as [Uint8Array, string]
-    expect(nome).toMatch(/^pipali-\d{4}-\d\d-\d\d\.pipali$/)
+    expect(nome).toMatch(/^focusfoxfun-\d{4}-\d\d-\d\d\.focusfoxfun$/)
     expect(Buffer.from(bytes).includes('Bia')).toBe(false)
   })
 
@@ -349,7 +349,7 @@ describe('em um aparelho novo, pelas boas-vindas', () => {
     const app = await escolherCopia('Já tenho uma cópia')
     arquivos.escolherArquivo.mockReset().mockResolvedValueOnce(null)
     await tocar(app, 'Pressable', 'Escolher o arquivo')
-    expect(textoDe(app)).toContain('Escolha o arquivo .pipali')
+    expect(textoDe(app)).toContain('Escolha o arquivo .focusfoxfun')
     await tocar(app, 'Pressable', 'Fechar')
     expect(todos(app, 'Modal')).toEqual([])
     expect(textoDe(app)).toContain('Começar')

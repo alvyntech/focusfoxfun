@@ -88,31 +88,32 @@ describe('os contatos de ajuda com o banco fechado', () => {
     expect(textoDe(app)).not.toContain('911')
   })
 
-  it.each(['pipali://seguranca', 'pipali:///seguranca', 'pipali://seguranca/?de=atalho'])(
-    'abrem por %s, e não voltam depois de fechados',
-    async (link) => {
-      sistema.linkInicial = link
-      falhar('chave-ausente')
-      const app = await renderizar(<Layout />)
-      expect(abertos(app)).toBe(true)
-      await tocar(app, 'Pressable', comum.fechar)
-      expect(abertos(app)).toBe(false)
+  it.each([
+    'focusfoxfun://seguranca',
+    'focusfoxfun:///seguranca',
+    'focusfoxfun://seguranca/?de=atalho',
+  ])('abrem por %s, e não voltam depois de fechados', async (link) => {
+    sistema.linkInicial = link
+    falhar('chave-ausente')
+    const app = await renderizar(<Layout />)
+    expect(abertos(app)).toBe(true)
+    await tocar(app, 'Pressable', comum.fechar)
+    expect(abertos(app)).toBe(false)
 
-      // Outra falha refaz a tela, e o sistema ainda responde com o mesmo link.
-      falhar('banco-ilegivel')
-      await tocar(app, 'Pressable', banco.tentarDeNovo)
-      expect(textoDe(app)).toContain(banco.falhas['banco-ilegivel'].titulo)
-      expect(abertos(app)).toBe(false)
-    },
-  )
+    // Outra falha refaz a tela, e o sistema ainda responde com o mesmo link.
+    falhar('banco-ilegivel')
+    await tocar(app, 'Pressable', banco.tentarDeNovo)
+    expect(textoDe(app)).toContain(banco.falhas['banco-ilegivel'].titulo)
+    expect(abertos(app)).toBe(false)
+  })
 
   it('abrem por um link que chega com o app já na tela da falha', async () => {
     falhar('sem-cifra')
     const app = await renderizar(<Layout />)
-    await act(async () => chegarPorLink('pipali://diario'))
-    await act(async () => chegarPorLink('pipali://seguranca-falsa'))
+    await act(async () => chegarPorLink('focusfoxfun://diario'))
+    await act(async () => chegarPorLink('focusfoxfun://seguranca-falsa'))
     expect(abertos(app)).toBe(false)
-    await act(async () => chegarPorLink('pipali://seguranca'))
+    await act(async () => chegarPorLink('focusfoxfun://seguranca'))
     expect(abertos(app)).toBe(true)
   })
 

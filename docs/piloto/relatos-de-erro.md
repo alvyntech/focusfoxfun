@@ -1,6 +1,6 @@
 # Como chegam os relatos de erro
 
-O Pipali não manda relatório de erro nem dado de uso, no piloto nem depois. Ficamos sabendo de um problema quando alguém conta.
+O FocusFoxFun não manda relatório de erro nem dado de uso, no piloto nem depois. Ficamos sabendo de um problema quando alguém conta.
 
 | Caminho | O que chega | Quem escolhe |
 |---|---|---|
@@ -14,7 +14,7 @@ O endereço do piloto ainda não existe. É o mesmo da mensagem semanal.
 
 ## O que as lojas mostram sem passar pelo app
 
-Não é telemetria do Pipali, mas a família precisa saber. Os rascunhos da [política](../privacidade/politica-de-privacidade.md) e do [termo](../privacidade/termo-do-piloto.md) contam, e falta a revisão do advogado ([#40](https://github.com/alvyntech/pipali/issues/40)):
+Não é telemetria do FocusFoxFun, mas a família precisa saber. Os rascunhos da [política](../privacidade/politica-de-privacidade.md) e do [termo](../privacidade/termo-do-piloto.md) contam, e falta a revisão do advogado ([#40](https://github.com/alvyntech/focusfoxfun/issues/40)):
 
 - **Apple:** quem entra pelo link público aparece sem nome nem e-mail, com a [data de instalação, o número de sessões e o de falhas](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/). Ao testar um app, a pessoa também aceita as regras do TestFlight.
 - **Google:** nós vemos o e-mail de quem está na lista. O Google [compartilha com quem fez o app dados do aparelho e de uso](https://support.google.com/googleplay/answer/7003180) de quem participa de um teste.

@@ -3,9 +3,9 @@ import type { FalhaDaCopia } from '@/domain/copia'
 const NADA_MUDOU = 'Nada mudou neste aparelho.'
 
 const falhas: Record<FalhaDaCopia | 'nao-leu' | 'nao-trocou', string> = {
-  'nao-e-copia': `Este arquivo não é uma cópia do Pipali. Procure um que termine em .pipali. ${NADA_MUDOU}`,
+  'nao-e-copia': `Este arquivo não é uma cópia do FocusFoxFun. Procure um que termine em .focusfoxfun. ${NADA_MUDOU}`,
   incompleta: `Falta uma parte deste arquivo. Se ele veio por mensagem ou por cabo, envie de novo e tente outra vez. ${NADA_MUDOU}`,
-  'mais-nova': `Esta cópia foi feita por uma versão mais nova do Pipali. Atualize o app e tente de novo. ${NADA_MUDOU}`,
+  'mais-nova': `Esta cópia foi feita por uma versão mais nova do FocusFoxFun. Atualize o app e tente de novo. ${NADA_MUDOU}`,
   'nao-abre': `A senha não abriu esta cópia. Confira maiúsculas, espaços e acentos. Se a senha for essa mesma, o arquivo pode ter sido alterado. ${NADA_MUDOU}`,
   danificada: `O conteúdo desta cópia está danificado, e ela não pode ser usada. Se você tiver outra, tente com ela. ${NADA_MUDOU}`,
   'nao-leu': `Não foi possível ler a cópia agora. Tente de novo. ${NADA_MUDOU}`,
@@ -50,7 +50,7 @@ export const copia = {
   trazer: {
     titulo: 'Trazer uma cópia',
     descricao:
-      'Escolha o arquivo .pipali que você guardou. Antes de mudar qualquer coisa, o app mostra o que está nele.',
+      'Escolha o arquivo .focusfoxfun que você guardou. Antes de mudar qualquer coisa, o app mostra o que está nele.',
     escolher: 'Escolher o arquivo',
     escolherOutro: 'Escolher outro arquivo',
     senha: 'Senha da cópia',

@@ -14,7 +14,7 @@ const titulos = (itens: { id: string; titulo: string }[]) =>
   Object.fromEntries(itens.map(({ id, titulo }) => [id, titulo]))
 
 /**
- * O arquivo que a família leva: um JSON com os nomes no idioma do app, para alguém ler sem o Pipali. O que
+ * O arquivo que a família leva: um JSON com os nomes no idioma do app, para alguém ler sem o FocusFoxFun. O que
  * ela escreveu sai como está. `formato`, `versao` e `idioma` não são traduzidos.
  */
 export function montarArquivo(
@@ -36,7 +36,7 @@ export function montarArquivo(
   })
 
   const arquivo = {
-    formato: 'pipali-exportacao',
+    formato: 'focusfoxfun-exportacao',
     versao: VERSAO_DA_EXPORTACAO,
     idioma,
     aviso: campos.aviso,

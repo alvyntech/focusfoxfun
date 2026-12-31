@@ -1,11 +1,11 @@
-# Pipali · Enquanto Espero
+# FocusFoxFun · Enquanto Espero
 
 Protótipo de design da fase 1 do PRD de 25/12/2026, ajustado em 31/12/2026 às [decisões da v1](../drafts/perguntas-v1.md). Abra **onboarding.html** para começar sem dados ou **index.html** para explorar com o exemplo fictício de Lia. Ambos funcionam como arquivos locais. Não requer instalação nem conta. Use dados fictícios. A aba guarda as mudanças em memória, recarregar descarta tudo. Na entrada de exemplo os registros fictícios são recriados. As exportações são arquivos legíveis, sem criptografia.
 
 ## Como explorar
 
 - Em **mobile.html**, alterne entre 320, 390 e 430 px. No celular real, abra o HTML principal em tela cheia.
-- Em **nomes.html**, compare as nove propostas com o mesmo ícone, inclusive nas boas-vindas. BR inclui Enquanto Espero, Brincanto e Prelúdio. CA inclui Kitekin, Pocket Meadow e Petit Tandem. As internacionais são Pipali, Nuvilo e Tandola. Pipali foi escolhido para o teste por lembrar o convite “pipa ali”. Sem verificação de marca, domínio ou loja.
+- Em **nomes.html**, compare as nove propostas com o mesmo ícone, inclusive nas boas-vindas. BR inclui Enquanto Espero, Brincanto e Prelúdio. CA inclui Kitekin, Pocket Meadow e Petit Tandem. As internacionais são FocusFoxFun, Nuvilo e Tandola. FocusFoxFun é o nome escolhido, no lugar de Pipali. A verificação está em [docs/marca](../marca/verificacao-do-nome.md).
 - **Ajustes → Comparar telas iniciais** permite escolher A, B e C ou usar as setas do teclado. A começa com brincadeiras, B com a microaula e C com o diário. Avalie qual das três facilita uma ação sem ajuda.
 - **Perfil** aceita apelido opcional e faixa etária. Para menores de 2 anos o início oferece microaulas e diário. O resumo está dentro do diário. Não há convite para a criança usar a tela. Experimente trocar a faixa e voltar pelo histórico.
 - **Juntos** oferece 12 brincadeiras em grupos de três. O tempo é apenas uma estimativa. O adulto lê o convite e pode parar ou pular. A saída propõe uma ideia para depois, longe da tela, sem reprodução automática, prêmio, contagem de tempo ou pergunta sobre como foi. Uma sessão sem nenhuma brincadeira feita não é guardada.

@@ -131,10 +131,10 @@ it('se gerar falhar no meio, o que já foi escrito também sai', async () => {
 })
 
 it('ao abrir o app, tira o que sobrou, e não reclama se não der', () => {
-  disco.arquivos.add(NOME).add('cache/copias/a.pipali')
+  disco.arquivos.add(NOME).add('cache/copias/a.focusfoxfun')
   disco.preso = true
   expect(apagarPdfs).not.toThrow()
   disco.preso = false
   apagarPdfs()
-  expect(guardados()).toEqual(['cache/copias/a.pipali'])
+  expect(guardados()).toEqual(['cache/copias/a.focusfoxfun'])
 })

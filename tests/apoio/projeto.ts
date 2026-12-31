@@ -8,7 +8,7 @@ const NAO_COPIAR = ['.git', '.claude', '.expo', 'node_modules', 'android', 'ios'
 
 /** Uma cópia do projeto em uma pasta temporária, para gerar arquivos sem mexer nele. Apague no fim. */
 export function copiarProjeto(): string {
-  const copia = mkdtempSync(join(tmpdir(), 'pipali-'))
+  const copia = mkdtempSync(join(tmpdir(), 'focusfoxfun-'))
   for (const item of readdirSync(raiz)) {
     if (!NAO_COPIAR.includes(item)) cpSync(join(raiz, item), join(copia, item), { recursive: true })
   }

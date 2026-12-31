@@ -1,8 +1,8 @@
 # Comparar as três telas iniciais
 
-Protocolo da [#9](https://github.com/alvyntech/pipali/issues/9), usado na parte 3 do [roteiro das famílias](roteiro-familias.md#3-o-que-você-faria-hoje-15-minutos). **Situação em 31/12/2026:** proposto, ainda não aplicado. Os limites numéricos abaixo são escolha nossa. Se mudarem, mude antes da primeira conversa, nunca depois de ver resultados.
+Protocolo da [#9](https://github.com/alvyntech/focusfoxfun/issues/9), usado na parte 3 do [roteiro das famílias](roteiro-familias.md#3-o-que-você-faria-hoje-15-minutos). **Situação em 31/12/2026:** proposto, ainda não aplicado. Os limites numéricos abaixo são escolha nossa. Se mudarem, mude antes da primeira conversa, nunca depois de ver resultados.
 
-A pergunta vem do [RF02](../prd-pipali.md#requisitos-e-critérios-de-aceite): em qual tela mais adultos completam a primeira ação sem ajuda?
+A pergunta vem do [RF02](../prd-focusfoxfun.md#requisitos-e-critérios-de-aceite): em qual tela mais adultos completam a primeira ação sem ajuda?
 
 | Tela | Abre com |
 |---|---|

@@ -5,7 +5,7 @@ const { exigirEnderecoDoPiloto } = require('./scripts/piloto/endereco.ts')
 const { escolherPacote } = require('./src/domain/conteudo.ts')
 
 // Todo bundle passa por aqui: o build do EAS, o do Xcode, o do Gradle, o expo export e o eas update.
-const pacote = escolherPacote(process.env.PIPALI_PACOTE)
+const pacote = escolherPacote(process.env.FOCUSFOXFUN_PACOTE)
 if (pacote === 'piloto') exigirEnderecoDoPiloto(process.env.EXPO_PUBLIC_EMAIL_DO_PILOTO)
 exigirConteudoLiberado(pacote)
 

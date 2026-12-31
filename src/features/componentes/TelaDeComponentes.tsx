@@ -20,6 +20,7 @@ import { Ceu } from '@/design-system/ilustracoes/Ceu'
 import { Figura, FIGURAS } from '@/design-system/ilustracoes/Figura'
 import { Livro } from '@/design-system/ilustracoes/Livro'
 import { ListaDeOpcoes } from '@/design-system/ListaDeOpcoes'
+import { Marca } from '@/design-system/Marca'
 import { Texto } from '@/design-system/Texto'
 import { ALVO_INFANTIL, ESPACO, RAIO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
@@ -87,7 +88,7 @@ export function TelaDeComponentes() {
           <Alternador rotulo="Texto maior" ligado={textoMaior} aoMudar={setTextoMaior} />
 
           <Secao titulo="Textos">
-            <Texto variante="marca">Pipali</Texto>
+            <Marca nome="FocusFoxFun" />
             <Texto variante="titulo">Título da tela</Texto>
             <Texto variante="secao">Título de seção</Texto>
             <Texto>Fez uma ponte com dois livros.</Texto>

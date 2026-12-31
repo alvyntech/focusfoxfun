@@ -2,13 +2,13 @@
 
 > **Draft pending legal review. Do not use yet.** No lawyer has read this text, and no native speaker has reviewed the English. Fill in the brackets in a copy kept outside this public repository. [Portuguese version](termo-de-participacao.md).
 
-## A conversation about Pipali
+## A conversation about FocusFoxFun
 
 You have been invited to talk with us about an app in development. Take your time and ask any questions before you agree. Taking part is your choice. It does not affect any service or your place on any waiting list.
 
 **Who we are.** Alvyn Tech, [legal name and address]. You will be speaking with [name]. Contact: [email].
 
-**What Pipali is.** An app, not yet released, for families with children aged 0 to 5 who are waiting for an assessment or services. The name is being tested. Pipali does not screen or diagnose, and this conversation is not an appointment.
+**What FocusFoxFun is.** An app, not yet released, for families with children aged 0 to 5 who are waiting for an assessment or services. The name is being tested. FocusFoxFun does not screen or diagnose, and this conversation is not an appointment.
 
 **Why we are doing this.** To learn what helps and what is confusing. We are testing the app, not you or the child.
 

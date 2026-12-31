@@ -4,9 +4,9 @@
 
 ## Convite
 
-> **en-CA:** Hi [name]! We are making Pipali, an app that helps families waiting for a child’s assessment or services bring a one-page summary to an appointment. We would like to hear from people who would receive that page. It takes 20 minutes. We show a made-up example and do not ask about patients or your workplace.
+> **en-CA:** Hi [name]! We are making FocusFoxFun, an app that helps families waiting for a child’s assessment or services bring a one-page summary to an appointment. We would like to hear from people who would receive that page. It takes 20 minutes. We show a made-up example and do not ask about patients or your workplace.
 
-> **pt-BR:** Oi, [nome]! Estamos criando o Pipali, um app que ajuda famílias à espera de uma avaliação ou de um atendimento infantil a levar uma página para a consulta. Queremos ouvir quem receberia essa página. São 20 minutos. Mostramos um exemplo inventado e não perguntamos sobre pacientes nem sobre o seu local de trabalho.
+> **pt-BR:** Oi, [nome]! Estamos criando o FocusFoxFun, um app que ajuda famílias à espera de uma avaliação ou de um atendimento infantil a levar uma página para a consulta. Queremos ouvir quem receberia essa página. São 20 minutos. Mostramos um exemplo inventado e não perguntamos sobre pacientes nem sobre o seu local de trabalho.
 
 ## Preparar
 
@@ -26,9 +26,9 @@ Diga que os dados são inventados e que o app não faz triagem nem diagnóstico.
 | Does anything here read as a test, a score or a conclusion about the child? | Algo aqui parece teste, nota ou conclusão sobre a criança? |
 | The headings follow the language the family picks, but their notes stay as written. What if the notes were in Portuguese? | Os títulos seguem o idioma escolhido, mas as notas ficam como a família escreveu. E se estivessem em português? |
 
-As duas perguntas em negrito são as da [#8](https://github.com/alvyntech/pipali/issues/8), adaptadas a quem recebe a folha.
+As duas perguntas em negrito são as da [#8](https://github.com/alvyntech/focusfoxfun/issues/8), adaptadas a quem recebe a folha.
 
-Não peça casos de pacientes. Se surgir um, interrompa com gentileza e não anote. A conversa não vale como revisão profissional do conteúdo, que tem [processo próprio](https://github.com/alvyntech/pipali/issues/10).
+Não peça casos de pacientes. Se surgir um, interrompa com gentileza e não anote. A conversa não vale como revisão profissional do conteúdo, que tem [processo próprio](https://github.com/alvyntech/focusfoxfun/issues/10).
 
 ## Ficha de notas
 

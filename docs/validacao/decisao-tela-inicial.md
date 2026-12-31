@@ -1,6 +1,6 @@
 # Decisão da tela inicial
 
-**Situação em 31/12/2026: B provisória, por falta de amostra.** Nenhuma família foi ouvida e nenhuma tela foi comparada. A B não venceu um teste: é o padrão definido no [RF02](../prd-pipali.md#requisitos-e-critérios-de-aceite) e na [Q19](../drafts/perguntas-v1.md#q19--desempate-da-tela-inicial).
+**Situação em 31/12/2026: B provisória, por falta de amostra.** Nenhuma família foi ouvida e nenhuma tela foi comparada. A B não venceu um teste: é o padrão definido no [RF02](../prd-focusfoxfun.md#requisitos-e-critérios-de-aceite) e na [Q19](../drafts/perguntas-v1.md#q19--desempate-da-tela-inicial).
 
 O app pode ser construído com a tela B, que abre com a microaula. A decisão será revista quando o [protocolo](comparacao-das-telas.md) for aplicado.
 

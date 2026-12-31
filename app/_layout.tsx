@@ -11,7 +11,7 @@ import { EscutaDoLembrete } from '@/features/piloto/pecas'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 import { apagarPdfs } from '@/features/resumo/pdf'
 
-// Quem chega por um link direto, como pipali://seguranca, também encontra as abas ao voltar.
+// Quem chega por um link direto, como focusfoxfun://seguranca, também encontra as abas ao voltar.
 export const unstable_settings = { anchor: '(abas)' }
 
 // O idioma, o tema e o movimento valem também na tela que explica que o banco não abriu.

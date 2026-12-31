@@ -20,7 +20,7 @@ beforeEach(async () => {
 it('cada aviso mostra só a pergunta, sem som nem dado nenhum', async () => {
   await ligar(HOJE, pt)
   expect(marcados().map(({ content }) => content)).toEqual(
-    Array(4).fill({ body: 'Pipali: como foi a semana?', sound: false, vibrate: [] }),
+    Array(4).fill({ body: 'FocusFoxFun: como foi a semana?', sound: false, vibrate: [] }),
   )
   expect(marcados()[0]!.trigger.date).toEqual(new Date(2027, 0, 16, 19))
   const canal = avisos.canais.get(marcados()[0]!.trigger.channelId)
@@ -39,7 +39,7 @@ it('trocar o idioma muda o texto e mantém os dias', async () => {
   const dias = marcados().map(({ trigger }) => trigger.date)
   await trocarTexto(en)
   expect(marcados().map(({ content }) => content.body)).toEqual(
-    Array(4).fill('Pipali: how was your week?'),
+    Array(4).fill('FocusFoxFun: how was your week?'),
   )
   expect(marcados().map(({ trigger }) => trigger.date)).toEqual(dias)
 })

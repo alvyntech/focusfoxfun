@@ -1,6 +1,6 @@
 # Roteiros
 
-Os dois caminhos do [PRD](../docs/prd-pipali.md) e a atualização do app, para o [Maestro](https://docs.maestro.dev) percorrer em um emulador Android e em um simulador de iPhone. Só com dados fictícios.
+Os dois caminhos do [PRD](../docs/prd-focusfoxfun.md) e a atualização do app, para o [Maestro](https://docs.maestro.dev) percorrer em um emulador Android e em um simulador de iPhone. Só com dados fictícios.
 
 **Situação em 31/12/2026: nenhum roteiro rodou em aparelho, emulador ou simulador, e o workflow nunca rodou.** O que foi conferido: a sintaxe, com `maestro check-syntax` 2.14.0, e cada passo contra as telas do app, sem aparelho.
 
@@ -15,12 +15,12 @@ Os dois caminhos do [PRD](../docs/prd-pipali.md) e a atualização do app, para 
 
 ## Rodar no computador
 
-Use um build **Release** com `PIPALI_PACOTE=desenvolvimento`. O de depuração pede o Metro e abre no menu do expo-dev-client, e sem a variável a [trava de conteúdo](../docs/adr/0008-trava-de-conteudo.md) para o build. Esse app tem rascunhos: não o distribua.
+Use um build **Release** com `FOCUSFOXFUN_PACOTE=desenvolvimento`. O de depuração pede o Metro e abre no menu do expo-dev-client, e sem a variável a [trava de conteúdo](../docs/adr/0008-trava-de-conteudo.md) para o build. Esse app tem rascunhos: não o distribua.
 
-Os roteiros apagam os dados do Pipali no emulador ou simulador. Nunca use um aparelho com um diário de verdade.
+Os roteiros apagam os dados do FocusFoxFun no emulador ou simulador. Nunca use um aparelho com um diário de verdade.
 
 ```bash
-PIPALI_PACOTE=desenvolvimento npx expo run:android --variant release   # ou: npx expo run:ios --configuration Release
+FOCUSFOXFUN_PACOTE=desenvolvimento npx expo run:android --variant release   # ou: npx expo run:ios --configuration Release
 maestro test .maestro/adulto-com-bebe.yaml
 ```
 

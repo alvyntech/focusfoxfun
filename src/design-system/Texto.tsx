@@ -16,6 +16,8 @@ type Props = {
   id?: string
   /** Para a pessoa copiar, como um telefone ou um endereço. */
   selecionavel?: boolean
+  /** O que o leitor de tela diz, quando não é o texto à vista. */
+  rotulo?: string
 }
 
 export function Texto({
@@ -26,6 +28,7 @@ export function Texto({
   estilo,
   id,
   selecionavel,
+  rotulo,
 }: Props) {
   const cores = useCores()
   const letra = useLetra()
@@ -34,6 +37,7 @@ export function Texto({
     <Text
       nativeID={id}
       selectable={selecionavel}
+      accessibilityLabel={rotulo}
       accessibilityRole={cabecalho ? 'header' : undefined}
       style={[letra.estiloDe(variante), { color: cores[cor] }, estilo]}
     >

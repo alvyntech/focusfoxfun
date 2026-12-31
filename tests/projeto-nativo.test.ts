@@ -77,7 +77,7 @@ describe('backup do sistema', () => {
   })
 
   it('não leva a pasta do banco no iPhone', () => {
-    const inicio = ler('ios/Pipali/AppDelegate.swift')
+    const inicio = ler('ios/FocusFoxFun/AppDelegate.swift')
     const marcacao = inicio.indexOf('foraDoBackup.isExcludedFromBackup = true')
     expect(marcacao).toBeGreaterThan(-1)
     expect(marcacao).toBeLessThan(inicio.indexOf('let delegate = ReactNativeDelegate()'))
@@ -120,7 +120,7 @@ describe('permissões do Android', () => {
 describe('imagem na lista de recentes', () => {
   it('no Android, o sistema não guarda a imagem, e a captura só é barrada até o 12', () => {
     const [, criacao] = /fun onCreate\(.*?\{\n(.*?)\n  \}\n/s.exec(
-      ler('android/app/src/main/java/com/alvyntech/pipali/MainActivity.kt'),
+      ler('android/app/src/main/java/com/alvyntech/focusfoxfun/MainActivity.kt'),
     )!
     expect(criacao!.replace(/\s+/g, ' ')).toContain(
       'if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) { ' +
@@ -130,32 +130,34 @@ describe('imagem na lista de recentes', () => {
   })
 
   it('no iPhone, a cobertura é ligada ao abrir e segue a cena', () => {
-    const inicio = ler('ios/Pipali/AppDelegate.swift')
+    const inicio = ler('ios/FocusFoxFun/AppDelegate.swift')
     const abertura = inicio.slice(0, inicio.indexOf('return super.application'))
     expect(abertura).toContain('CoberturaNosRecentes.unica.ligar()')
     expect(inicio).toContain('#selector(cobrir), name: UIScene.willDeactivateNotification')
     expect(inicio).toContain('#selector(descobrir), name: UIScene.didActivateNotification')
     // Os avisos de cena só chegam se o app usar cenas, e com uma só basta uma cobertura.
-    expect(ler('ios/Pipali/Info.plist').replace(/\s+/g, '')).toContain(
+    expect(ler('ios/FocusFoxFun/Info.plist').replace(/\s+/g, '')).toContain(
       '<key>UIApplicationSupportsMultipleScenes</key><false/>',
     )
   })
 })
 
 it('não pede Face ID, que o app não usa', () => {
-  expect(ler('ios/Pipali/Info.plist')).not.toContain('NSFaceIDUsageDescription')
+  expect(ler('ios/FocusFoxFun/Info.plist')).not.toContain('NSFaceIDUsageDescription')
 })
 
 it('o som não pede microfone nem toca em segundo plano', () => {
   const manifesto = ler('android/app/src/main/AndroidManifest.xml')
   expect(manifesto).not.toMatch(/RECORD_AUDIO|FOREGROUND_SERVICE|expo\.modules\.audio/)
-  expect(ler('ios/Pipali/Info.plist')).not.toMatch(/NSMicrophoneUsageDescription|UIBackgroundModes/)
+  expect(ler('ios/FocusFoxFun/Info.plist')).not.toMatch(
+    /NSMicrophoneUsageDescription|UIBackgroundModes/,
+  )
 })
 
 // Sem isto, o iPhone mostraria a folha de compartilhar e o teclado em inglês para quem usa português.
 it('declara no iPhone os idiomas liberados, e o francês não', () => {
   const [, declarados] = /<key>CFBundleLocalizations<\/key>\s*<array>(.*?)<\/array>/s.exec(
-    ler('ios/Pipali/Info.plist'),
+    ler('ios/FocusFoxFun/Info.plist'),
   )!
   expect(declarados!.match(/[a-z]{2}-[A-Z]{2}/g)).toEqual([...IDIOMAS_LIBERADOS])
 })

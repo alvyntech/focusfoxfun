@@ -2,7 +2,7 @@
 
 Fontes consultadas em **31/12/2026**. **Fato** é o que a fonte diz. **Leitura nossa** é interpretação de quem não é advogado. As dúvidas (D1, D2…) estão em [outro arquivo](duvidas-juridicas.md).
 
-O app ainda está em construção. As leituras partem do que o [PRD](../prd-pipali.md) prevê: sem conta, sem servidor, sem telemetria e com o diário cifrado no aparelho. Se isso mudar, elas caem.
+O app ainda está em construção. As leituras partem do que o [PRD](../prd-focusfoxfun.md) prevê: sem conta, sem servidor, sem telemetria e com o diário cifrado no aparelho. Se isso mudar, elas caem.
 
 ## Resumo
 
@@ -99,7 +99,7 @@ A Apple e o Google liberam apps por país. Sair no Canadá inclui o Québec ([Q1
 
 - Software é dispositivo médico quando tem uma finalidade médica, como diagnosticar, tratar, mitigar ou prevenir uma doença, e a cumpre sem fazer parte de um equipamento. O modo como o produto é apresentado também conta. [Guia de SaMD](https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/software-medical-device-guidance-document.html), em vigor desde 18/12/2019
 - O [documento de exemplos](https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/software-medical-device-guidance/examples.html) (revisto em 15/11/2022) deixa de fora ferramentas simples para o paciente organizar e acompanhar informações de saúde, inclusive a rotina diária e o estado emocional, e compartilhá-las com um profissional. Elas não dão alertas nem recomendações para mudar um tratamento prescrito. O texto fala de pacientes com uma condição ou doença crônica e de um plano de cuidado.
-- O exemplo 1 é o mais próximo do Pipali: o paciente digita os registros e os compartilha com o profissional. A conclusão é que não é dispositivo médico, porque não há finalidade médica. O exemplo 2 só acrescenta uma análise que prevê o risco de diabetes, e passa a cumprir o critério de finalidade médica.
+- O exemplo 1 é o mais próximo do FocusFoxFun: o paciente digita os registros e os compartilha com o profissional. A conclusão é que não é dispositivo médico, porque não há finalidade médica. O exemplo 2 só acrescenta uma análise que prevê o risco de diabetes, e passa a cumprir o critério de finalidade médica.
 - Para ficar de fora, o software com finalidade médica precisa cumprir os quatro critérios de exclusão do guia (seção 2.2), e outros fatores podem pesar.
 - Não encontramos exemplo sobre autismo ou desenvolvimento infantil.
 
@@ -113,7 +113,7 @@ A Apple e o Google liberam apps por país. Sair no Canadá inclui o Québec ([Q1
 | Brincadeiras e microaulas | Conteúdo geral. O risco está em prometer efeito sobre o desenvolvimento ou o autismo |
 | Triagem, pontuação, alerta ou recomendação | Não existem e estão vedados pelo ADR 0003 |
 
-**Leitura nossa:** provavelmente não é dispositivo médico. Isso vem do guia geral. Não consultamos a Health Canada sobre o Pipali.
+**Leitura nossa:** provavelmente não é dispositivo médico. Isso vem do guia geral. Não consultamos a Health Canada sobre o FocusFoxFun.
 
 ## Lojas
 
@@ -141,11 +141,11 @@ A Apple e o Google liberam apps por país. Sair no Canadá inclui o Québec ([Q1
 
 | Issue | O que levar |
 |---|---|
-| [#30](https://github.com/alvyntech/pipali/issues/30), [#31](https://github.com/alvyntech/pipali/issues/31) | O resumo só lista e conta |
-| [#40](https://github.com/alvyntech/pipali/issues/40) | Finalidade, prazo, exclusão e incidentes para os e-mails do piloto; quem pode consentir; avaliação de impacto |
-| [#45](https://github.com/alvyntech/pipali/issues/45) | Declaração de saúde, aviso de que não é dispositivo médico, público-alvo e textos sem promessa clínica |
-| [#46](https://github.com/alvyntech/pipali/issues/46) | Só publicar com D5 e D6 respondidas e o C-36 conferido de novo |
-| [#47](https://github.com/alvyntech/pipali/issues/47) | O suporte não pede o diário nem dados da criança |
+| [#30](https://github.com/alvyntech/focusfoxfun/issues/30), [#31](https://github.com/alvyntech/focusfoxfun/issues/31) | O resumo só lista e conta |
+| [#40](https://github.com/alvyntech/focusfoxfun/issues/40) | Finalidade, prazo, exclusão e incidentes para os e-mails do piloto; quem pode consentir; avaliação de impacto |
+| [#45](https://github.com/alvyntech/focusfoxfun/issues/45) | Declaração de saúde, aviso de que não é dispositivo médico, público-alvo e textos sem promessa clínica |
+| [#46](https://github.com/alvyntech/focusfoxfun/issues/46) | Só publicar com D5 e D6 respondidas e o C-36 conferido de novo |
+| [#47](https://github.com/alvyntech/focusfoxfun/issues/47) | O suporte não pede o diário nem dados da criança |
 
 ## Limites desta pesquisa
 

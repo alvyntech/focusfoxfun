@@ -1,7 +1,7 @@
 import { createContext, use, useEffect, useState } from 'react'
 import { AccessibilityInfo } from 'react-native'
 
-/** `true` quando a pessoa pediu menos movimento só no Pipali. */
+/** `true` quando a pessoa pediu menos movimento só no FocusFoxFun. */
 export const SemMovimento = createContext(false)
 
 /**

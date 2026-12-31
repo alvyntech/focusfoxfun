@@ -13,6 +13,7 @@ import { Cartao } from '@/design-system/Cartao'
 import { Icone } from '@/design-system/Icone'
 import { Cenario } from '@/design-system/ilustracoes/Cenario'
 import { Ceu } from '@/design-system/ilustracoes/Ceu'
+import { Marca } from '@/design-system/Marca'
 import { MensagemDeErro } from '@/design-system/MensagemDeErro'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, TOQUE_MINIMO } from '@/design-system/tokens'
@@ -101,9 +102,17 @@ export function TelaBoasVindas({ aoTerminar, aoTrazerCopia }: Props) {
         }
       >
         {passo === 'inicio' && (
-          <Ceu>
-            <Cenario />
-          </Ceu>
+          <>
+            <Ceu>
+              <Cenario />
+            </Ceu>
+            <View>
+              <Marca nome={navegacao.marca} variante="secao" />
+              <Texto variante="apoio" cor="textoSecundario">
+                {navegacao.lema}
+              </Texto>
+            </View>
+          </>
         )}
         <Texto variante="titulo" cabecalho>
           {textos.titulo}

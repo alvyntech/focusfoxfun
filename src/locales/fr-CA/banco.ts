@@ -34,15 +34,15 @@ const falhas = (oQueApagou: string): Textos['banco']['falhas'] => ({
     paragrafos: [
       'Votre journal s’est ouvert, mais l’appli n’a pas pu le préparer pour cette version. Son contenu n’a pas changé.',
       oQueApagou,
-      'Vérifiez qu’il reste de l’espace libre sur l’appareil et réessayez. Si le problème persiste, installez la dernière version de Pipali.',
+      'Vérifiez qu’il reste de l’espace libre sur l’appareil et réessayez. Si le problème persiste, installez la dernière version de FocusFoxFun.',
     ],
   },
   'banco-mais-novo': {
     titulo: 'Votre journal exige une version plus récente de l’appli',
     paragrafos: [
-      'Ce journal a été enregistré par une version plus récente de Pipali, et celle-ci ne peut pas tout lire.',
+      'Ce journal a été enregistré par une version plus récente de FocusFoxFun, et celle-ci ne peut pas tout lire.',
       oQueApagou,
-      'Installez la dernière version de Pipali pour ouvrir votre journal.',
+      'Installez la dernière version de FocusFoxFun pour ouvrir votre journal.',
     ],
   },
   'apagar-incompleto': {
@@ -64,7 +64,7 @@ const falhas = (oQueApagou: string): Textos['banco']['falhas'] => ({
     paragrafos: [
       'L’appli n’a pas pu confirmer que votre journal serait chiffré. Elle n’enregistrera donc rien.',
       oQueApagou,
-      'Installez la dernière version de Pipali.',
+      'Installez la dernière version de FocusFoxFun.',
     ],
   },
 })

@@ -4,7 +4,7 @@ Material para a primeira revisão, conforme o [guia](guia-de-revisao.md). *Engli
 
 **Situação em 31/12/2026: rascunho, sem nenhuma aprovação.** Os textos foram copiados sem mudança dos arquivos de [`docs/prototype/conteudo/`](../prototype/conteudo/). As observações são sugestões internas de edição, feitas antes de qualquer revisão. Nenhuma foi aplicada.
 
-Os arquivos do protótipo têm uma versão só para o conjunto (`1`), e não por item. Até a [issue #19](https://github.com/alvyntech/pipali/issues/19) definir a versão de cada um, a referência é essa versão mais o texto abaixo.
+Os arquivos do protótipo têm uma versão só para o conjunto (`1`), e não por item. Até a [issue #19](https://github.com/alvyntech/focusfoxfun/issues/19) definir a versão de cada um, a referência é essa versão mais o texto abaixo.
 
 Este modelo descreve o protótipo. O que o app mostra hoje, com todos os itens, está no [dossiê](dossie.md).
 

@@ -16,7 +16,7 @@ No piloto, uma notificação semanal lembra o adulto de contar como foi o uso. C
 
 - Os avisos são quatro, um a cada sete dias, às 19 h, e não uma repetição sem fim. O piloto dura quatro semanas, e no iPhone um aviso já marcado pode sobreviver à atualização para a versão pública, que não teria como cancelá-lo.
 - Quem guarda se o lembrete está ligado é a lista de avisos do sistema. O app não guarda nada, e “Apagar tudo” cancela a lista ([ADR 0010](0010-apagar-tudo-com-marca.md)).
-- O que é só do piloto termina em `.piloto.ts` ou `.piloto.tsx`. O Metro só lê esses arquivos com `PIPALI_PACOTE=piloto`, e a rota `app/mensagem-da-semana.tsx` também some dos outros pacotes. Neles, `plugins/lembrete-do-piloto.js` tira a biblioteca da compilação, e com ela as permissões.
+- O que é só do piloto termina em `.piloto.ts` ou `.piloto.tsx`. O Metro só lê esses arquivos com `FOCUSFOXFUN_PACOTE=piloto`, e a rota `app/mensagem-da-semana.tsx` também some dos outros pacotes. Neles, `plugins/lembrete-do-piloto.js` tira a biblioteca da compilação, e com ela as permissões.
 - O endereço que recebe a mensagem vem de `EXPO_PUBLIC_EMAIL_DO_PILOTO`. O pacote do piloto não sai sem ele. **Ele ainda não existe.**
 
 **O Firebase que vem na biblioteca**

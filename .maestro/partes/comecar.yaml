@@ -1,5 +1,5 @@
 # Abre o app como novo e passa pelas boas-vindas, em português. FAIXA é o nome da faixa etária.
-appId: com.alvyntech.pipali
+appId: com.alvyntech.focusfoxfun
 ---
 - launchApp:
     clearState: true

@@ -25,11 +25,11 @@ export function prepararSenha(senha: string): string {
 
 /** Só a data: o nome do arquivo fica à vista e não pode trazer o apelido. */
 export function nomeDaCopia(agora: Date): string {
-  return `pipali-${dataDe(agora)}.pipali`
+  return `focusfoxfun-${dataDe(agora)}.focusfoxfun`
 }
 
 export type FalhaDaCopia =
-  /** O arquivo não foi feito pelo Pipali. */
+  /** O arquivo não foi feito pelo FocusFoxFun. */
   | 'nao-e-copia'
   /** Falta o fim do arquivo. */
   | 'incompleta'

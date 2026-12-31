@@ -106,7 +106,7 @@ const trocas: Record<string, object> = {
   },
   'expo-glass-effect': { isLiquidGlassAvailable: () => false },
   'expo-linking': {
-    createURL: (rota: string) => `pipali://${rota}`,
+    createURL: (rota: string) => `focusfoxfun://${rota}`,
     getLinkingURL: () => linkInicial,
     addEventListener: ouvirLinks,
     unwrapDevLaunchURL: (url: string) => url,

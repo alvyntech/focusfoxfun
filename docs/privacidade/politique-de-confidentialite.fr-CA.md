@@ -1,14 +1,14 @@
-# Politique de confidentialité de Pipali
+# Politique de confidentialité de FocusFoxFun
 
-> **Ébauche du 31 décembre 2026. Elle n’est pas en vigueur ni publiée.** Aucun avocat n’a lu ce texte, et aucune personne de langue maternelle française ne l’a révisé. Les éléments entre crochets restent à remplir. La section « Seulement dans la version du projet pilote » suit le code et n’a pas encore été vérifiée sur un appareil ([#49](https://github.com/alvyntech/pipali/issues/49)). L’appli n’est pas encore offerte en français. [Português](politica-de-privacidade.md) · [English](privacy-policy.en-CA.md)
+> **Ébauche du 31 décembre 2026. Elle n’est pas en vigueur ni publiée.** Aucun avocat n’a lu ce texte, et aucune personne de langue maternelle française ne l’a révisé. Les éléments entre crochets restent à remplir. La section « Seulement dans la version du projet pilote » suit le code et n’a pas encore été vérifiée sur un appareil ([#49](https://github.com/alvyntech/focusfoxfun/issues/49)). L’appli n’est pas encore offerte en français. [Português](politica-de-privacidade.md) · [English](privacy-policy.en-CA.md)
 
-**En bref.** Votre journal reste chiffré sur votre appareil. Pipali n’a ni compte, ni publicité, ni mesure d’utilisation, et nous ne recevons pas ce que vous écrivez. Quelque chose sort de l’appli seulement quand vous l’envoyez.
+**En bref.** Votre journal reste chiffré sur votre appareil. FocusFoxFun n’a ni compte, ni publicité, ni mesure d’utilisation, et nous ne recevons pas ce que vous écrivez. Quelque chose sort de l’appli seulement quand vous l’envoyez.
 
-## Qui fait Pipali
+## Qui fait FocusFoxFun
 
 Alvyn Tech, [dénomination sociale et adresse, à remplir]. Personne responsable de la protection des renseignements personnels : [nom ou titre, à remplir]. Contact : [courriel, à remplir].
 
-Pipali s’adresse aux adultes qui prennent soin d’un enfant de 0 à 5 ans. Dans Ensemble, l’enfant participe à côté de l’adulte. L’appli ne fait ni dépistage ni diagnostic.
+FocusFoxFun s’adresse aux adultes qui prennent soin d’un enfant de 0 à 5 ans. Dans Ensemble, l’enfant participe à côté de l’adulte. L’appli ne fait ni dépistage ni diagnostic.
 
 ## Ce que l’appli conserve
 
@@ -49,7 +49,7 @@ Seulement quand vous touchez un bouton, et vers l’endroit que vous choisissez.
 
 | Quoi | Ce que ça contient | Mot de passe? |
 |---|---|---|
-| **Copie chiffrée** | Tout, sauf les quatre réglages ci-dessus. Sans le mot de passe, on voit que le fichier vient de Pipali, sa date et sa taille | Oui |
+| **Copie chiffrée** | Tout, sauf les quatre réglages ci-dessus. Sans le mot de passe, on voit que le fichier vient de FocusFoxFun, sa date et sa taille | Oui |
 | **Résumé en PDF** | Le surnom, le groupe d’âge, les questions et les notes des 14 derniers jours qui tiennent sur la page, avec le nombre de notes par thème. Il ne contient pas les séances | Non |
 | **Texte complet du résumé** | La même chose, avec ce qui ne tenait pas sur la page | Non |
 | **Exportation** | Tout ce que l’appli conserve, sauf les codes et les numéros d’ordre | Non |
@@ -58,13 +58,13 @@ Toute personne qui reçoit un fichier sans mot de passe peut le lire et le trans
 
 Pour partager, l’appli crée un fichier temporaire. Le PDF et l’exportation sont ensuite supprimés : sur iPhone, à la fermeture du partage; sur Android, environ une minute plus tard. Si l’appli se ferme avant, elle réessaie à la prochaine ouverture. La copie chiffrée que vous partagez reste dans le dossier temporaire jusqu’à la prochaine, jusqu’à ce que vous supprimiez tout ou jusqu’à ce que le système vide le dossier.
 
-Le texte que vous copiez reste dans le presse-papiers de l’appareil. Pipali ne l’en retire pas.
+Le texte que vous copiez reste dans le presse-papiers de l’appareil. FocusFoxFun ne l’en retire pas.
 
 Dans **Sécurité**, les boutons ouvrent le téléphone ou le navigateur. La personne qui répond voit l’appel comme n’importe quel autre, et le site reçoit ce que tout site reçoit, comme l’adresse Internet de l’appareil. Rien de votre journal n’est transmis.
 
 ## Seulement dans la version du projet pilote
 
-Si vous activez le rappel dans les Réglages et l’autorisez, l’appareil lui-même affiche l’avis « Pipali : comment s’est passée la semaine? » une fois par semaine, quatre fois. Refuser ne bloque rien, et vous pouvez le désactiver en tout temps.
+Si vous activez le rappel dans les Réglages et l’autorisez, l’appareil lui-même affiche l’avis « FocusFoxFun : comment s’est passée la semaine? » une fois par semaine, quatre fois. Refuser ne bloque rien, et vous pouvez le désactiver en tout temps.
 
 Quand vous le touchez, l’appli montre le message de la semaine : les dates, le nombre de jours d’utilisation, le nombre de séances Ensemble et la question « Comment ça s’est passé? ». Un bouton l’ouvre dans votre propre logiciel de courriel, adressé à [courriel du projet pilote, à remplir]. Le surnom et le contenu de votre journal n’y sont pas. Vous modifiez ce que vous voulez et ne l’envoyez que si vous le voulez. L’appli ne garde pas votre réponse.
 
@@ -91,8 +91,8 @@ Nous ne vendons pas ces renseignements et ne les utilisons pas en publicité.
 
 ## Ce qui dépend de votre appareil
 
-- Pipali ne demande pas de mot de passe. Toute personne qui utilise l’appareil déverrouillé peut lire votre journal. Gardez le verrouillage de l’écran activé.
-- Dans la liste des applis récentes, l’aperçu de Pipali est masqué. Sur Android 12 ou une version antérieure, cela bloque aussi les captures d’écran.
+- FocusFoxFun ne demande pas de mot de passe. Toute personne qui utilise l’appareil déverrouillé peut lire votre journal. Gardez le verrouillage de l’écran activé.
+- Dans la liste des applis récentes, l’aperçu de FocusFoxFun est masqué. Sur Android 12 ou une version antérieure, cela bloque aussi les captures d’écran.
 - Certains claviers apprennent ou envoient ce que vous tapez. Vérifiez les réglages du vôtre.
 
 ## Vos droits

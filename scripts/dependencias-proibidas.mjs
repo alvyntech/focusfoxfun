@@ -138,7 +138,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
   const arquivo = process.argv[2] ?? fileURLToPath(new URL('../package-lock.json', import.meta.url))
   const proibidas = dependenciasProibidas(JSON.parse(readFileSync(arquivo, 'utf8')))
   if (proibidas.length > 0) {
-    console.error('O Pipali não leva anúncios, análise nem telemetria. Remova:')
+    console.error('O FocusFoxFun não leva anúncios, análise nem telemetria. Remova:')
     for (const proibida of proibidas) console.error(`  ${proibida}`)
     console.error('Para saber quem trouxe cada uma: npm explain <pacote>')
     process.exitCode = 1

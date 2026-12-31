@@ -6,28 +6,29 @@ import { abrirCopia } from './copia'
 import { escreverCabecalho, lerCabecalho } from './formato'
 
 /**
- * Uma cópia fictícia no formato 1, com o banco na versão 1. Não mude nem gere de novo: é como as cópias
+ * Uma cópia fictícia no formato 1, com o banco na versão 1. Só foi refeita em 31/12/2026, com o nome
+ * novo do app, quando ninguém tinha cópia guardada. A partir daí, não mude nem gere de novo: é como as cópias
  * que as famílias já guardaram, e todo app novo precisa abri-la.
  */
 const COPIA_DO_FORMATO_1 = Buffer.from(
   `
-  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
+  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
 `,
   'base64',
 )
@@ -62,7 +63,7 @@ it('uma cópia guardada no formato 1 ainda abre', async () => {
 // Lê o arquivo só com o que está escrito no ADR 0009, sem usar o código do app.
 it('o arquivo segue o formato descrito, e o cabeçalho faz parte do que é conferido', () => {
   const arquivo = COPIA_DO_FORMATO_1
-  expect(arquivo.toString('latin1', 0, 6)).toBe('PIPALI')
+  expect(arquivo.toString('latin1', 0, 6)).toBe('FOXFUN')
   expect([...arquivo.subarray(6, 10)]).toEqual([1, 16, 8, 2])
   expect(arquivo.readUInt32BE(38)).toBe(arquivo.length - 42 - 16)
 

@@ -2,7 +2,7 @@ import type { Conexao } from '../banco/conexao'
 import { abrir, fechar } from './cifra'
 import { conferirDados, lerDados, type AbrirMemoria, type DadosConferidos } from './dados'
 
-/** O arquivo .pipali com tudo o que está no banco. */
+/** O arquivo .focusfoxfun com tudo o que está no banco. */
 export async function criarCopia(
   conexao: Conexao,
   senha: string,

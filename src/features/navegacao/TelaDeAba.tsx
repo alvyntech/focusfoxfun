@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { Botao } from '@/design-system/Botao'
 import { BotaoDeIcone } from '@/design-system/BotaoDeIcone'
 import { Dialogo } from '@/design-system/Dialogo'
+import { Marca } from '@/design-system/Marca'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, TEXTO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
@@ -39,9 +40,7 @@ export function TelaDeAba({ titulo, children, lista }: Props) {
   const topo = (
     <View style={estilos.topo}>
       <BotaoDeIcone rotulo={navegacao.abrirMenu} icone={Menu} aoTocar={() => setMenuAberto(true)} />
-      <Texto variante="secao" estilo={estilos.marca}>
-        {navegacao.marca}
-      </Texto>
+      <Marca nome={navegacao.marca} variante="secao" estilo={estilos.marca} />
     </View>
   )
 

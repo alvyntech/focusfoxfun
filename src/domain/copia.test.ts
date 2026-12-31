@@ -23,7 +23,7 @@ describe('a senha de uma cópia nova', () => {
 })
 
 it('o nome do arquivo traz só o dia, no fuso do aparelho', () => {
-  expect(nomeDaCopia(new Date(2026, 2, 5, 23, 59))).toBe('pipali-2026-03-05.pipali')
+  expect(nomeDaCopia(new Date(2026, 2, 5, 23, 59))).toBe('focusfoxfun-2026-03-05.focusfoxfun')
 })
 
 it.each([undefined, 12, 'ontem'])('recusa %s como o instante da cópia', (instante) => {

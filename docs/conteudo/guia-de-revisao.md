@@ -1,6 +1,6 @@
 # Guia de revisão do conteúdo
 
-Como uma brincadeira ou microaula passa de rascunho a **item revisado**, na definição do [glossário](../GLOSSARY.md) e no requisito RF09 do [PRD](../prd-pipali.md).
+Como uma brincadeira ou microaula passa de rascunho a **item revisado**, na definição do [glossário](../GLOSSARY.md) e no requisito RF09 do [PRD](../prd-focusfoxfun.md).
 
 **Situação em 31/12/2026:** proposta, ainda não testada. Ninguém foi contratado e nenhum item foi aprovado. O guia precisa ser corrigido depois da revisão dos dois itens do [dossiê-modelo](dossie-modelo.md), com o que mudar na prática.
 

@@ -10,7 +10,7 @@ Importe direto do arquivo, sem `index.ts` que junte tudo. Assim duas pessoas pod
 
 ## Navegação
 
-Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova entra também na lista de `tests/rotas.test.tsx`.
+Os endereços valem por toque e por link, como `focusfoxfun://diario`. Uma rota nova entra também na lista de `tests/rotas.test.tsx`.
 
 | Endereço | Tela |
 |---|---|
@@ -85,7 +85,7 @@ Os telefones, as páginas e as datas ficam em [`src/domain/contatos.ts`](../doma
 
 `<AcaoExterna>`, de `seguranca/`, liga ou abre uma página. Se o aparelho não abrir, mostra o número ou o endereço para copiar.
 
-Os contatos abrem também quando o diário não abre. Nesse caso não há rotas: `<ContatosSemDiario>` os mostra em um diálogo na tela da falha, pelo botão ou pelo link `pipali://seguranca`. Por isso `<ContatosDeAjuda>` não pode usar banco nem navegação.
+Os contatos abrem também quando o diário não abre. Nesse caso não há rotas: `<ContatosSemDiario>` os mostra em um diálogo na tela da falha, pelo botão ou pelo link `focusfoxfun://seguranca`. Por isso `<ContatosDeAjuda>` não pode usar banco nem navegação.
 
 ## Exportar
 

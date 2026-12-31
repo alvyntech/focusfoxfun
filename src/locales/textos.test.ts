@@ -12,7 +12,7 @@ const TODOS = { ...IDIOMAS, 'fr-CA': frCA }
 const PORTUGUES = TODOS['pt-BR']
 
 /** O mesmo texto nos dois idiomas, conferido um a um. O resto igual ao português é falta de tradução. */
-const IGUAIS_DE_PROPOSITO = ['navegacao.marca', 'navegacao.menu']
+const IGUAIS_DE_PROPOSITO = ['navegacao.marca', 'navegacao.lema', 'navegacao.menu']
 
 type Folha = { caminho: string; valor: unknown }
 

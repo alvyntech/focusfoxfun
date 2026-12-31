@@ -1,8 +1,24 @@
-# Verificação do nome Pipali
+# Verificação do nome
 
-**Situação:** proposta, à espera da decisão da pessoa dona do projeto · Consultas de 31/12/2026 · Issue [#11](https://github.com/alvyntech/pipali/issues/11)
+**Situação:** decidido em 31/12/2026. O app passa a se chamar **FocusFoxFun - Play while you wait**, com o identificador `com.alvyntech.focusfoxfun`. [O que se sabe do nome novo](#focusfoxfun) vem primeiro. O resto do documento é a verificação de "Pipali", que levou à troca · Consultas de 31/12/2026 · Issue [#11](https://github.com/alvyntech/focusfoxfun/issues/11)
 
-## Recomendação
+## FocusFoxFun
+
+Triagem rápida de 31/12/2026, depois da escolha. Não é um parecer jurídico.
+
+| O quê | Resultado |
+|---|---|
+| Domínios `focusfoxfun` .com, .app, .ca e .com.br | Livres na consulta por RDAP. Nenhum foi comprado |
+| App Store, Canadá, Brasil e Estados Unidos | Nenhum "FocusFoxFun". Há três parecidos: [Focus Fox: Pomodoro Timer](https://apps.apple.com/ca/app/focus-fox-pomodoro-timer/id6847224789), [Focus Fox: Screen Time Control](https://apps.apple.com/ca/app/focus-fox-screen-time-control/id6753808870) e [FocusFox: Pomodoro & Pets](https://apps.apple.com/ca/app/focusfox-pomodoro-pets/id6767191443) |
+| Google Play | Não consultado |
+| Marcas (CIPO e INPI) | Não consultadas. Os três apps acima tornam esta busca importante, por "Focus Fox" e "FocusFox" |
+| Pronúncia | Ninguém foi ouvido. O [teste](#teste-a-fazer) vale para o nome novo |
+
+- **Nas lojas, nome e lema vão separados.** A App Store aceita 30 caracteres no nome, e "FocusFoxFun - Play while you wait" tem 33. O nome é "FocusFoxFun", e o lema, com 19, vai no subtítulo.
+- **"Focus" pode soar como promessa** de melhorar a atenção da criança. O app não promete isso, e a ficha da loja precisa deixar claro.
+- **O símbolo ainda é a pipa**, que vinha de "Pipali". A raposa já é personagem das ilustrações. Trocar o ícone cabe na [#44](https://github.com/alvyntech/focusfoxfun/issues/44).
+
+## Recomendação sobre "Pipali"
 
 **Trocar o nome antes do primeiro build do piloto.** Até lá, "Pipali" pode seguir como nome interno.
 
@@ -96,5 +112,5 @@ Com 9 pessoas adultas, 3 por língua (francês de preferência do Canadá), uns 
 
 O projeto já usa `com.alvyntech.pipali` em `app.json`. Isso não reserva nada nas lojas, mas precisa ser revisto antes do primeiro build do piloto: o piloto e a v1.0 [usam o mesmo identificador](../drafts/perguntas-v1.md).
 
-- [ ] Decisão:
-- [ ] Data e responsável:
+- [x] Decisão: A, trocar. O nome novo é FocusFoxFun
+- [x] Data e responsável: 31/12/2026, pela pessoa dona do projeto

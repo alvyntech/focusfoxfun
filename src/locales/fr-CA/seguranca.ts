@@ -58,5 +58,5 @@ export const seguranca: Textos['seguranca'] = {
       'Pour toute question sur la santé ou le développement de votre enfant, parlez à votre équipe de soins ou au pédiatre, même en attendant un service.',
   },
   oQueNaoFaz:
-    'Pipali ne surveille pas les notes, ne fait ni dépistage ni diagnostic et n’alerte personne. Ce que vous voyez ici ne change pas selon ce que vous écrivez.',
+    'FocusFoxFun ne surveille pas les notes, ne fait ni dépistage ni diagnostic et n’alerte personne. Ce que vous voyez ici ne change pas selon ce que vous écrivez.',
 }

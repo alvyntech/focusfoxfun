@@ -1,13 +1,13 @@
 {
-  "name": "pipali",
+  "name": "focusfoxfun",
   "version": "0.1.0",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "start": "PIPALI_PACOTE=desenvolvimento expo start",
-    "android": "PIPALI_PACOTE=desenvolvimento expo run:android",
-    "ios": "PIPALI_PACOTE=desenvolvimento expo run:ios",
-    "bundle": "PIPALI_PACOTE=desenvolvimento expo export --platform ios --platform android",
+    "start": "FOCUSFOXFUN_PACOTE=desenvolvimento expo start",
+    "android": "FOCUSFOXFUN_PACOTE=desenvolvimento expo run:android",
+    "ios": "FOCUSFOXFUN_PACOTE=desenvolvimento expo run:ios",
+    "bundle": "FOCUSFOXFUN_PACOTE=desenvolvimento expo export --platform ios --platform android",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",

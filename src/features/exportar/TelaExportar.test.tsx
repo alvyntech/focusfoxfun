@@ -69,7 +69,7 @@ it('avisa que o arquivo pode ser lido e não restaura, e só gera depois da conf
 
   await tocarE(tela, textos.confirmar.gerar)
   expect(abrirFolha).toHaveBeenCalledOnce()
-  expect(abrirFolha.mock.lastCall![0]).toMatch(/\/pipali-\d{4}-\d\d-\d\d-\d{4}\.json$/)
+  expect(abrirFolha.mock.lastCall![0]).toMatch(/\/focusfoxfun-\d{4}-\d\d-\d\d-\d{4}\.json$/)
   expect(JSON.parse(recebido!)).toMatchObject({
     ...{ versao: 1, Perfil: { Apelido: 'Lia' } },
     'Perguntas para a consulta': ['Quem pode nos orientar?'],

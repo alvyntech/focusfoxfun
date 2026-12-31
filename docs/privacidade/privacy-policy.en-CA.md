@@ -1,14 +1,14 @@
-# Pipali privacy policy
+# FocusFoxFun privacy policy
 
-> **Draft of December 31, 2026. Not in effect and not published.** No lawyer has read this text, and no native speaker has reviewed the English. Items in brackets still need to be filled in. The section “Pilot version only” follows the code and has not been checked on a device yet ([#49](https://github.com/alvyntech/pipali/issues/49)). [Português](politica-de-privacidade.md) · [Français](politique-de-confidentialite.fr-CA.md)
+> **Draft of December 31, 2026. Not in effect and not published.** No lawyer has read this text, and no native speaker has reviewed the English. Items in brackets still need to be filled in. The section “Pilot version only” follows the code and has not been checked on a device yet ([#49](https://github.com/alvyntech/focusfoxfun/issues/49)). [Português](politica-de-privacidade.md) · [Français](politique-de-confidentialite.fr-CA.md)
 
-**In short.** Your journal stays encrypted on your device. Pipali has no accounts, no ads and no usage tracking, and we do not receive what you write. Something leaves the app only when you send it.
+**In short.** Your journal stays encrypted on your device. FocusFoxFun has no accounts, no ads and no usage tracking, and we do not receive what you write. Something leaves the app only when you send it.
 
-## Who makes Pipali
+## Who makes FocusFoxFun
 
 Alvyn Tech, [legal name and address, to be filled in]. Person responsible for privacy: [name or title, to be filled in]. Contact: [email, to be filled in].
 
-Pipali is for adults who care for a child aged 0 to 5. In Together, the child takes part next to the adult. The app does not screen or diagnose.
+FocusFoxFun is for adults who care for a child aged 0 to 5. In Together, the child takes part next to the adult. The app does not screen or diagnose.
 
 ## What the app keeps
 
@@ -49,7 +49,7 @@ Only when you tap, and only to where you choose. After that, the rules of the pe
 
 | What | What it contains | Password? |
 |---|---|---|
-| **Encrypted copy** | Everything except the four settings above. Without the password, anyone can see that it is from Pipali, its date and its size | Yes |
+| **Encrypted copy** | Everything except the four settings above. Without the password, anyone can see that it is from FocusFoxFun, its date and its size | Yes |
 | **PDF summary** | The nickname, the age group, the questions and the entries from the last 14 days that fit on the page, with counts by topic. It does not include sessions | No |
 | **Full text of the summary** | The same, plus what did not fit on the page | No |
 | **Export** | Everything the app keeps, except the codes and order numbers | No |
@@ -58,13 +58,13 @@ Anyone who gets a file without a password can read it and pass it on. Read it ag
 
 To share, the app creates a temporary file. The PDF and the export are deleted afterwards: on iPhone, when sharing closes; on Android, about a minute later. If the app closes first, it tries again the next time it opens. An encrypted copy that you share stays in the temporary folder until the next one, until you delete everything or until the system clears the folder.
 
-Text you copy stays on the device’s clipboard. Pipali does not remove it from there.
+Text you copy stays on the device’s clipboard. FocusFoxFun does not remove it from there.
 
 In **Safety**, the buttons open the phone or the browser. Whoever answers sees the call like any other, and the website receives what every website receives, such as the device’s internet address. Nothing from your journal goes with it.
 
 ## Pilot version only
 
-If you turn on the reminder in Settings and allow it, the device itself shows the notice “Pipali: how was your week?” once a week, four times. Saying no does not block anything, and you can turn it off at any time.
+If you turn on the reminder in Settings and allow it, the device itself shows the notice “FocusFoxFun: how was your week?” once a week, four times. Saying no does not block anything, and you can turn it off at any time.
 
 When you tap it, the app shows the message for that week: the dates, how many days you used the app, how many Together sessions you did and the question “How did it go?”. A button opens it in your own email app, addressed to [pilot email, to be filled in]. The nickname and the contents of your journal are not included. You can change anything, and you send it only if you want to. The app does not keep your answer.
 
@@ -91,8 +91,8 @@ We do not sell this information or use it in advertising.
 
 ## What depends on your device
 
-- Pipali does not ask for a password. Anyone using the device while it is unlocked can read your journal. Keep your screen lock on.
-- In the list of recent apps, the Pipali preview is covered. On Android 12 or older, this also blocks screenshots.
+- FocusFoxFun does not ask for a password. Anyone using the device while it is unlocked can read your journal. Keep your screen lock on.
+- In the list of recent apps, the FocusFoxFun preview is covered. On Android 12 or older, this also blocks screenshots.
 - Some keyboards learn or send what you type. Check the settings of yours.
 
 ## Your rights

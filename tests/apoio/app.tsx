@@ -34,7 +34,8 @@ let migracoes = MIGRACOES
 let raiz: TestInstance | undefined
 
 /** O arquivo do diário fica quando o app fecha, e só `reinstalar()` o apaga. */
-const arquivo = () => join((pasta ??= mkdtempSync(join(tmpdir(), 'pipali-'))), 'pipali.db')
+const arquivo = () =>
+  join((pasta ??= mkdtempSync(join(tmpdir(), 'focusfoxfun-'))), 'focusfoxfun.db')
 
 async function abrirArquivo() {
   conexao = conexaoDeTeste(arquivo())
@@ -68,7 +69,7 @@ async function lerRotas() {
 }
 
 type Abertura = {
-  /** Abre o app por este link, como em `pipali:///diario`. */
+  /** Abre o app por este link, como em `focusfoxfun:///diario`. */
   link?: string
   /** As migrações da versão instalada. Sem isto, são as desta versão. */
   versao?: readonly string[]

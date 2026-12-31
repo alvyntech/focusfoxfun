@@ -40,7 +40,7 @@ export const copia: Textos['copia'] = {
   trazer: {
     titulo: 'Restore a copy',
     descricao:
-      'Choose the .pipali file you saved. Before changing anything, the app shows you what is in it.',
+      'Choose the .focusfoxfun file you saved. Before changing anything, the app shows you what is in it.',
     escolher: 'Choose the file',
     escolherOutro: 'Choose another file',
     senha: 'Password for the copy',
@@ -78,9 +78,9 @@ export const copia: Textos['copia'] = {
     },
   },
   falhas: {
-    'nao-e-copia': `This file is not a Pipali copy. Look for one that ends in .pipali. ${NADA_MUDOU}`,
+    'nao-e-copia': `This file is not a FocusFoxFun copy. Look for one that ends in .focusfoxfun. ${NADA_MUDOU}`,
     incompleta: `Part of this file is missing. If it came by message or cable, send it again and try once more. ${NADA_MUDOU}`,
-    'mais-nova': `This copy was made by a newer version of Pipali. Update the app and try again. ${NADA_MUDOU}`,
+    'mais-nova': `This copy was made by a newer version of FocusFoxFun. Update the app and try again. ${NADA_MUDOU}`,
     'nao-abre': `The password did not open this copy. Check capital letters, spaces and accents. If the password is right, the file may have been altered. ${NADA_MUDOU}`,
     danificada: `The contents of this copy are damaged and it cannot be used. If you have another copy, try that one. ${NADA_MUDOU}`,
     'nao-leu': `We couldn’t read the copy right now. Try again. ${NADA_MUDOU}`,

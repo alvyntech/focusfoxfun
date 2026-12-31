@@ -37,9 +37,9 @@ const router = vi.hoisted(() => ({ navigate: vi.fn(), dismissTo: vi.fn(), canGoB
 
 const CASA = '/app'
 const PASTA = `${CASA}/Documents/SQLite`
-const BANCO = `${PASTA}/pipali.db`
-const PREFERENCIAS = `${PASTA}/pipali.preferencias.json`
-const MARCA = `${PASTA}/pipali.apagando`
+const BANCO = `${PASTA}/focusfoxfun.db`
+const PREFERENCIAS = `${PASTA}/focusfoxfun.preferencias.json`
+const MARCA = `${PASTA}/focusfoxfun.apagando`
 const BOAS_VINDAS = 'Passo 1 de 3'
 const CACHE = `${CASA}/Library/Caches`
 const EXPORTACAO = `${CACHE}/exportacao/${nomeDaExportacao('2026-03-10', '15:30')}`
@@ -268,10 +268,10 @@ async function appComDiario() {
   await comecarDiario(app, 'Léo')
   // O que o uso deixa pelo caminho: a cópia, o resumo e a exportação compartilhados, e o arquivo escolhido.
   for (const caminho of [
-    `${CACHE}/copias/pipali-2026-03-10.pipali`,
+    `${CACHE}/copias/focusfoxfun-2026-03-10.focusfoxfun`,
     `${CACHE}/Print/resumo.pdf`,
     EXPORTACAO,
-    `${CASA}/tmp/app-Inbox/antiga.pipali`,
+    `${CASA}/tmp/app-Inbox/antiga.focusfoxfun`,
     `${BANCO}-wal`,
   ]) {
     aparelho.disco.set(caminho, 'dados')
@@ -286,7 +286,7 @@ const confirmar = async (app: TestInstance) => {
 }
 
 const caminhos = () => [...aparelho.disco.keys()].sort()
-const chave = () => aparelho.cofre.get('pipali.chave-do-banco')
+const chave = () => aparelho.cofre.get('focusfoxfun.chave-do-banco')
 const guardado = () => ({ caminhos: caminhos(), chave: chave() })
 
 /** Só o banco novo, com uma chave que não é a de antes, e sem nenhum perfil. */

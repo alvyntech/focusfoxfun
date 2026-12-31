@@ -1,5 +1,5 @@
 # Rola até ALVO e toca. Para o que fica dentro de uma tela que rola. ALVO é uma expressão regular.
-appId: com.alvyntech.pipali
+appId: com.alvyntech.focusfoxfun
 ---
 - scrollUntilVisible:
     element: ${ALVO}
