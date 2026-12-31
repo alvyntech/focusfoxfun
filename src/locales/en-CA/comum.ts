@@ -11,4 +11,5 @@ export const comum: Textos['comum'] = {
   hoje: 'Today',
   ontem: 'Yesterday',
   naoGuardou: 'We couldn’t save this right now. What you wrote is still here. Try again.',
+  naoLeu: 'We couldn’t read your saved information right now. Nothing was deleted.',
 }

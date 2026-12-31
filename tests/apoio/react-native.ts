@@ -68,3 +68,14 @@ export const AccessibilityInfo = {
   },
   announceForAccessibilityWithOptions: (texto: string) => sistema.anuncios.push(texto),
 }
+
+const escutasDoApp = new Set<(situacao: string) => void>()
+export const AppState = {
+  addEventListener: (_: 'change', escuta: (situacao: string) => void) => {
+    escutasDoApp.add(escuta)
+    return { remove: () => void escutasDoApp.delete(escuta) }
+  },
+}
+/** Como quando a pessoa sai do app (`background`) e volta (`active`). */
+export const mudarSituacaoDoApp = (situacao: 'active' | 'background') =>
+  escutasDoApp.forEach((escuta) => escuta(situacao))
