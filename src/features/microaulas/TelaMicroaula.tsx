@@ -1,4 +1,4 @@
-import { Redirect, useLocalSearchParams, useRouter } from 'expo-router'
+import { useLocalSearchParams, useRouter } from 'expo-router'
 import ArrowRight from 'lucide-react-native/icons/arrow-right'
 import Heart from 'lucide-react-native/icons/heart'
 import { useRef, useState } from 'react'
@@ -16,6 +16,7 @@ import type { Microaula } from '@/domain/conteudo'
 import { useRepositorios } from '@/features/banco/useRepositorios'
 import { useMicroaulas } from '@/features/idioma/useConteudo'
 import { useTextos } from '@/features/idioma/useTextos'
+import { IrPara } from '@/features/navegacao/IrPara'
 import { TelaEmpilhada } from '@/features/navegacao/TelaEmpilhada'
 import { usePerfil } from '@/features/perfil/usePerfil'
 
@@ -25,7 +26,7 @@ export function TelaMicroaula() {
   const microaula = useMicroaulas(usePerfil().perfil.faixa).find((item) => item.id === id)
 
   // Um link pode trazer um id que saiu do catálogo ou que é de outra faixa.
-  if (!microaula) return <Redirect href="/microaulas" />
+  if (!microaula) return <IrPara rota="/microaulas" />
   return <Leitura key={microaula.id} microaula={microaula} />
 }
 
