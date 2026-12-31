@@ -32,7 +32,7 @@ If the page says the app wasn’t found, check that the Play Store is using the 
 
 1. **Go through the welcome steps.** Use a nickname, not your child’s name. You can leave it blank.
 2. **Save a copy.** Tap the menu button at the top of the screen, then **Settings** and **Save a copy**. Create a password and keep the file somewhere other than your device. Write the password down: no one can recover it, not even us. Do this again from time to time.
-3. **Turn on the reminder, if you like.** In **Settings**, find **Weekly message** and turn on **Remind me once a week**. Your device asks if Pipali can send notifications. If you say no, everything else works the same.
+3. **Turn on the reminder, if you like.** In **Settings**, find **Weekly message** and turn on **Remind me once a week**. Your device may ask if Pipali can send notifications. If you say no, everything else works the same.
 
 ## Every week
 

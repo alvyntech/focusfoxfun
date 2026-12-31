@@ -74,7 +74,7 @@ When you send it, we receive the message, your email address and the name it sho
 
 Apple or Google knows that you installed the app. Depending on your device settings, they may also show us crash reports.
 
-In Apple’s TestFlight, we also see the number of sessions and crashes, the day you installed the app and the installed version. “Sessions” here means the times the app was opened, not Together sessions. If you are invited by email, or if you send feedback there, we see your email address. On Google Play, a closed test can use a list with the email addresses of the people taking part. Do not send screenshots that show your journal.
+In Apple’s TestFlight, we also see the number of sessions and crashes, the day you installed the app and the installed version. “Sessions” here means the times the app was opened, not Together sessions. If you are invited by email, or if you send feedback there, we see your email address. On Google Play, a closed test can use a list with the email addresses of the people taking part, and Google shares data about the device and app use with us. Do not send screenshots that show your journal.
 
 ## If you write to us
 

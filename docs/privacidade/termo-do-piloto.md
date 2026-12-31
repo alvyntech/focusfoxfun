@@ -30,7 +30,7 @@ Você recebeu um convite para usar um app em teste. Leia com calma e pergunte o 
 
 Também não pedimos nome, foto, documento ou diagnóstico da criança. Se algo assim chegar em uma mensagem, apagamos. Se aparecer em uma conversa, não anotamos.
 
-**O que a loja de teste mostra.** Pelo TestFlight, da Apple, vemos o seu e-mail, se o convite for por e-mail, o número de vezes em que o app foi aberto, as falhas, o dia da instalação e a versão. No Google Play, o teste usa uma lista de e-mails, e podemos ver falhas. Não usamos esses números para saber como você usa o app.
+**O que a loja de teste mostra.** Pelo TestFlight, da Apple, vemos o seu e-mail, se o convite for por e-mail, o número de vezes em que o app foi aberto, as falhas, o dia da instalação e a versão. No Google Play, o teste usa uma lista de e-mails, e o Google compartilha conosco dados do aparelho e do uso do app, inclusive falhas. Não usamos esses números para saber como você usa o app.
 
 ## Sem a cópia, o diário não muda de aparelho
 

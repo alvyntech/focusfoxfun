@@ -32,7 +32,7 @@ Se a página disser que o app não foi encontrado, veja se a Play Store está co
 
 1. **Responda às boas-vindas.** Use um apelido, e não o nome da criança. Dá para deixar em branco.
 2. **Guarde uma cópia.** Toque no botão do menu, no alto da tela, depois em **Ajustes** e em **Guardar uma cópia**. Crie uma senha e salve o arquivo fora do aparelho. Anote a senha: ninguém consegue recuperá-la, nem nós. Repita de vez em quando.
-3. **Ligue o lembrete, se quiser.** Em **Ajustes**, procure **Mensagem da semana** e ligue **Lembrar uma vez por semana**. O aparelho pergunta se o Pipali pode mandar notificações. Se você disser não, o resto funciona igual.
+3. **Ligue o lembrete, se quiser.** Em **Ajustes**, procure **Mensagem da semana** e ligue **Lembrar uma vez por semana**. O aparelho pode perguntar se o Pipali pode mandar notificações. Se você disser não, o resto funciona igual.
 
 ## Toda semana
 
