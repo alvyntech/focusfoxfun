@@ -10,6 +10,7 @@ import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvid
 import { mudarFoco } from '../../../tests/apoio/foco'
 import { ComPerfil } from '../../../tests/apoio/perfil'
 import { escolher } from '../../../tests/apoio/preferencias'
+import { Share } from '../../../tests/apoio/react-native'
 import {
   achar,
   desmontarTudo,
@@ -31,6 +32,12 @@ vi.mock('expo-router', async () => ({
   useRouter: () => app.router,
   useLocalSearchParams: () => app.parametros,
 }))
+const { compartilharPdf, setStringAsync } = vi.hoisted(() => ({
+  compartilharPdf: vi.fn(),
+  setStringAsync: vi.fn(),
+}))
+vi.mock('./pdf', () => ({ compartilharPdf }))
+vi.mock('expo-clipboard', () => ({ setStringAsync }))
 vi.mock('@/data/preferencias/arquivo', () => import('../../../tests/apoio/preferencias'))
 vi.mock('@/features/banco/useRepositorios', () => ({ useRepositorios: () => app.repositorios }))
 
@@ -84,6 +91,7 @@ beforeEach(async () => {
 })
 afterEach(async () => {
   await desmontarTudo()
+  vi.restoreAllMocks()
   vi.useRealTimers()
 })
 
@@ -139,9 +147,11 @@ describe('o conteúdo', () => {
   it('não desenha gráfico nem compara', async () => {
     await criar('2026-03-14', NOTA)
     const tela = await abrir(TelaResumo)
-    const cartao = todos(tela, 'View').filter((no) => textoDe(no).startsWith('O que vai no resumo'))
-    expect(cartao).not.toEqual([])
-    expect(todos(cartao[0]!, 'Svg')).toEqual([])
+    const folha = todos(tela, 'View').filter((no) =>
+      textoDe(no).startsWith('Resumo para a consulta'),
+    )
+    expect(folha).not.toEqual([])
+    expect(todos(folha[0]!, 'Svg')).toEqual([])
     expect(textoDe(tela)).not.toMatch(
       /%|média|a mais|a menos|melhor|pior|esperado|normal|aument|diminu/i,
     )
@@ -188,8 +198,9 @@ describe('o idioma do documento', () => {
     expect(textoDe(tela)).toContain('14 de mar. · 10:15 · Momento bom · Brincadeira')
 
     await tocarEEsperar(tela, 'English (Canada)')
-    const texto = textoDe(tela)
     expect(estaMarcada(opcao(tela, 'English (Canada)'))).toBe(true)
+    await tocar(tela, 'Pressable', 'Ver o texto completo')
+    const texto = textoDe(tela)
     expect(texto).toContain('Appointment summary')
     expect(texto).toContain(`Mar 14 · 10:15\u00a0a.m. · Good moment · Play · ${NOTA}`)
     expect(texto).toContain('Quem pode nos orientar?')
@@ -250,5 +261,76 @@ describe('as perguntas da família', () => {
     expect(todos(tela, 'TextInput')[0]!.props.value).toBe('E agora?')
     await tocarEEsperar(tela, 'Adicionar')
     expect(await guardadas()).toEqual(['E agora?'])
+  })
+})
+
+describe('sair do aparelho', () => {
+  const encher = async () => {
+    for (let i = 0; i < 60; i++) await criar('2026-03-14', `${i}. ${NOTA}`)
+  }
+
+  it('só por ação do adulto, com a página da prévia e um nome sem o apelido', async () => {
+    const compartilharTexto = vi.spyOn(Share, 'share')
+    await criar('2026-03-14', NOTA)
+    const tela = await abrir(TelaResumo)
+    await tocarEEsperar(tela, 'English (Canada)')
+    await tocarEEsperar(tela, 'Ampliar')
+    for (const enviar of [compartilharPdf, setStringAsync, compartilharTexto])
+      expect(enviar).not.toHaveBeenCalled()
+
+    await tocarEEsperar(tela, 'Compartilhar PDF')
+    const [pagina, nome] = compartilharPdf.mock.lastCall!
+    expect(nome).toBe('appointment-summary-2026-03-14.pdf')
+    expect(pagina).toMatchObject({ idioma: 'en-CA', titulo: 'Appointment summary', aviso: null })
+  })
+
+  it('avisa quando a página traz uma seleção, e o texto completo traz tudo', async () => {
+    await encher()
+    const tela = await abrir(TelaResumo)
+    expect(textoDe(tela)).toContain('O resumo traz uma seleção.')
+    expect(textoDe(tela)).toContain('A família tem o texto completo.')
+
+    await tocar(tela, 'Pressable', 'Ver o texto completo')
+    const [dialogo] = todos(tela, 'Modal')
+    const compartilharTexto = vi.spyOn(Share, 'share')
+    await tocarEEsperar(dialogo!, 'Copiar o texto')
+    await tocarEEsperar(dialogo!, 'Compartilhar o texto')
+    const [copiado, opcoes] = setStringAsync.mock.lastCall!
+    expect(opcoes).toEqual({ android: { isSensitive: true }, ios: { localOnly: true } })
+    expect(compartilharTexto).toHaveBeenCalledExactlyOnceWith({ message: copiado })
+    for (let i = 0; i < 60; i++) {
+      expect(copiado).toContain(` ${i}. ${NOTA}`)
+      expect(textoDe(dialogo!)).toContain(` ${i}. ${NOTA}`)
+    }
+    expect(textoDe(dialogo!)).toContain('Texto copiado')
+  })
+
+  it('quando tudo cabe, diz isso', async () => {
+    const tela = await abrir(TelaResumo)
+    expect(textoDe(tela)).toContain('Tudo cabe em uma página.')
+    expect(textoDe(tela)).not.toContain('seleção')
+  })
+
+  it('se falhar, diz e deixa tentar de novo', async () => {
+    compartilharPdf.mockRejectedValueOnce(new Error('sem espaço'))
+    const tela = await abrir(TelaResumo)
+    await tocarEEsperar(tela, 'Compartilhar PDF')
+    expect(textoDe(tela)).toContain('Não foi possível compartilhar o PDF agora.')
+    await tocarEEsperar(tela, 'Compartilhar PDF')
+    expect(textoDe(tela)).not.toContain('Não foi possível compartilhar o PDF agora.')
+
+    setStringAsync.mockRejectedValueOnce(new Error('sem acesso'))
+    await tocar(tela, 'Pressable', 'Ver o texto completo')
+    await tocarEEsperar(tela, 'Copiar o texto')
+    expect(textoDe(tela)).toContain('Não foi possível copiar ou compartilhar agora.')
+    expect(textoDe(tela)).not.toContain('Texto copiado')
+  })
+
+  it('com uma releitura que falhou, não oferece uma página velha', async () => {
+    const tela = await abrir(TelaResumo)
+    vi.spyOn(repositorios.registros, 'listar').mockRejectedValueOnce(new Error('sem leitura'))
+    await voltarAoResumo()
+    expect(textoDe(tela)).toContain('Nada foi apagado.')
+    expect(textoDe(tela)).not.toContain('Compartilhar PDF')
   })
 })

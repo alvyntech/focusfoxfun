@@ -126,3 +126,8 @@ export function Perguntas() {
 ## Resumo
 
 `resumo/useResumo.ts` lê os registros do período, as perguntas e os ajustes, e monta o resumo com `montarResumo()`, de `src/domain/resumo.ts`. O documento está no idioma escolhido para ele, que pode não ser o do app, e o que a família escreveu fica no original. Sessões e brincadeiras não entram ([ADR 0003](../../docs/adr/0003-registrar-sem-interpretar.md)).
+
+A página é uma folha Carta, calculada por `paginarResumo()`, de `src/domain/pagina-do-resumo.ts`. A prévia (`FolhaDaPrevia`) e o PDF (`htmlDaFolha`) desenham as mesmas linhas, sem quebrar de novo. A largura de cada letra é um teto, em `src/domain/linhas.ts`, e por isso o texto não passa da folha com a letra de nenhum aparelho.
+
+- `letras.json` tem as letras da Inter que o PDF usa. Depois de atualizar a fonte, rode `npm run letras`. Árabe, chinês, emoji e outros saem com as fontes do aparelho.
+- `pdf.ts` gera, abre a folha de compartilhamento e apaga o arquivo. No iPhone, assim que ela fecha. No Android, um minuto depois, porque o outro app ainda pode estar lendo. O que sobrar sai quando o app abre. “Apagar tudo” esvazia a pasta temporária inteira e já inclui o PDF.

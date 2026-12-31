@@ -14,6 +14,8 @@ const TEXTOS: TextosDoResumo = {
     registros: 'Entries',
     semRegistros: 'No entries.',
     origem: 'Family notes.',
+    outrosItens: (quantos) => `+ ${quantos}`,
+    selecao: 'A selection.',
   },
   registro: {
     temas: {

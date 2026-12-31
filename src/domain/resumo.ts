@@ -65,6 +65,8 @@ export type TextosDoResumo = {
     registros: string
     semRegistros: string
     origem: string
+    outrosItens: (quantos: number) => string
+    selecao: string
   }
   registro: { temas: Record<TemaDoDiario, string>; detalhes: NomesDosDetalhes }
   perfil: { faixas: Record<FaixaEtaria, string> }
@@ -134,3 +136,16 @@ export function montarResumo(
     origem: documento.origem,
   }
 }
+
+/** Tudo o que o resumo tem, inclusive o que a página deixou de fora, com as notas como foram escritas. */
+export const textoDoResumo = ({ titulo, subtitulo, secoes, origem }: Resumo): string =>
+  [
+    `${titulo}\n${subtitulo}`,
+    ...secoes.map((secao) =>
+      [
+        secao.titulo,
+        ...(secao.itens.length > 0 ? secao.itens.map(({ texto }) => `• ${texto}`) : [secao.vazio]),
+      ].join('\n'),
+    ),
+    origem,
+  ].join('\n\n')

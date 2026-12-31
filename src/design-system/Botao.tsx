@@ -95,6 +95,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: ESPACO.g,
     borderRadius: RAIO.botao,
   },
-  emColuna: { flexDirection: 'column', gap: ESPACO.pp },
+  // Menos espaço dos lados: “Compartilhar” sozinha quase enche um cartão em 320 px.
+  emColuna: { flexDirection: 'column', gap: ESPACO.pp, paddingHorizontal: ESPACO.p },
   rotulo: { flexShrink: 1, textAlign: 'center' },
 })

@@ -10,8 +10,10 @@ export default defineConfig({
       // O React Native de verdade só roda no aparelho.
       'react-native': caminho('./tests/apoio/react-native.ts'),
       '@react-native-community/datetimepicker': caminho('./tests/apoio/datetimepicker.ts'),
+      'expo-clipboard': caminho('./tests/apoio/expo-clipboard.ts'),
       'expo-file-system': caminho('./tests/apoio/expo-file-system.ts'),
       'expo-localization': caminho('./tests/apoio/expo-localization.ts'),
+      'expo-print': caminho('./tests/apoio/expo-print.ts'),
       'expo-sharing': caminho('./tests/apoio/expo-sharing.ts'),
       'expo-sqlite': caminho('./tests/apoio/expo-sqlite.ts'),
       // A mesma interface e o mesmo OpenSSL, sem o módulo nativo.

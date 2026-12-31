@@ -1,13 +1,13 @@
-import { Cartao } from '@/design-system/Cartao'
 import { Texto } from '@/design-system/Texto'
 import { formatarData } from '@/domain/formatar-data'
 import { FalhaAoLer } from '@/features/banco/FalhaAoLer'
 import { useIdioma } from '@/features/idioma/useIdioma'
 import { useTextos } from '@/features/idioma/useTextos'
 import { TelaDeAba } from '@/features/navegacao/TelaDeAba'
+import { IDIOMAS } from '@/locales'
 import { CartaoDasPerguntas } from './CartaoDasPerguntas'
 import { CartaoDoIdiomaDoDocumento } from './CartaoDoIdiomaDoDocumento'
-import { ConteudoDoResumo } from './ConteudoDoResumo'
+import { Previa } from './Previa'
 import { useResumo } from './useResumo'
 
 /** O que a família leva para a consulta: as perguntas dela e o que anotou nos últimos 14 dias. */
@@ -31,15 +31,14 @@ export function TelaResumo() {
               escrever(({ ajustes }) => ajustes.mudar({ idiomaDoDocumento: novo }))
             }
           />
-          <Cartao>
-            <Texto variante="secao" cabecalho>
-              {textos.conteudo}
-            </Texto>
-            <Texto variante="apoio" cor="textoSecundario">
-              {textos.soOQueRegistrou}
-            </Texto>
-            <ConteudoDoResumo resumo={lido.resumo} />
-          </Cartao>
+          {/* Se a releitura falhou, uma prévia velha poderia levar algo que a família já corrigiu. */}
+          {!falhou && (
+            <Previa
+              resumo={lido.resumo}
+              hoje={lido.periodo.ate}
+              documento={IDIOMAS[lido.idioma].documento}
+            />
+          )}
         </>
       )}
     </TelaDeAba>

@@ -9,5 +9,8 @@ export const documento = {
   semRegistros: 'Nenhum registro no período.',
   outrosItens: (quantos: number) =>
     quantos === 1 ? '+ 1 item no texto completo.' : `+ ${quantos} itens no texto completo.`,
+  selecao: 'Esta página traz uma seleção. A família tem o texto completo.',
   origem: 'Anotações da família. Sem avaliação clínica.',
+  /** O nome do arquivo. Sem o apelido, porque fica à vista de quem recebe. */
+  arquivo: 'resumo-para-a-consulta',
 }

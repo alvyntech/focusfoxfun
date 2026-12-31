@@ -8,6 +8,7 @@ import { apagarExportados } from '@/features/exportar/arquivo'
 import { useTemaDaNavegacao } from '@/features/navegacao/useTemaDaNavegacao'
 import { PortaDoPerfil } from '@/features/perfil/PortaDoPerfil'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
+import { apagarPdfs } from '@/features/resumo/pdf'
 
 // Quem chega por um link direto, como pipali://seguranca, também encontra as abas ao voltar.
 export const unstable_settings = { anchor: '(abas)' }
@@ -23,6 +24,8 @@ export default function Layout() {
 
 function App() {
   const reduzirMovimento = useReduzirMovimento()
+  // O app pode ter sido fechado antes de apagar o último.
+  useEffect(apagarPdfs, [])
 
   // Se o app fechou antes da hora, o arquivo legível de uma exportação ainda pode estar aqui.
   useEffect(apagarExportados, [])

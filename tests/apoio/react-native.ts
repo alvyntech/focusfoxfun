@@ -87,6 +87,13 @@ export const Linking = {
   },
 }
 
+/** A folha de compartilhamento do sistema. No teste, troque com vi.spyOn. */
+export const Share = {
+  share: async (_: { message: string }): Promise<{ action: string }> => ({
+    action: 'sharedAction',
+  }),
+}
+
 export const Platform = { OS: 'ios' as 'ios' | 'android' }
 
 const escutasDoModo = new Set<() => void>()
