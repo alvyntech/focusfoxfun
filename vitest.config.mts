@@ -26,6 +26,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
+    // Os que montam o app inteiro passam dos 5 s do padrão quando a máquina está ocupada.
+    testTimeout: 30_000,
     // Para os ícones também usarem o react-native-svg de teste.
     server: { deps: { inline: ['lucide-react-native'] } },
   },

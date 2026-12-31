@@ -1,5 +1,6 @@
 import { act, type ReactElement } from 'react'
 import { createRoot, type TestInstance } from 'test-renderer'
+import { expect } from 'vitest'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
@@ -73,3 +74,15 @@ export const esperarOBanco = () =>
   act(async () => {
     for (let volta = 0; volta < 60; volta++) await new Promise((seguir) => setImmediate(seguir))
   })
+
+/**
+ * Espera o texto aparecer. O prazo é em tempo, e não em voltas: conferir a senha de uma cópia gasta
+ * processador de verdade e demora mais quando outros testes rodam junto.
+ */
+export async function ate(app: TestInstance, texto: string) {
+  const prazo = performance.now() + 10_000
+  while (!textoDe(app).includes(texto) && performance.now() < prazo) {
+    await act(async () => new Promise<void>((seguir) => setTimeout(seguir, 5)))
+  }
+  expect(textoDe(app)).toContain(texto)
+}

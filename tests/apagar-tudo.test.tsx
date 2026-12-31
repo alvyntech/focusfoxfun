@@ -9,7 +9,7 @@ import { criarCopia } from '@/data/copia/copia'
 import { criarRepositorios } from '@/data/repositorios'
 import { nomeDaExportacao } from '@/domain/exportacao'
 import type { sistema as Sistema } from './apoio/react-native'
-import { achar, renderizar, textoDe, tocar, todos } from './apoio/renderizar'
+import { achar, ate, renderizar, textoDe, tocar, todos } from './apoio/renderizar'
 
 // O app inteiro, com a abertura e o apagamento de verdade, sobre um cofre e um disco de mentira. O que
 // está neles sobrevive quando o app reabre. O SQLite é o do Node, sem cifra: aqui importa o que sobra.
@@ -217,13 +217,6 @@ beforeEach(() => {
 })
 
 let sistema: typeof Sistema
-
-async function ate(app: TestInstance, texto: string) {
-  for (let volta = 0; volta < 200 && !textoDe(app).includes(texto); volta++) {
-    await act(async () => new Promise<void>((seguir) => setTimeout(seguir, 5)))
-  }
-  expect(textoDe(app)).toContain(texto)
-}
 
 /** Abre o app do zero, sem nada na memória, sobre o que estiver no aparelho. */
 async function abrirApp(espera: string) {
