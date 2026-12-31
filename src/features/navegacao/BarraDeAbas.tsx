@@ -8,6 +8,7 @@ import { ESPACO, RAIO, TOQUE_MINIMO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
 import { useLetra } from '@/design-system/useLetra'
 import { useTextos } from '@/features/idioma/useTextos'
+import { useTemJuntos } from '@/features/perfil/useTemJuntos'
 import { ABAS } from './abas'
 
 /** Largura de “Microaulas”, a palavra mais longa da barra, com a letra no tamanho normal. */
@@ -19,6 +20,9 @@ type Props = Pick<BottomTabBarProps, 'state' | 'emitter' | 'navigateToTab'>
 export function BarraDeAbas({ state, emitter, navigateToTab }: Props) {
   const cores = useCores()
   const { navegacao } = useTextos()
+  const temJuntos = useTemJuntos()
+  // A rota de Juntos continua existindo. Quem chega a ela por outro caminho encontra `SoComJuntos`.
+  const abas = ABAS.filter(({ nome }) => temJuntos || nome !== 'juntos')
   const { width } = useWindowDimensions()
   const { escala } = useLetra()
   const margens = useSafeAreaInsets()
@@ -27,7 +31,7 @@ export function BarraDeAbas({ state, emitter, navigateToTab }: Props) {
   // Quando a letra cresce, cinco colunas partiriam as palavras. Aí os itens ficam sem ícone e
   // ocupam quantas linhas precisarem.
   const emColunas =
-    (largura - 2 * ESPACO.pp) / ABAS.length >= PALAVRA_MAIS_LONGA * escala + ESPACO.pp
+    (largura - 2 * ESPACO.pp) / abas.length >= PALAVRA_MAIS_LONGA * escala + ESPACO.pp
 
   const tocar = (chave: string, atual: boolean) => {
     const evento = emitter.emit({ type: 'tabPress', target: chave, canPreventDefault: true })
@@ -40,10 +44,10 @@ export function BarraDeAbas({ state, emitter, navigateToTab }: Props) {
       style={[estilos.barra, { backgroundColor: cores.cartao, borderColor: cores.linha }]}
     >
       <View accessibilityRole="tablist" style={[estilos.abas, !emColunas && estilos.emLinhas]}>
-        {state.routes.map(({ key, name }, posicao) => {
-          const aba = ABAS.find(({ rota }) => rota === name)
-          if (!aba) return null
-          const atual = posicao === state.index
+        {abas.map((aba, posicao) => {
+          const naBarra = state.routes.findIndex(({ name }) => name === aba.rota)
+          const { key } = state.routes[naBarra]!
+          const atual = naBarra === state.index
           const rotulo = navegacao.abas[aba.nome]
           const cor = atual ? 'destaque' : 'textoSecundario'
 
@@ -54,7 +58,7 @@ export function BarraDeAbas({ state, emitter, navigateToTab }: Props) {
               {...(Platform.OS === 'ios'
                 ? {
                     accessibilityRole: 'button',
-                    accessibilityLabel: navegacao.abaNoIOS(rotulo, posicao + 1, ABAS.length),
+                    accessibilityLabel: navegacao.abaNoIOS(rotulo, posicao + 1, abas.length),
                   }
                 : { accessibilityRole: 'tab' })}
               accessibilityState={{ selected: atual }}

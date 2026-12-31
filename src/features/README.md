@@ -55,7 +55,9 @@ Quando o diário não abre e tentar de novo não resolve, `TelaBancoIndisponivel
 
 `/juntos` é a preparação, e só dali uma sessão começa. `/sessao` mostra a que está aberta, de onde parou. Sem nenhuma aberta, leva à preparação. A sessão tem moldura própria: nada nela leva a outra parte do app, e o Voltar do Android abre a pausa. No fim, a única saída é o início.
 
-Para tirar uma tela da frente, use `router.dismissTo()`. `replace()` e `Redirect` poriam outras abas por cima das que já estão abertas.
+Abaixo de 2 anos, Juntos não existe. A tela inteira fica dentro de `<SoComJuntos>`, de `perfil/`, que leva ao início por qualquer caminho. Um botão ou cartão que convide para Juntos consulta `useTemJuntos()`, da mesma pasta. Os caminhos estão em `tests/abaixo-de-dois.test.tsx`: um caminho novo entra lá.
+
+Para tirar uma tela da frente, use `router.dismissTo()` ou `<IrPara rota="…" />`, de `navegacao/`. `replace()` e `Redirect` poriam outras abas por cima das que já estão abertas.
 
 ## Preferências
 

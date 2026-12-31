@@ -13,13 +13,13 @@ import { ESPACO } from '@/design-system/tokens'
 import { useLetra } from '@/design-system/useLetra'
 import type { Data } from '@/domain/data'
 import { microaulaDoDia } from '@/domain/microaula-do-dia'
-import { temJuntos } from '@/domain/perfil'
 import { FalhaAoLer } from '@/features/banco/FalhaAoLer'
 import { useLeitura } from '@/features/banco/useLeitura'
 import { useMicroaulas } from '@/features/idioma/useConteudo'
 import { useTextos } from '@/features/idioma/useTextos'
 import { TelaDeAba } from '@/features/navegacao/TelaDeAba'
 import { usePerfil } from '@/features/perfil/usePerfil'
+import { useTemJuntos } from '@/features/perfil/useTemJuntos'
 import { IdeiaDeHoje } from './IdeiaDeHoje'
 import { useHoje } from './useHoje'
 
@@ -46,8 +46,8 @@ export function TelaInicial() {
   const router = useRouter()
   const { grande } = useLetra()
   const { inicio, perfil: textosDoPerfil, sessao: textosDaSessao } = useTextos()
-  const { faixa } = usePerfil().perfil
-  const microaulas = useMicroaulas(faixa)
+  const microaulas = useMicroaulas(usePerfil().perfil.faixa)
+  const comJuntos = useTemJuntos()
   const hoje = useHoje()
   // Em outro dia, é outra leitura: a ideia de ontem some na hora, mesmo que a nova demore ou falhe.
   const ler = useCallback((repositorios: Repositorios) => lerInicio(repositorios, hoje), [hoje])
@@ -64,7 +64,6 @@ export function TelaInicial() {
       hoje,
     ),
   )
-  const comJuntos = temJuntos(faixa)
   const sessao = comJuntos ? dados?.sessao : null
 
   return (
