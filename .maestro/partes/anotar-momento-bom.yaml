@@ -3,7 +3,7 @@ appId: com.alvyntech.pipali
 ---
 - runFlow: { file: tocar.yaml, env: { ALVO: Momento bom } }
 - assertVisible: Anotar no diário
-- runFlow: { file: tocar.yaml, env: { ALVO: Brincadeira } }
+- runFlow: { file: tocar.yaml, env: { ALVO: 'Brincadeira, Contexto' } }
 - scrollUntilVisible:
     element: { id: campo-observacao }
     centerElement: true
