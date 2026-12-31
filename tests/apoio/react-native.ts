@@ -24,6 +24,9 @@ export const StyleSheet = {
   absoluteFill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
 }
 
+type BotaoDoAlerta = { text: string; style?: string; onPress?: () => void }
+type Alerta = { titulo: string; mensagem?: string; botoes: BotaoDoAlerta[] }
+
 export const sistema = {
   modo: 'light' as 'light' | 'dark',
   /** O modo que o app fixou por cima do que o aparelho usa. */
@@ -32,6 +35,24 @@ export const sistema = {
   fontScale: 1,
   reduzirMovimento: false,
   anuncios: [] as string[],
+  /** Tudo o que o app mandou o aparelho abrir: páginas e ligações. */
+  linksAbertos: [] as string[],
+  /** Como um tablet que não liga, ou um aparelho sem navegador. */
+  naoAbreLinks: false,
+  /** As perguntas do sistema, da mais antiga para a mais nova. Responda chamando `onPress`. */
+  alertas: [] as Alerta[],
+}
+
+export const Alert = {
+  alert: (titulo: string, mensagem?: string, botoes: BotaoDoAlerta[] = []) =>
+    void sistema.alertas.push({ titulo, mensagem, botoes }),
+}
+
+export const Linking = {
+  openURL: async (url: string) => {
+    if (sistema.naoAbreLinks) throw new Error('Nenhum app abre este endereço')
+    sistema.linksAbertos.push(url)
+  },
 }
 
 export const Platform = { OS: 'ios' as 'ios' | 'android' }

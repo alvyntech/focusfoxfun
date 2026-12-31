@@ -3,6 +3,7 @@ import { apagar } from './apagar'
 import { banco } from './banco'
 import { boasVindas } from './boasVindas'
 import { comum } from './comum'
+import { copia } from './copia'
 import { diario } from './diario'
 import { documento } from './documento'
 import { exportar } from './exportar'
@@ -24,6 +25,7 @@ export const ptBR = {
   banco,
   boasVindas,
   comum,
+  copia,
   diario,
   documento,
   exportar,

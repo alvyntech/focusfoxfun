@@ -3,7 +3,7 @@ export const inicio = {
   microaula: {
     titulo: 'Microaula do dia',
     descricao: '3 minutos de leitura e uma ideia para experimentar longe da tela.',
-    abrir: 'Ver microaulas',
+    ler: 'Ler a microaula',
   },
   diario: {
     titulo: 'Diário rápido',
@@ -14,6 +14,10 @@ export const inicio = {
     titulo: 'Juntos',
     descricao: 'Três brincadeiras curtas para fazer em dupla, no ritmo de vocês.',
     abrir: 'Ver brincadeiras',
+  },
+  sessaoAberta: {
+    titulo: 'Sessão em andamento',
+    continuar: 'Continuar a sessão',
   },
   ideiaDeHoje: {
     titulo: 'Ideia de hoje',

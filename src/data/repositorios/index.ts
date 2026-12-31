@@ -1,5 +1,6 @@
 import type { Conexao } from '../banco/conexao'
 import { repositorioDeAjustes } from './ajustes'
+import { repositorioDeExportacao } from './exportacao'
 import { repositorioDeMicroaulas } from './microaulas'
 import type { Origem } from './origem'
 import { repositorioDoPerfil } from './perfil'
@@ -19,5 +20,6 @@ export function criarRepositorios(conexao: Conexao, origem: Origem) {
     sessoes: repositorioDeSessoes(conexao, origem),
     microaulas: repositorioDeMicroaulas(conexao, origem),
     uso: repositorioDeUso(conexao),
+    exportacao: repositorioDeExportacao(conexao, origem),
   }
 }

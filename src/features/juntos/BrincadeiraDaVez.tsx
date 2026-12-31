@@ -2,7 +2,7 @@ import CircleStop from 'lucide-react-native/icons/circle-stop'
 import Pause from 'lucide-react-native/icons/pause'
 import { useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { Botao } from '@/design-system/Botao'
@@ -16,10 +16,10 @@ import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
 import { useAnuncioNoIOS } from '@/design-system/useAnuncioNoIOS'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 import { BRINCADEIRAS_POR_SESSAO, type SessaoEmAndamento } from '@/domain/sessao'
 import { useBrincadeiras } from '@/features/idioma/useConteudo'
 import { useTextos } from '@/features/idioma/useTextos'
-import { LETRA_GRANDE } from '@/features/navegacao/TelaDeAba'
 import { usePerfil } from '@/features/perfil/usePerfil'
 import { useVoltarDoAndroid } from './useVoltarDoAndroid'
 
@@ -35,7 +35,7 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
   const cores = useCores()
   const router = useRouter()
   const { sessao, comum } = useTextos()
-  const letraGrande = useWindowDimensions().fontScale >= LETRA_GRANDE
+  const { grande: letraGrande } = useLetra()
   const { daVez, etapas } = aberta
   const { brincadeira: id } = etapas[daVez]!
   // Uma atualização do app ou a troca de faixa pode ter tirado a brincadeira do catálogo.
