@@ -37,8 +37,9 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
   const { sessao, comum } = useTextos()
   const { width } = useWindowDimensions()
   const { grande, escala } = useLetra()
-  // “Brincadeira” se partiria ao lado dos outros botões. Em telas estreitas, isso vem antes da letra grande.
-  const empilhar = grande || width / escala < 250
+  // “Brincadeira” e “Terminamos” se partiriam ao lado dos outros botões. Em telas estreitas, isso vem antes
+  // da letra grande.
+  const empilhar = grande || width / escala < 290
   const { daVez, etapas } = aberta
   const { brincadeira: id } = etapas[daVez]!
   // Uma atualização do app ou a troca de faixa pode ter tirado a brincadeira do catálogo.
