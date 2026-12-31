@@ -1,5 +1,10 @@
 const { getDefaultConfig } = require('expo/metro-config')
 const { sep } = require('node:path')
+const { exigirConteudoLiberado } = require('./scripts/conteudo/trava.ts')
+const { escolherPacote } = require('./src/domain/conteudo.ts')
+
+// Todo bundle passa por aqui: o build do EAS, o do Xcode, o do Gradle, o expo export e o eas update.
+exigirConteudoLiberado(escolherPacote(process.env.PIPALI_PACOTE))
 
 const config = getDefaultConfig(__dirname)
 

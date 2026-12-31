@@ -44,4 +44,4 @@ jobs:
         run: npm run check
 
       - name: Bundle de iOS e Android, sem publicar
-        run: npx expo export --platform ios --platform android
+        run: npm run bundle

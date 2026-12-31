@@ -12,9 +12,9 @@ const BOLHAS = [
   [58, 52, 9],
 ] as const
 
-// Os nomes são os do campo `arte` em docs/prototype/conteudo/. `kite` é o símbolo da marca.
+// Inclui todas as artes do conteúdo (`ARTES`, em src/domain/conteudo.ts). `pipa` é o símbolo da marca.
 const DESENHOS = {
-  sleep: (
+  sono: (
     <>
       <Degrades nomes={['violeta']} />
       <Path d="M35 8C15 27 36 64 65 45A30 30 0 1 1 35 8" fill="url(#violeta)" />
@@ -29,7 +29,7 @@ const DESENHOS = {
       <Brilho x={62} y={33} raio={6} cor="#ffc74e" />
     </>
   ),
-  meal: (
+  refeicao: (
     <>
       <Degrades nomes={['amarelo']} />
       <G transform="rotate(33 48 27)">
@@ -49,7 +49,7 @@ const DESENHOS = {
       />
     </>
   ),
-  potty: (
+  banheiro: (
     <>
       <Degrades nomes={['azul']} />
       <Path d="M13 44h42l5 17H15q-5 0-4-5Z" fill="#2da4c9" />
@@ -64,7 +64,7 @@ const DESENHOS = {
       />
     </>
   ),
-  rain: (
+  chuva: (
     <>
       <Degrades nomes={['nuvem']} />
       <Path
@@ -79,7 +79,7 @@ const DESENHOS = {
       />
     </>
   ),
-  joy: (
+  sol: (
     <>
       <Degrades nomes={['amarelo']} />
       {RAIOS_DO_SOL.map((giro) => (
@@ -98,7 +98,7 @@ const DESENHOS = {
       </G>
     </>
   ),
-  ball: (
+  bola: (
     <>
       <Circle cx={36} cy={36} r={30} fill="#ff7363" />
       <Path d="M9 24Q44 39 55 60Q33 76 9 50ZM15 15Q31-2 51 10L28 35Z" fill="#ffd25e" />
@@ -115,7 +115,7 @@ const DESENHOS = {
       />
     </>
   ),
-  book: (
+  livro: (
     <>
       <Path fill="#6748dc" d="M4 16Q24 14 36 23Q53 14 68 16V60Q51 58 36 67Q23 58 4 60Z" />
       <Path fill="#fff" d="M9 11Q22 8 36 18Q52 7 63 11V54Q51 53 36 62Q24 54 9 54Z" />
@@ -123,7 +123,7 @@ const DESENHOS = {
       <Path d="M47 12v24l5-4 5 2V10Z" fill="#ff9952" />
     </>
   ),
-  blocks: (
+  blocos: (
     <>
       <Degrades nomes={['violeta']} />
       <Rect x={5} y={37} width={29} height={28} rx={5} fill="#ff8a46" />
@@ -133,7 +133,7 @@ const DESENHOS = {
       <Path d="M47 45h12v12H47Z" fill="#9cf2dc" />
     </>
   ),
-  bubbles: (
+  bolhas: (
     <>
       <Degrades nomes={['bolha']} />
       {BOLHAS.map(([x, y, r]) => (
@@ -150,7 +150,7 @@ const DESENHOS = {
       ))}
     </>
   ),
-  bloom: (
+  flor: (
     <>
       <Degrades nomes={['folha']} />
       <Path d="M36 38v29" stroke="#277b70" strokeWidth={4} />
@@ -158,7 +158,7 @@ const DESENHOS = {
       <Flor x={36} y={26} escala={1.61} cor="#ff818b" />
     </>
   ),
-  plant: (
+  planta: (
     <>
       <Degrades nomes={['folha']} />
       <Path d="M35 50V26" stroke="#278e6a" strokeWidth={4} />
@@ -167,7 +167,7 @@ const DESENHOS = {
       <Rect x={11} y={40} width={48} height={9} rx={4} fill="#ffa254" />
     </>
   ),
-  paper: (
+  papel: (
     <>
       <G transform="rotate(-9 34 36)">
         <Rect width={49} height={56} x={9} y={9} rx={7} fill="#8e6cec" />
@@ -184,7 +184,7 @@ const DESENHOS = {
       <Path d="m39 60 1-10 20-22 8 8-20 22Z" fill="#ffba3b" />
     </>
   ),
-  fox: (
+  raposa: (
     <>
       <Degrades nomes={DEGRADES_DA_RAPOSA} />
       <G transform="translate(36 42) scale(.31)">
@@ -192,7 +192,7 @@ const DESENHOS = {
       </G>
     </>
   ),
-  star: (
+  estrela: (
     <>
       <Degrades nomes={['amarelo']} />
       <Path
@@ -208,7 +208,7 @@ const DESENHOS = {
       />
     </>
   ),
-  rhythm: (
+  tambor: (
     <>
       <Ellipse cx={36} cy={55} rx={28} ry={9} fill="#7051ce" />
       <Rect x={8} y={27} width={56} height={28} fill="#a287ff" />
@@ -219,7 +219,7 @@ const DESENHOS = {
       <Circle cx={43} cy={22} r={6} fill="#ff8361" />
     </>
   ),
-  music: (
+  musica: (
     <>
       <Path d="M23 55V19l35-9v38" stroke="#8060df" fill="none" strokeWidth={7} />
       <Path d="M22 25 58 16" stroke="#8060df" strokeWidth={8} />
@@ -228,7 +228,7 @@ const DESENHOS = {
       <Brilho x={10} y={13} raio={9} cor="#ffb524" />
     </>
   ),
-  kite: (
+  pipa: (
     <G transform={`scale(${72 / 1024})`}>
       <G>
         <Path

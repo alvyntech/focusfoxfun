@@ -1,0 +1,173 @@
+{
+  "idioma": "pt-BR",
+  "itens": [
+    {
+      "id": "bolhas",
+      "versao": 1,
+      "arte": "bolhas",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Bolhas no ar",
+      "paraOAdulto": "Toque em uma bolha e faça “ploc”. Espere. Se a criança mostrar interesse, ofereça outra vez. Ela pode só observar.",
+      "convite": "Toquem nas bolhas",
+      "ideiaParaDepois": "Façam bolhas imaginárias com as mãos. Deixem que a criança decida se quer mais.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "uma-torre-a-dois",
+      "versao": 1,
+      "arte": "blocos",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Uma torre a dois",
+      "paraOAdulto": "Coloque o primeiro bloco. Diga “minha vez” e ofereça a próxima à criança. Se ela quiser colocar todos, acompanhe.",
+      "convite": "Toquem para empilhar",
+      "ideiaParaDepois": "Empilhem almofadas no chão e derrubem a torre juntos.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "flor-que-se-abre",
+      "versao": 1,
+      "arte": "flor",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Flor que se abre",
+      "paraOAdulto": "Feche a mão como um botão de flor. Ao tocar, abra os dedos bem devagar. Deixe a criança escolher o ritmo ou só assistir.",
+      "convite": "Abram e fechem a flor",
+      "ideiaParaDepois": "Abram e fechem as mãos como duas flores no jardim.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "bola-vai-e-vem",
+      "versao": 1,
+      "arte": "bola",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Bola vai e vem",
+      "paraOAdulto": "Mostre a bola indo para o outro lado. Espere um gesto antes de oferecer a volta. A criança pode inventar outra direção.",
+      "convite": "Façam a bola rolar",
+      "ideiaParaDepois": "Sentem no chão e rolem uma bola macia de um para o outro.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "cade-a-raposa",
+      "versao": 1,
+      "arte": "raposa",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Cadê a raposa?",
+      "paraOAdulto": "Toque para esconder a raposa e pergunte “cadê?”. Faça uma pausa curta. Se a criança preferir, deixe a raposa à vista.",
+      "convite": "Escondam e revelem a raposa",
+      "ideiaParaDepois": "Esconda o seu rosto nas mãos e reapareça devagar, se a criança quiser.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "nosso-tambor",
+      "versao": 1,
+      "arte": "tambor",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Nosso tambor",
+      "paraOAdulto": "Toque uma vez e espere. Copie o ritmo que a criança fizer. Vocês também podem fazer tudo em silêncio.",
+      "convite": "Toquem o tambor",
+      "ideiaParaDepois": "Inventem uma batida leve com os dedos na mesa ou no colo.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "bola-ou-livro",
+      "versao": 1,
+      "arte": "livro",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Bola ou livro?",
+      "paraOAdulto": "Mostre as duas figuras. Perceba um olhar, som ou gesto e diga o nome do que chamou a atenção. Tudo bem se não houver escolha.",
+      "convite": "Escolham uma figura",
+      "ideiaParaDepois": "Ofereça dois objetos conhecidos. Se a criança escolher, brinquem com ele.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "sol-e-chuva",
+      "versao": 1,
+      "arte": "sol",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Sol e chuva",
+      "paraOAdulto": "Inventem um gesto para o sol e outro para a chuva. Você pode copiar o gesto da criança e esperar para ver o que vem depois.",
+      "convite": "Mudem o tempo",
+      "ideiaParaDepois": "Olhem pela janela. Façam o gesto que combina com o céu de hoje.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "pequeno-jardim",
+      "versao": 1,
+      "arte": "planta",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Pequeno jardim",
+      "paraOAdulto": "A cada toque, mostre com a mão a planta crescendo. Espere para ver se a criança quer fazer a próxima parte.",
+      "convite": "Façam o jardim crescer",
+      "ideiaParaDepois": "Virem sementes bem pequenas e se estiquem até virar árvores.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "voa-pipa",
+      "versao": 1,
+      "arte": "pipa",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Voa, pipa!",
+      "paraOAdulto": "Acompanhe a pipa com a mão. Fale “lá em cima” e “aqui embaixo” enquanto ela se move. Siga as ideias da criança.",
+      "convite": "Façam a pipa voar",
+      "ideiaParaDepois": "Façam de conta que a mão é uma pipa e passeiem pelo céu imaginário.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "um-som-uma-pausa",
+      "versao": 1,
+      "arte": "musica",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Um som, uma pausa",
+      "paraOAdulto": "Cantarole um trechinho conhecido ou faça apenas os gestos. Pare e dê espaço para a criança continuar, mudar ou encerrar.",
+      "convite": "Toquem na nota",
+      "ideiaParaDepois": "Escolham uma música e façam uma pausa no meio de um gesto.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "antes-e-depois",
+      "versao": 1,
+      "arte": "refeicao",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Antes e depois",
+      "paraOAdulto": "Mostre a sequência das duas figuras. Conte uma pequena história, por exemplo, “primeiro o lanche, depois o livro”. Invertam se quiserem.",
+      "convite": "Troquem a ordem",
+      "ideiaParaDepois": "Escolham duas coisas para fazer agora. Contem qual vem primeiro e qual vem depois.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    }
+  ]
+}

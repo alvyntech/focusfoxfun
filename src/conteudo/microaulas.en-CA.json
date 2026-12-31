@@ -1,0 +1,175 @@
+{
+  "idioma": "en-CA",
+  "itens": [
+    {
+      "id": "siga-a-curiosidade",
+      "versao": 1,
+      "arte": "flor",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Follow their curiosity",
+      "passos": [
+        "Watch for a moment. What is your child exploring right now?",
+        "Move close without interrupting. If they spin a wheel, try spinning another one.",
+        "Make a short comment like “it spins!”. Leave space for them to continue in their own way."
+      ],
+      "ideia": "Join in a game my child has chosen.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "de-tempo-para-responder",
+      "versao": 1,
+      "arte": "bolhas",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Give them time",
+      "passos": [
+        "Choose something your child likes doing with you.",
+        "At a natural break, stay nearby in silence. Try not to repeat the question.",
+        "You may notice a gesture, a change of expression or no movement. Go at your child’s pace."
+      ],
+      "ideia": "Leave a pause in a conversation today.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "um-livro-do-jeito-de-voces",
+      "versao": 1,
+      "arte": "livro",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Read it your way",
+      "passos": [
+        "Let your child choose the page, even if it is the last one.",
+        "Comment on a detail that caught their attention without asking them to repeat it.",
+        "Going back to the same page or closing the book can be part of reading together."
+      ],
+      "ideia": "Explore one page together.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "duas-opcoes-de-verdade",
+      "versao": 1,
+      "arte": "bola",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Two real choices",
+      "passos": [
+        "Find two things you can offer right now.",
+        "Show both items and name them. Give your child time without insisting.",
+        "If you notice a choice, offer that object to check. Accept a refusal too."
+      ],
+      "ideia": "Offer two choices at playtime.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "minha-vez-sua-vez",
+      "versao": 1,
+      "arte": "blocos",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Taking turns",
+      "passos": [
+        "Pick a simple action like tapping the table with your fingers.",
+        "Do it once and say “your turn”. Pause.",
+        "If your child invents a different action, try copying it. They might prefer to watch."
+      ],
+      "ideia": "Take turns with a gesture.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "copie-uma-ideia",
+      "versao": 1,
+      "arte": "raposa",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Copy an idea",
+      "passos": [
+        "Notice a sound or movement your child is already making.",
+        "Try something similar beside them without asking for eye contact.",
+        "If they change their movement, you can change too. Stop if they move away."
+      ],
+      "ideia": "Join in a spontaneous movement.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "uma-cancao-com-espaco",
+      "versao": 1,
+      "arte": "musica",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "A song with space",
+      "passos": [
+        "Pick a familiar song or a series of gestures.",
+        "Pause for a moment before a familiar part.",
+        "If your child joins in, follow along. If they prefer listening, continue without pressure."
+      ],
+      "ideia": "Try a pause in a song.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "conte-o-que-aconteceu",
+      "versao": 1,
+      "arte": "sol",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Describe a moment",
+      "passos": [
+        "Pick a small moment, like opening a window.",
+        "Describe what is happening in a few words. “Here comes the sun!”",
+        "Give your child room to show what else they noticed. You can simply watch."
+      ],
+      "ideia": "Describe an everyday moment in a few words.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "pausa-tambem-e-escolha",
+      "versao": 1,
+      "arte": "chuva",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "A break is a choice too",
+      "passos": [
+        "Notice if your child turns away, pushes an object aside or wants to leave.",
+        "Pause the activity and make space. You might say “let’s stop”.",
+        "Let your child suggest what comes next, now or another day."
+      ],
+      "ideia": "Welcome a break without asking for another turn.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "avise-antes-de-mudar",
+      "versao": 1,
+      "arte": "pipa",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Preview a change",
+      "passos": [
+        "Pick a familiar change, like putting a book away before heading out.",
+        "Show what comes next. “Let’s close the book and get our shoes.”",
+        "Give them time to finish. If the plan changes, explain what will happen instead."
+      ],
+      "ideia": "Preview the next part of a routine.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    }
+  ]
+}

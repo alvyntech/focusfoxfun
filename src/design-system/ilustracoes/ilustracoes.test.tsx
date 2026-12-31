@@ -1,23 +1,14 @@
-import { readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
+import { ARTES } from '@/domain/conteudo'
 import { renderizar, todos } from '../../../tests/apoio/renderizar'
 import { Cenario } from './Cenario'
 import { Ceu } from './Ceu'
 import { Figura, FIGURAS } from './Figura'
 import { Livro } from './Livro'
 
-const conteudo = new URL('../../../docs/prototype/conteudo/', import.meta.url)
-
-it('há uma figura para cada `arte` do conteúdo do protótipo', () => {
-  const artes = readdirSync(conteudo).flatMap((arquivo) => {
-    const { itens } = JSON.parse(readFileSync(new URL(arquivo, conteudo), 'utf8')) as {
-      itens: { arte: string }[]
-    }
-    return itens.map(({ arte }) => arte)
-  })
-  expect(artes.length).toBeGreaterThan(0)
-  expect(FIGURAS).toEqual(expect.arrayContaining(artes))
+it('há uma figura para cada `arte` do conteúdo', () => {
+  expect(FIGURAS).toEqual(expect.arrayContaining([...ARTES]))
 })
 
 // Um degradê que falta não dá erro: a parte some no aparelho.

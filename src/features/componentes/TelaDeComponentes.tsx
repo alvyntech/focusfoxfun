@@ -178,7 +178,7 @@ export function TelaDeComponentes() {
             Meça com uma régua: cada lado do quadrado precisa ter pelo menos 2 cm na tela.
           </Texto>
           <View style={[estilos.alvo, { backgroundColor: cores.destaqueSuave }]}>
-            <Figura nome="ball" tamanho={96} />
+            <Figura nome="bola" tamanho={96} />
           </View>
         </Secao>
 

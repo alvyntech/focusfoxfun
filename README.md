@@ -75,7 +75,11 @@ O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o ser
 | `npm run lint` | Roda o ESLint |
 | `npm run format:check` | Confere a formatação. `npm run format` corrige |
 | `npm test` | Roda os testes, sem simulador |
+| `npm run bundle` | Gera o JavaScript dos dois sistemas em `dist/`, com o conteúdo em rascunho |
+| `npm run conteudo -- piloto` | Diz o que falta para o conteúdo sair no pacote do piloto. Vale também para `publico` |
 | `npm run icones` | Refaz os ícones do app a partir de `docs/prototype/marca/` |
+
+Sem os comandos acima, o Metro usa o pacote público e para, porque nenhum texto foi revisado. É de propósito ([ADR 0008](docs/adr/0008-trava-de-conteudo.md)). Se usar `npx expo` direto ou compilar pelo Xcode ou Android Studio, defina `PIPALI_PACOTE=desenvolvimento`.
 
 Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
 
@@ -92,6 +96,7 @@ Cada pull request passa por essas verificações e pelo bundle de iOS e Android 
 | `src/locales/` | Os textos da interface, uma pasta por idioma. Por enquanto, os de privacidade e os da abertura do banco |
 | `plugins/` | O que o app muda nos projetos nativos: backup e lista de recentes |
 | [`src/design-system/`](src/design-system/README.md) | Cores, textos, componentes e ilustrações que todas as telas usam |
+| [`src/conteudo/`](src/conteudo/README.md) | As brincadeiras e microaulas, por idioma, e as revisões de cada uma |
 | `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
 
 ### Identificador provisório
@@ -100,7 +105,7 @@ O nome Pipali ainda depende da [#11](../../issues/11). Até lá, `com.alvyntech.
 
 ## Tecnologia
 
-Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)), com componentes próprios, sem biblioteca de estilo ([ADR 0005](docs/adr/0005-estilos-sem-biblioteca.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). Ainda vai entrar o PDF gerado no aparelho. O conteúdo vai ficar separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
+Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)), com componentes próprios, sem biblioteca de estilo ([ADR 0005](docs/adr/0005-estilos-sem-biblioteca.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). Ainda vai entrar o PDF gerado no aparelho. O conteúdo fica separado do código, em [arquivos por idioma](src/conteudo/README.md), com a versão de cada item. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
 
 ## Documentação
 

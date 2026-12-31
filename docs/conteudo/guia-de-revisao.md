@@ -70,25 +70,25 @@ O item só é aprovado se todas as respostas forem “sim”:
 
 A resposta precisa ser escrita e citar item, idioma e versão. Por exemplo: “Aprovo *Uma torre a dois*, pt-BR, versão X”. Silêncio, “parece bom” ou aprovação com ressalva não contam.
 
-Nos arquivos de conteúdo do protótipo, cada item de cada idioma já traz três campos, todos vazios:
+Nos arquivos de [`src/conteudo/`](../../src/conteudo/README.md), cada item de cada idioma traz `revisoes.profissional` e `revisoes.pessoaAutista`, as duas vazias (`null`). Cada aprovação tem três campos:
 
 | Campo | O que registrar |
 |---|---|
-| `revisao.profissional` | Quem deu a aprovação profissional |
-| `revisao.pessoa_autista` | Quem deu a aprovação como pessoa autista |
-| `revisao.data` | Dia da segunda aprovação, em `AAAA-MM-DD`. As duas datas ficam no dossiê |
+| `por` | O código de quem aprovou. As duas aprovações precisam ser de pessoas diferentes |
+| `data` | O dia da resposta, em `AAAA-MM-DD` |
+| `impressao` | A impressão digital do texto que a pessoa leu, dada por `npm run conteudo:impressao -- <id> <idioma>` |
 
-- **O repositório é público.** Usar um código, como `P1` ou `A1`. O nome só entra se a pessoa pedir ou autorizar por escrito, porque o segundo campo revela que ela é autista.
+- **O repositório é público.** Usar um código, como `P1` ou `A1`. O nome só entra se a pessoa pedir ou autorizar por escrito, porque `pessoaAutista` revela que ela é autista.
 - A ligação entre código e nome, os contatos, o contrato e as respostas originais ficam fora do repositório, com o responsável pelo projeto.
 - Nunca preencher um campo antes da resposta escrita, nem “para o build passar”.
 
-A trava que impede um item sem as duas aprovações de entrar no pacote do piloto ou no público é a [issue #19](https://github.com/alvyntech/pipali/issues/19). Se ela mudar o nome ou o formato dos campos, vale o que estiver lá, e esta seção deve ser atualizada. A trava confere se os campos estão preenchidos, não se a aprovação aconteceu. Isso continua a cargo de quem confere o PR.
+O build do piloto e o público param se um item não tiver as duas aprovações ou se ele mudou depois delas ([ADR 0008](../adr/0008-trava-de-conteudo.md)). A trava confere se a aprovação foi registrada, não se ela aconteceu. Isso continua a cargo de quem confere o PR.
 
 ## Quando a revisão reabre
 
 | O que mudou | O que fazer |
 |---|---|
-| Qualquer texto do item, mesmo uma vírgula | Nova versão naquele idioma, com os três campos vazios e as duas aprovações de novo |
+| Qualquer texto do item, mesmo uma vírgula | Nova versão naquele idioma, com as duas revisões de volta a `null` e as duas aprovações de novo |
 | A faixa etária | O mesmo, em todos os idiomas |
 | O texto de um só idioma | Conferir se o outro ainda propõe a mesma coisa. Se precisar mudar, ele também reabre |
 | O desenho, o som ou o que acontece ao tocar | Mostrar às duas pessoas. Reabre se mudar o que a criança vive na brincadeira |

@@ -1,6 +1,6 @@
 import { Circle, G, Path } from 'react-native-svg'
 
-/** A pipa do cenário, com a rabiola. O símbolo da marca é a figura `kite`. */
+/** A pipa do cenário, com a rabiola. O símbolo da marca é a figura `pipa`. */
 export const Pipa = () => (
   <G transform="translate(240 91) rotate(21)">
     <G>

@@ -18,7 +18,7 @@ Cores, textos, espaços, raios, ilustrações e os componentes que todas as tela
 | `Alternador` | Liga ou desliga na hora |
 | `Dialogo` | Conteúdo por cima da tela. Sobe pela borda no celular e fica no meio em tela larga |
 | `ilustracoes/Cenario`, `Ceu` | As raposas empinando a pipa, e o céu atrás delas |
-| `ilustracoes/Figura` | Os desenhos pequenos, pelo nome do campo `arte` do conteúdo. `kite` é o símbolo da marca |
+| `ilustracoes/Figura` | Os desenhos pequenos, pelo nome do campo `arte` do conteúdo. `pipa` é o símbolo da marca |
 | `ilustracoes/Livro` | O livro aberto das microaulas |
 
 - Os textos chegam prontos, por propriedade.

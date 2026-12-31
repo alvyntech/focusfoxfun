@@ -1,0 +1,173 @@
+{
+  "idioma": "fr-CA",
+  "itens": [
+    {
+      "id": "bolhas",
+      "versao": 1,
+      "arte": "bolhas",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Des bulles dans l’air",
+      "paraOAdulto": "Touchez une bulle et faites « pop ». Attendez. Si votre enfant semble intéressé, recommencez. Regarder suffit aussi.",
+      "convite": "Touchez les bulles",
+      "ideiaParaDepois": "Faites semblant de faire des bulles avec les mains. Laissez votre enfant décider de continuer ou non.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "uma-torre-a-dois",
+      "versao": 1,
+      "arte": "blocos",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Une tour à deux",
+      "paraOAdulto": "Placez un premier bloc. Dites « mon tour » et proposez le suivant à votre enfant. Si votre enfant veut tous les placer, suivez son idée.",
+      "convite": "Touchez pour empiler",
+      "ideiaParaDepois": "Empilez des coussins au sol et faites tomber la tour ensemble.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "flor-que-se-abre",
+      "versao": 1,
+      "arte": "flor",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Une fleur s’ouvre",
+      "paraOAdulto": "Fermez la main comme un bouton de fleur. Ouvrez lentement les doigts en touchant la fleur. Votre enfant peut choisir le rythme ou regarder.",
+      "convite": "Ouvrez et fermez la fleur",
+      "ideiaParaDepois": "Ouvrez et fermez les mains comme deux fleurs dans un jardin.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "bola-vai-e-vem",
+      "versao": 1,
+      "arte": "bola",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "La balle roule",
+      "paraOAdulto": "Faites traverser la balle. Marquez une pause avant de proposer le retour. Votre enfant peut inventer une autre direction.",
+      "convite": "Faites rouler la balle",
+      "ideiaParaDepois": "Assoyez-vous au sol et faites rouler une balle souple entre vous.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "cade-a-raposa",
+      "versao": 1,
+      "arte": "raposa",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Où est le renard?",
+      "paraOAdulto": "Cachez le renard et demandez « où est-il ? ». Attendez un peu. Laissez-le visible si votre enfant préfère.",
+      "convite": "Cachez et retrouvez le renard",
+      "ideiaParaDepois": "Cachez votre visage dans vos mains et réapparaissez doucement si votre enfant en a envie.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "nosso-tambor",
+      "versao": 1,
+      "arte": "tambor",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Notre tambour",
+      "paraOAdulto": "Touchez une fois et attendez. Imitez le rythme de votre enfant. Vous pouvez aussi jouer en silence.",
+      "convite": "Touchez le tambour",
+      "ideiaParaDepois": "Inventez un rythme doux avec les doigts sur la table ou sur vos genoux.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "bola-ou-livro",
+      "versao": 1,
+      "arte": "livro",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Balle ou livre ?",
+      "paraOAdulto": "Montrez les deux images. Observez un regard, un son ou un geste et nommez ce qui attire son attention. Votre enfant peut aussi ne rien choisir.",
+      "convite": "Choisissez une image",
+      "ideiaParaDepois": "Proposez deux objets familiers. Si votre enfant en choisit un, explorez-le ensemble.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "sol-e-chuva",
+      "versao": 1,
+      "arte": "sol",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Soleil et pluie",
+      "paraOAdulto": "Inventez un geste pour le soleil et un autre pour la pluie. Imitez le geste de votre enfant et voyez ce qui suit.",
+      "convite": "Changez le temps",
+      "ideiaParaDepois": "Regardez par la fenêtre. Faites un geste qui évoque le ciel du jour.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "pequeno-jardim",
+      "versao": 1,
+      "arte": "planta",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Un petit jardin",
+      "paraOAdulto": "À chaque toucher, mimez la croissance de la plante avec la main. Faites une pause pour voir si votre enfant veut essayer.",
+      "convite": "Faites pousser le jardin",
+      "ideiaParaDepois": "Faites semblant d’être de petites graines et étirez-vous comme des arbres.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "voa-pipa",
+      "versao": 1,
+      "arte": "pipa",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Vole, cerf-volant !",
+      "paraOAdulto": "Suivez le cerf-volant avec la main. Dites « en haut » et « en bas » au fil du jeu. Suivez les idées de votre enfant.",
+      "convite": "Faites voler le cerf-volant",
+      "ideiaParaDepois": "Faites de votre main un cerf-volant et parcourez un ciel imaginaire.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "um-som-uma-pausa",
+      "versao": 1,
+      "arte": "musica",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Un air et une pause",
+      "paraOAdulto": "Fredonnez un petit air familier ou faites les gestes. Laissez à votre enfant le temps de continuer, de changer ou d’arrêter.",
+      "convite": "Touchez la note",
+      "ideiaParaDepois": "Choisissez une chanson et faites une pause au milieu d’un geste.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "antes-e-depois",
+      "versao": 1,
+      "arte": "refeicao",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "D’abord et ensuite",
+      "paraOAdulto": "Regardez les images dans l’ordre. Inventez une histoire, comme « d’abord la collation, puis le livre ». Vous pouvez les inverser.",
+      "convite": "Inversez les images",
+      "ideiaParaDepois": "Choisissez deux choses à faire maintenant. Nommez ce qui vient en premier et ce qui suit.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    }
+  ]
+}
