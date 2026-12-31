@@ -77,6 +77,7 @@ O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o ser
 | `npm test` | Roda os testes, sem simulador |
 | `npm run bundle` | Gera o JavaScript dos dois sistemas em `dist/`, com o conteúdo em rascunho |
 | `npm run conteudo -- piloto` | Diz o que falta para o conteúdo sair no pacote do piloto. Vale também para `publico` |
+| `npm run conteudo:dossie` | Refaz o [dossiê de revisão](docs/conteudo/dossie.md) a partir do conteúdo |
 | `npm run icones` | Refaz os ícones do app a partir de `docs/prototype/marca/` |
 
 Sem os comandos acima, o Metro usa o pacote público e para, porque nenhum texto foi revisado. É de propósito ([ADR 0008](docs/adr/0008-trava-de-conteudo.md)). Se usar `npx expo` direto ou compilar pelo Xcode ou Android Studio, defina `PIPALI_PACOTE=desenvolvimento`.
@@ -118,7 +119,7 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
 | [Privacidade](docs/privacidade/README.md) | Regras aplicáveis, dúvidas para o advogado e rascunhos da política e do termo do piloto |
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
-| [Guia de revisão](docs/conteudo/guia-de-revisao.md) | Como uma brincadeira ou microaula é revisada e aprovada, com o dossiê-modelo |
+| [Guia de revisão](docs/conteudo/guia-de-revisao.md) | Como uma brincadeira ou microaula é revisada e aprovada, com o dossiê-modelo e o [dossiê de todos os itens](docs/conteudo/dossie.md) |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
 | [Validação](docs/validacao/README.md) | Termo, roteiros e modelo de achados. As conversas ainda não aconteceram |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |

@@ -57,7 +57,7 @@ O item só é aprovado se todas as respostas forem “sim”:
 
 ## Passo a passo
 
-1. **Preparar o dossiê.** Copiar o formato do [modelo](dossie-modelo.md): identificação, texto exato nos dois idiomas lado a lado, como aparece na tela, perguntas pontuais e aprovações em branco. Anotar a versão. O texto fica congelado durante a rodada.
+1. **Preparar o dossiê.** `npm run conteudo:dossie` monta o [dossiê](dossie.md) com todos os itens, no formato do [modelo](dossie-modelo.md): identificação, texto exato nos dois idiomas lado a lado, como aparece na tela, perguntas pontuais e aprovações em branco. Anotar a versão. O texto fica congelado durante a rodada.
 2. **Combinar o trabalho.** Papel, idioma, pagamento, prazo e forma de resposta: por escrito, em chamada ou as duas. Perguntar do que a pessoa precisa para trabalhar bem.
 3. **Enviar o material.** O dossiê, este guia e o [protótipo](../prototype/README.md). Lembrar que não se testa o item com crianças nesta etapa e que não se enviam relatos sobre crianças reais.
 4. **Receber as respostas em separado.** Uma pessoa não vê os comentários da outra antes de responder. Cada comentário é **impede a aprovação** ou **sugestão**.
@@ -88,7 +88,7 @@ O build do piloto e o público param se um item não tiver as duas aprovações 
 
 | O que mudou | O que fazer |
 |---|---|
-| Qualquer texto do item, mesmo uma vírgula | Nova versão naquele idioma, com as duas revisões de volta a `null` e as duas aprovações de novo |
+| Qualquer texto do item, mesmo uma vírgula, inclusive as palavras do quadro | Nova versão naquele idioma, com as duas revisões de volta a `null` e as duas aprovações de novo |
 | A faixa etária | O mesmo, em todos os idiomas |
 | O texto de um só idioma | Conferir se o outro ainda propõe a mesma coisa. Se precisar mudar, ele também reabre |
 | O desenho, o som ou o que acontece ao tocar | Mostrar às duas pessoas. Reabre se mudar o que a criança vive na brincadeira |
