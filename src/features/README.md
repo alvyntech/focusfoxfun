@@ -39,7 +39,7 @@ As boas-vindas não são uma rota, e nelas não há `useRouter`, `useLeitura` ne
 
 **Para trazer uma cópia ([#48](https://github.com/alvyntech/pipali/issues/48)):** o botão entra no primeiro passo de `boas-vindas/TelaBoasVindas.tsx`, depois de “Começar”, no lugar marcado por um comentário. Abra um `Dialogo`. Depois de restaurar, `PortaDoPerfil` precisa ler o perfil de novo, como já faz em “Tentar de novo”, somando 1 a `tentativa`.
 
-`conforto/ControlesDeConforto.tsx` são os controles de som, animações e tema do último passo. Ajustes pode usar os mesmos.
+`conforto/ControlesDeConforto.tsx` são os controles de som, animações, texto maior e tema, no último passo e em Ajustes.
 
 ## Preferências
 

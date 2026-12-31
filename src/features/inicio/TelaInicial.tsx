@@ -10,6 +10,7 @@ import { Cartao } from '@/design-system/Cartao'
 import { Figura } from '@/design-system/ilustracoes/Figura'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
+import { useLetra } from '@/design-system/useLetra'
 import type { Data } from '@/domain/data'
 import { microaulaDoDia } from '@/domain/microaula-do-dia'
 import { temJuntos } from '@/domain/perfil'
@@ -43,6 +44,7 @@ async function lerInicio({ microaulas, sessoes }: Repositorios, hoje: Data) {
  */
 export function TelaInicial() {
   const router = useRouter()
+  const { grande } = useLetra()
   const { inicio, perfil: textosDoPerfil, sessao: textosDaSessao } = useTextos()
   const { faixa } = usePerfil().perfil
   const microaulas = useMicroaulas(faixa)
@@ -69,9 +71,9 @@ export function TelaInicial() {
     <TelaDeAba titulo={inicio.titulo}>
       {doDia && (
         <Cartao>
-          <View style={estilos.doDia}>
+          <View style={[estilos.doDia, grande && estilos.emColuna]}>
             <Figura nome={doDia.arte} />
-            <View style={estilos.titulo}>
+            <View style={!grande && estilos.titulo}>
               <Texto variante="apoio" cor="textoSecundario">
                 {inicio.microaula.titulo}
               </Texto>
@@ -167,5 +169,6 @@ export function TelaInicial() {
 
 const estilos = StyleSheet.create({
   doDia: { flexDirection: 'row', alignItems: 'center', gap: ESPACO.m },
+  emColuna: { flexDirection: 'column', alignItems: 'flex-start' },
   titulo: { flex: 1 },
 })
