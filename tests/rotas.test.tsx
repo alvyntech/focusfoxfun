@@ -18,6 +18,7 @@ import { migrar } from '@/data/banco/migrar'
 import { criarRepositorios } from '@/data/repositorios'
 import { TelaAjustes } from '@/features/ajustes/TelaAjustes'
 import { TelaDiario } from '@/features/diario/TelaDiario'
+import { TelaExportar } from '@/features/exportar/TelaExportar'
 import { TelaInicial } from '@/features/inicio/TelaInicial'
 import { TelaJuntos } from '@/features/juntos/TelaJuntos'
 import { TelaSessao } from '@/features/juntos/TelaSessao'
@@ -97,7 +98,7 @@ it('o app só tem as rotas previstas', () => {
     [
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
-      ...['ajustes', 'microaula/[id]', 'seguranca', 'sessao'],
+      ...['ajustes', 'exportar', 'microaula/[id]', 'seguranca', 'sessao'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -142,6 +143,7 @@ describe('por link', () => {
     ['/resumo', '(abas)/resumo'],
     ['/ajustes', 'ajustes'],
     ['/seguranca', 'seguranca'],
+    ['/exportar', 'exportar'],
     ['/microaula/um-livro-do-jeito-de-voces', 'microaula/[id]'],
     ['/nao-existe', '+not-found'],
   ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
@@ -245,6 +247,7 @@ it('a sessão abre a partir de Juntos', async () => {
 describe.each([
   ['Ajustes', TelaAjustes],
   ['Segurança', TelaSeguranca],
+  ['Exportar tudo', TelaExportar],
   ['Sessão', TelaSessao],
 ])('%s', (titulo, Tela) => {
   it.each([
