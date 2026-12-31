@@ -2,7 +2,7 @@
 
 O banco cifrado, as migrações, os repositórios e as preferências do aparelho. É a única pasta que toca no banco, e o lint barra as outras. Pode usar os tipos de `src/domain/` e não importa de `src/features/` nem de `app/`.
 
-O banco só é aberto por `abrirBanco()`, em `banco/banco.ts`, que confere a cifra e a chave antes e depois aplica as migrações. O que acontece quando algo falta está no [ADR 0007](../../docs/adr/0007-chave-e-abertura-do-banco.md).
+O banco só é aberto por `abrirBanco()`, em `banco/banco.ts`, que confere a cifra e a chave antes e depois aplica as migrações. Antes, ele termina um apagamento que ficou pela metade. O que acontece quando algo falta está no [ADR 0007](../../docs/adr/0007-chave-e-abertura-do-banco.md).
 
 ## Ler e guardar
 
@@ -31,6 +31,13 @@ await registros.criar({ tema: 'sono', dia, hora, detalhes: { como: 'acordou' }, 
 ## As preferências
 
 Em `preferencias/`. O idioma do app, o tema, o movimento e o texto maior ficam em um arquivo sem cifra, na pasta do banco, porque valem antes de o diário abrir. Não guarde ali nada do perfil nem do diário.
+
+## Apagar tudo
+
+Em `apagar/`. `pedirApagamento()`, em `banco/banco.ts`, deixa uma marca ao lado do banco. A próxima `abrirBanco()` apaga tudo, tira a marca e cria um banco vazio, mesmo que o app feche no meio. A ordem e os motivos estão no [ADR 0010](../../docs/adr/0010-apagar-tudo-com-marca.md).
+
+- O que fica na pasta do banco ou na pasta temporária do app já é apagado. Um dado guardado em outro lugar, ou uma notificação agendada, pede um passo novo em `partesDoApagamento`.
+- Um arquivo para compartilhar vai em `Paths.cache`, com a extensão `.pipali` ou `.pdf`, ou com um nome `pipali….json`. É assim que o app sabe avisar se um deles não saiu.
 
 ## A cópia cifrada
 
