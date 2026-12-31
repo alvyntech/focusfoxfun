@@ -55,6 +55,17 @@ Quando o diário não abre e tentar de novo não resolve, `TelaBancoIndisponivel
 
 `/juntos` é a preparação, e só dali uma sessão começa. `/sessao` mostra a que está aberta, de onde parou. Sem nenhuma aberta, leva à preparação. A sessão tem moldura própria: nada nela leva a outra parte do app, e o Voltar do Android abre a pausa. No fim, a única saída é o início.
 
+O que a criança toca está em `juntos/brincadeiras/`. `Brincar.tsx` liga o `id` de cada brincadeira do catálogo a uma de quatro interações:
+
+| Interação | Brincadeiras |
+|---|---|
+| `Mudar`: cada toque mostra a próxima cena | torre, flor, raposa, tambor, sol e chuva, jardim, som e pausa, antes e depois |
+| `Mover`: cada toque leva o desenho ao outro lugar | bola, pipa |
+| `Estourar`: cada bolha estoura e volta | bolhas |
+| `Escolher`: duas figuras, nenhuma certa | bola ou livro |
+
+Todas usam `Alvo`, que garante o tamanho do alvo infantil. A resposta ao toque é a mudança do desenho, e a animação só reforça: com movimento reduzido, nada se perde. O app não toca som, e o tambor e a nota o mostram em desenho. Brincadeira nova no catálogo pede uma entrada em `Brincar.tsx`, e o teste ao lado cobra.
+
 Abaixo de 2 anos, Juntos não existe. A tela inteira fica dentro de `<SoComJuntos>`, de `perfil/`, que leva ao início por qualquer caminho. Um botão ou cartão que convide para Juntos consulta `useTemJuntos()`, da mesma pasta. Os caminhos estão em `tests/abaixo-de-dois.test.tsx`: um caminho novo entra lá.
 
 Para tirar uma tela da frente, use `router.dismissTo()` ou `<IrPara rota="…" />`, de `navegacao/`. `replace()` e `Redirect` poriam outras abas por cima das que já estão abertas.

@@ -2,7 +2,7 @@ import CircleStop from 'lucide-react-native/icons/circle-stop'
 import Pause from 'lucide-react-native/icons/pause'
 import { useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
-import { ScrollView, StyleSheet, View } from 'react-native'
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { Botao } from '@/design-system/Botao'
@@ -10,7 +10,6 @@ import { BotaoDeIcone } from '@/design-system/BotaoDeIcone'
 import { Cartao } from '@/design-system/Cartao'
 import { Dialogo } from '@/design-system/Dialogo'
 import { Ceu } from '@/design-system/ilustracoes/Ceu'
-import { Figura } from '@/design-system/ilustracoes/Figura'
 import { MensagemDeErro } from '@/design-system/MensagemDeErro'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
@@ -21,6 +20,7 @@ import { BRINCADEIRAS_POR_SESSAO, type SessaoEmAndamento } from '@/domain/sessao
 import { useBrincadeiras } from '@/features/idioma/useConteudo'
 import { useTextos } from '@/features/idioma/useTextos'
 import { usePerfil } from '@/features/perfil/usePerfil'
+import { Brincar } from './brincadeiras/Brincar'
 import { useVoltarDoAndroid } from './useVoltarDoAndroid'
 
 type Props = {
@@ -35,7 +35,10 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
   const cores = useCores()
   const router = useRouter()
   const { sessao, comum } = useTextos()
-  const { grande: letraGrande } = useLetra()
+  const { width } = useWindowDimensions()
+  const { grande, escala } = useLetra()
+  // “Brincadeira” se partiria ao lado dos outros botões. Em telas estreitas, isso vem antes da letra grande.
+  const empilhar = grande || width / escala < 250
   const { daVez, etapas } = aberta
   const { brincadeira: id } = etapas[daVez]!
   // Uma atualização do app ou a troca de faixa pode ter tirado a brincadeira do catálogo.
@@ -68,7 +71,7 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
   const marcar = (situacao: 'feita' | 'pulada') => void guardar(() => aoMarcar(daVez, situacao))
 
   const textoDaEtapa = (
-    <View accessibilityLiveRegion="polite" style={!letraGrande && estilos.etapa}>
+    <View accessibilityLiveRegion="polite" style={!empilhar && estilos.etapa}>
       <Texto variante="rotulo">{etapa}</Texto>
     </View>
   )
@@ -87,8 +90,8 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
         collapsable={false}
         style={estilos.tela}
       >
-        <View style={[estilos.topo, letraGrande && estilos.topoComLetraGrande]}>
-          {!letraGrande && textoDaEtapa}
+        <View style={[estilos.topo, empilhar && estilos.topoEmpilhado]}>
+          {!empilhar && textoDaEtapa}
           <BotaoDeIcone rotulo={sessao.pausar} icone={Pause} aoTocar={() => setPausada(true)} />
           <View style={estilos.encerrar}>
             <Botao
@@ -103,7 +106,7 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
 
         {/* Cada brincadeira começa do alto. */}
         <ScrollView key={daVez} contentContainerStyle={estilos.conteudo}>
-          {letraGrande && textoDaEtapa}
+          {empilhar && textoDaEtapa}
           {naoGuardou && (
             <>
               <MensagemDeErro texto={sessao.naoGuardou} />
@@ -114,14 +117,14 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
               />
             </>
           )}
-          <Texto variante="titulo" cabecalho estilo={estilos.convite}>
+          <Texto variante={empilhar ? 'secao' : 'titulo'} cabecalho estilo={estilos.convite}>
             {convite}
           </Texto>
           {brincadeira && (
             <>
               <Ceu>
                 <View style={estilos.quadro}>
-                  <Figura nome={brincadeira.arte} tamanho={140} />
+                  <Brincar brincadeira={brincadeira} />
                 </View>
               </Ceu>
               <Cartao>
@@ -135,14 +138,14 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
               </Cartao>
             </>
           )}
-          {letraGrande && seguir}
+          {empilhar && seguir}
         </ScrollView>
 
         <View style={[estilos.rodape, { borderColor: cores.linha }]}>
           <View style={estilos.metade}>
             <Botao tipo="texto" rotulo={sessao.pular} aoTocar={() => marcar('pulada')} />
           </View>
-          {!letraGrande && <View style={estilos.metade}>{seguir}</View>}
+          {!empilhar && <View style={estilos.metade}>{seguir}</View>}
         </View>
       </View>
 
@@ -167,12 +170,17 @@ const estilos = StyleSheet.create({
     paddingHorizontal: ESPACO.p,
     paddingVertical: ESPACO.pp,
   },
-  topoComLetraGrande: { justifyContent: 'space-between' },
+  topoEmpilhado: { justifyContent: 'space-between' },
   etapa: { flex: 1, paddingLeft: ESPACO.p },
   encerrar: { flexShrink: 1 },
   conteudo: { padding: ESPACO.g, paddingTop: ESPACO.p, gap: ESPACO.g },
   convite: { textAlign: 'center' },
-  quadro: { minHeight: 232, alignItems: 'center', justifyContent: 'center' },
+  quadro: {
+    minHeight: 248,
+    padding: ESPACO.p,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   rodape: {
     flexDirection: 'row',
     alignItems: 'center',
