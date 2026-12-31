@@ -179,6 +179,7 @@ const APLICAR: Record<string, Aplicar> = {
   marginTop: (n, v: number) => n.setMargin(Edge.Top, v),
   borderWidth: (n, v: number) => n.setBorder(Edge.All, v),
   borderTopWidth: (n, v: number) => n.setBorder(Edge.Top, v),
+  borderBottomWidth: (n, v: number) => n.setBorder(Edge.Bottom, v),
   width: (n, v: number) => n.setWidth(v),
   height: (n, v: number) => n.setHeight(v),
   minWidth: (n, v: number) => n.setMinWidth(v),

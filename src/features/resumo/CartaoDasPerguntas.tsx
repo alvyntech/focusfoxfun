@@ -12,6 +12,7 @@ import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
 import { useAnuncioNoIOS } from '@/design-system/useAnuncioNoIOS'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 import type { Pergunta } from '@/domain/pergunta'
 import { DialogoDeApagar } from '@/features/diario/DialogoDeApagar'
 import { useTextos } from '@/features/idioma/useTextos'
@@ -27,6 +28,7 @@ type Props = {
 export function CartaoDasPerguntas({ perguntas, escrever }: Props) {
   const { resumo, comum } = useTextos()
   const cores = useCores()
+  const { grande } = useLetra()
   const textos = resumo.perguntas
   const [aberto, setAberto] = useState<{ acao: 'editar' | 'apagar'; pergunta: Pergunta } | null>(
     null,
@@ -47,18 +49,23 @@ export function CartaoDasPerguntas({ perguntas, escrever }: Props) {
       </Texto>
       <Texto cor="textoSecundario">{perguntas.length > 0 ? textos.ajuda : textos.vazio}</Texto>
       {perguntas.map((pergunta) => (
-        <View key={pergunta.id} style={[estilos.pergunta, { borderColor: cores.linha }]}>
-          <Texto estilo={estilos.texto}>{pergunta.texto}</Texto>
-          <BotaoDeIcone
-            icone={Pencil}
-            rotulo={`${textos.editar}: ${pergunta.texto}`}
-            aoTocar={() => abrir('editar', pergunta)}
-          />
-          <BotaoDeIcone
-            icone={Trash2}
-            rotulo={`${textos.apagar}: ${pergunta.texto}`}
-            aoTocar={() => abrir('apagar', pergunta)}
-          />
+        <View
+          key={pergunta.id}
+          style={[estilos.pergunta, grande && estilos.emColuna, { borderColor: cores.linha }]}
+        >
+          <Texto estilo={!grande && estilos.texto}>{pergunta.texto}</Texto>
+          <View style={estilos.acoes}>
+            <BotaoDeIcone
+              icone={Pencil}
+              rotulo={`${textos.editar}: ${pergunta.texto}`}
+              aoTocar={() => abrir('editar', pergunta)}
+            />
+            <BotaoDeIcone
+              icone={Trash2}
+              rotulo={`${textos.apagar}: ${pergunta.texto}`}
+              aoTocar={() => abrir('apagar', pergunta)}
+            />
+          </View>
         </View>
       ))}
       {apagou && (
@@ -117,5 +124,7 @@ const estilos = StyleSheet.create({
     borderBottomWidth: 1,
     paddingBottom: ESPACO.p,
   },
+  emColuna: { flexDirection: 'column', alignItems: 'flex-start' },
   texto: { flex: 1 },
+  acoes: { flexDirection: 'row' },
 })
