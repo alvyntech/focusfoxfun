@@ -11,6 +11,7 @@
     "icon": "./assets/marca/icone.png",
     "ios": {
       "bundleIdentifier": "com.alvyntech.focusfoxfun",
+      "appleTeamId": "ZLQLS864F4",
       "supportsTablet": true
     },
     "android": {

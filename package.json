@@ -20,7 +20,10 @@
     "conteudo:dossie": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/conteudo/dossie.ts",
     "conteudo:impressao": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/conteudo/impressao.ts",
     "dependencias": "node scripts/dependencias-proibidas.mjs",
-    "check": "npm run dependencias && npm run typecheck && npm run lint && npm run format:check && npm run test"
+    "check": "npm run dependencias && npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "prebuild:ios": "FOCUSFOXFUN_PACOTE=desenvolvimento expo prebuild --platform ios",
+    "build:ios": "FOCUSFOXFUN_PACOTE=desenvolvimento node scripts/testflight.mjs compilar",
+    "testflight:ios": "node scripts/testflight.mjs enviar"
   },
   "engines": {
     "node": "^22.18.0 || ^24.3.0 || >=26.0.0"
