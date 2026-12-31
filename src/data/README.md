@@ -1,3 +1,40 @@
 # Dados
 
-O banco cifrado, as migrações e os repositórios. É a única pasta que toca no banco. Pode usar os tipos de `src/domain/` e não importa de `src/features/` nem de `app/`.
+O banco cifrado, as migrações, os repositórios e as preferências do aparelho. É a única pasta que toca no banco, e o lint barra as outras. Pode usar os tipos de `src/domain/` e não importa de `src/features/` nem de `app/`.
+
+O banco só é aberto por `abrirBanco()`, em `banco/banco.ts`, que confere a cifra e a chave antes e depois aplica as migrações. O que acontece quando algo falta está no [ADR 0007](../../docs/adr/0007-chave-e-abertura-do-banco.md).
+
+## Ler e guardar
+
+As telas usam `useRepositorios()`, de `src/features/banco/useRepositorios.ts`:
+
+```ts
+const { registros } = useRepositorios()
+await registros.criar({ tema: 'sono', dia, hora, detalhes: { como: 'acordou' }, observacao: null })
+```
+
+| Repositório | O que oferece |
+|---|---|
+| `perfil` | `ler` (nulo antes das boas-vindas) e `guardar` |
+| `ajustes` | `ler` e `mudar`: região, idioma do documento e som |
+| `registros` | `listar` com filtro de tema e período, `porId`, `criar`, `editar` e `apagar` |
+| `perguntas` | `listar`, `criar`, `editar` e `apagar` |
+| `sessoes` | `comecar`, `marcar`, `encerrar`, `emAndamento`, `houveHoje` e `listar` |
+| `microaulas` | `marcarLida`, `tentarHoje`, `ideiaDeHoje`, `tirarIdeia` e `leituras` |
+| `uso` | `dias`, para a mensagem semanal do piloto |
+
+- Os dados passam pelas regras de `src/domain/` antes de entrar. O que não pode ser guardado dá `DadosInvalidos`, com o nome do campo e sem o que a família escreveu.
+- Toda escrita passa por `emTransacao()`, em `banco/conexao.ts`. Uma escrita fora dela pode ser desfeita junto com outra.
+- Quem sabe que dia é hoje é o repositório. A tela só informa o dia e a hora de um registro: use `dataDe` e `horaDe`, de `src/domain/data.ts`.
+- Os repositórios aceitam um registro no futuro. Impedir a escolha é da tela.
+
+## As preferências
+
+Em `preferencias/`. O idioma do app, o tema, o movimento e o texto maior ficam em um arquivo sem cifra, na pasta do banco, porque valem antes de o diário abrir. Não guarde ali nada do perfil nem do diário.
+
+## Mudar as tabelas
+
+1. Crie `banco/migracoes/NNNN-<o-que-muda>.ts` com o SQL e acrescente no fim da lista em `index.ts`. Não mude uma migração que já saiu em uma versão do app.
+2. Atualize [o diagrama do banco](../../docs/diagrams/database.md). Um teste compara as colunas.
+
+`npm test` leva um diário fictício da versão 1 até a atual e confere se tudo continua lá. O motivo de não haver um ORM está no [ADR 0006](../../docs/adr/0006-migracoes-em-sql.md).

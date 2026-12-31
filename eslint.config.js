@@ -12,6 +12,9 @@ const pacotesProibidos = (permitidos) => [
   { patterns: [{ regex: `^(?!\\.{1,2}(/|$)|@/domain/${permitidos})`, message: SO_O_DOMINIO }] },
 ]
 
+const SO_OS_DADOS =
+  'Só src/data/ toca no banco e no cofre. Nas telas, use useRepositorios(), de src/features/banco/.'
+
 module.exports = defineConfig([
   globalIgnores([
     '.claude/**',
@@ -26,6 +29,16 @@ module.exports = defineConfig([
   {
     files: ['*.config.js'],
     languageOptions: { globals: { __dirname: 'readonly' } },
+  },
+  {
+    files: ['app/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}'],
+    ignores: ['src/data/**', 'src/domain/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ regex: '^expo-(sqlite|secure-store)(/|$)', message: SO_OS_DADOS }] },
+      ],
+    },
   },
   {
     files: ['src/domain/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],

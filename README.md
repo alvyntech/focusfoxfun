@@ -46,7 +46,7 @@ Para mudar o protótipo, edite `docs/prototype/src/` ou `docs/prototype/conteudo
 
 ## Rodar o app
 
-O app usa um build de desenvolvimento próprio, e não o Expo Go, porque o banco cifrado vai precisar de um módulo nativo que o Expo Go não tem ([ADR 0001](docs/adr/0001-banco-cifrado-fora-do-backup.md)). A compilação é no seu computador, sem conta na Expo.
+O app usa um build de desenvolvimento próprio, e não o Expo Go, porque o banco cifrado precisa de um módulo nativo que o Expo Go não tem ([ADR 0001](docs/adr/0001-banco-cifrado-fora-do-backup.md)). A compilação é no seu computador, sem conta na Expo.
 
 **Antes de começar**
 
@@ -69,7 +69,8 @@ O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o ser
 
 | Comando | O que faz |
 |---|---|
-| `npm run check` | Tipos, lint, formatação e testes. Rode antes de abrir um pull request |
+| `npm run check` | Dependências, tipos, lint, formatação e testes. Rode antes de abrir um pull request |
+| `npm run dependencias` | Barra bibliotecas de anúncios, análise e telemetria, inclusive as que entram por meio de outra |
 | `npm run typecheck` | Confere os tipos |
 | `npm run lint` | Roda o ESLint |
 | `npm run format:check` | Confere a formatação. `npm run format` corrige |
@@ -82,6 +83,8 @@ Sem os comandos acima, o Metro usa o pacote público e para, porque nenhum texto
 
 Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
 
+Cada pull request passa por essas verificações e pelo bundle de iOS e Android no [GitHub Actions](.github/workflows/verificar.yml).
+
 ### Pastas
 
 | Pasta | O que tem |
@@ -89,7 +92,10 @@ Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
 | `app/` | As rotas. Cada arquivo só exporta uma tela |
 | [`src/features/`](src/features/README.md) | Telas, componentes e hooks, uma pasta por funcionalidade |
 | [`src/domain/`](src/domain/README.md) | Regras puras. Não importa React, Expo nem o banco, e o lint barra |
-| [`src/data/`](src/data/README.md) | O banco e os repositórios, a partir da [#17](../../issues/17) |
+| [`src/data/`](src/data/README.md) | O banco, as migrações e os repositórios |
+| `src/locales/` | Os textos da interface, uma pasta por idioma. Por enquanto, os de privacidade e os da abertura do banco |
+| `plugins/` | O que o app muda nos projetos nativos: backup e lista de recentes |
+| [`src/design-system/`](src/design-system/README.md) | Cores, textos, componentes e ilustrações que todas as telas usam |
 | [`src/conteudo/`](src/conteudo/README.md) | As brincadeiras e microaulas, por idioma, e as revisões de cada uma |
 | `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
 
@@ -99,7 +105,7 @@ O nome Pipali ainda depende da [#11](../../issues/11). Até lá, `com.alvyntech.
 
 ## Tecnologia
 
-Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)). Ainda vão entrar o SQLite local cifrado e o PDF gerado no aparelho. O conteúdo fica separado do código, em [arquivos por idioma](src/conteudo/README.md), com a versão de cada item. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
+Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)), com componentes próprios, sem biblioteca de estilo ([ADR 0005](docs/adr/0005-estilos-sem-biblioteca.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). Ainda vai entrar o PDF gerado no aparelho. O conteúdo fica separado do código, em [arquivos por idioma](src/conteudo/README.md), com a versão de cada item. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
 
 ## Documentação
 
@@ -107,10 +113,15 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 |---|---|
 | [PRD](docs/prd-pipali.md) | Público, requisitos, critérios de aceite, limites e validação |
 | [Glossário](docs/GLOSSARY.md) | Os termos do projeto, e os que evitamos |
+| [Banco](docs/diagrams/database.md) | O que o app guarda no aparelho |
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
+| [Privacidade](docs/privacidade/README.md) | Regras aplicáveis, com fonte e data, e dúvidas para o advogado |
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
+| [Guia de revisão](docs/conteudo/guia-de-revisao.md) | Como uma brincadeira ou microaula é revisada e aprovada, com o dossiê-modelo |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
+| [Validação](docs/validacao/README.md) | Termo, roteiros e modelo de achados. As conversas ainda não aconteceram |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
+| [Verificação do nome](docs/marca/verificacao-do-nome.md) | Marcas, lojas, domínios e pronúncia de "Pipali" |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |
 
 ## Privacidade neste repositório
