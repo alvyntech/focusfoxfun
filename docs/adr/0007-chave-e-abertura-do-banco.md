@@ -29,6 +29,8 @@ O [ADR 0001](0001-banco-cifrado-fora-do-backup.md) decidiu cifrar o banco e deix
 | Banco e chave que não combinam, ou arquivo danificado | O mesmo, ou defeito no disco | Explica e não muda nada |
 | O cofre deu erro | Não dá para saber se há chave | Explica, não cria nada e tenta de novo a pedido |
 | Banco legível, sem cifra | Um build antigo gravou sem SQLCipher | Recusa |
+| O banco abre, mas uma migração falha | Falta de espaço, ou um defeito do app | Explica e não altera nada ([ADR 0006](0006-migracoes-em-sql.md)) |
+| Um banco de uma versão mais nova | O app foi trocado por um mais antigo | Explica e não altera nada |
 | Sem SQLCipher | Build errado | Recusa antes de criar a chave e o arquivo |
 
 **A imagem na lista de recentes**

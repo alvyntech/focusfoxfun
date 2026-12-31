@@ -88,8 +88,8 @@ Cada pull request passa por essas verificações e pelo bundle de iOS e Android 
 | `app/` | As rotas. Cada arquivo só exporta uma tela |
 | [`src/features/`](src/features/README.md) | Telas, componentes e hooks, uma pasta por funcionalidade |
 | [`src/domain/`](src/domain/README.md) | Regras puras. Não importa React, Expo nem o banco, e o lint barra |
-| [`src/data/`](src/data/README.md) | O banco e os repositórios, a partir da [#17](../../issues/17) |
-| `src/locales/` | Os textos da interface, uma pasta por idioma. Por enquanto, só o de privacidade |
+| [`src/data/`](src/data/README.md) | O banco, as migrações e os repositórios |
+| `src/locales/` | Os textos da interface, uma pasta por idioma. Por enquanto, os de privacidade e os da abertura do banco |
 | `plugins/` | O que o app muda nos projetos nativos: backup e lista de recentes |
 | [`src/design-system/`](src/design-system/README.md) | Cores, textos, componentes e ilustrações que todas as telas usam |
 | `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
@@ -108,6 +108,7 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 |---|---|
 | [PRD](docs/prd-pipali.md) | Público, requisitos, critérios de aceite, limites e validação |
 | [Glossário](docs/GLOSSARY.md) | Os termos do projeto, e os que evitamos |
+| [Banco](docs/diagrams/database.md) | O que o app guarda no aparelho |
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
 | [Privacidade](docs/privacidade/README.md) | Regras aplicáveis, com fonte e data, e dúvidas para o advogado |
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
