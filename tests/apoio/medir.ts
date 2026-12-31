@@ -195,7 +195,7 @@ const APLICAR: Record<string, Aplicar> = {
 }
 // Não mudam o tamanho nem o lugar de nada.
 const SEM_EFEITO =
-  /^(color|backgroundColor|border\w*(Color|Radius)|overflow|textAlign(Vertical)?|font\w+|lineHeight)$/
+  /^(color|backgroundColor|border\w*(Color|Radius)|overflow|textAlign(Vertical)?|font\w+|lineHeight|transform)$/
 
 function aplicar(node: Node, estilo: Record<string, unknown>) {
   for (const [nome, valor] of Object.entries(estilo)) {

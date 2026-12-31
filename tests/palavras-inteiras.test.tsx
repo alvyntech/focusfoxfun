@@ -7,6 +7,7 @@ import { criarRepositorios } from '@/data/repositorios'
 import { FAIXAS_ETARIAS } from '@/domain/faixa-etaria'
 import { temJuntos } from '@/domain/perfil'
 import { TelaInicial } from '@/features/inicio/TelaInicial'
+import { BrincadeiraDaVez } from '@/features/juntos/BrincadeiraDaVez'
 import { TelaJuntos } from '@/features/juntos/TelaJuntos'
 import { TelaMicroaulas } from '@/features/microaulas/TelaMicroaulas'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
@@ -74,5 +75,43 @@ it.each([
       }
       await desmontarTudo()
     }
+  },
+)
+
+it.each([320, 360, 390])(
+  'na sessão, em %s px de largura, nenhuma palavra se parte com a letra de 1x a 2x',
+  async (largura) => {
+    for (const textoMaior of [false, true])
+      for (const fontScale of [1, 1.15, 1.3, 1.45, 2]) {
+        escolher({ textoMaior })
+        Object.assign(sistema, { largura, fontScale })
+        for (const { id } of listarBrincadeiras('2_a_3', 'pt-BR')) {
+          const etapas = [id, 'b', 'c'].map((brincadeira) => ({
+            brincadeira,
+            situacao: 'a_fazer' as const,
+          }))
+          const tela = await renderizar(
+            <PreferenciasProvider>
+              <ComPerfil>
+                <BrincadeiraDaVez
+                  sessao={{ dia: '2026-03-10', etapas, daVez: 0 }}
+                  aoMarcar={async () => {}}
+                  aoEncerrar={async () => {}}
+                />
+              </ComPerfil>
+            </PreferenciasProvider>,
+          )
+          const caixa = medir(todos(tela, 'SafeAreaView')[0]!, { largura, altura: 640, fontScale })
+          for (const no of todos(tela, 'Text')) {
+            const { esquerda, direita } = caixa(no)
+            for (const palavra of textoDe(no).split(' '))
+              expect(
+                larguraDe(palavra, no, fontScale),
+                `${palavra}, letra ${fontScale}`,
+              ).toBeLessThanOrEqual(direita - esquerda + 0.1)
+          }
+          await desmontarTudo()
+        }
+      }
   },
 )
