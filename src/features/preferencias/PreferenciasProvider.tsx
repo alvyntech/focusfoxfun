@@ -1,4 +1,4 @@
-import { createContext, use, useLayoutEffect, useState, type ReactNode } from 'react'
+import { createContext, use, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Appearance } from 'react-native'
 
 import { guardarPreferencias, lerPreferencias } from '@/data/preferencias/arquivo'
@@ -18,13 +18,16 @@ const MODO = { sistema: 'auto', claro: 'light', escuro: 'dark' } as const
 /** O que vale antes de o banco abrir. Fica em volta do app inteiro. */
 export function PreferenciasProvider({ children }: { children: ReactNode }) {
   const [preferencias, setPreferencias] = useState(lerPreferencias)
+  // Duas mudanças seguidas, antes de a tela se redesenhar, se somam em vez de a última desfazer a outra.
+  const atuais = useRef(preferencias)
   const { tema, movimento } = preferencias
 
   // Muda o modo do app inteiro: as nossas cores, o teclado e as perguntas do sistema.
   useLayoutEffect(() => Appearance.setColorScheme(MODO[tema]), [tema])
 
   function mudarPreferencias(mudanca: Partial<Preferencias>) {
-    const novas = { ...preferencias, ...mudanca }
+    const novas = { ...atuais.current, ...mudanca }
+    atuais.current = novas
     setPreferencias(novas)
     return guardarPreferencias(novas)
   }

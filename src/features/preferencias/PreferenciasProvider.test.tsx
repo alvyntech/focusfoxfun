@@ -51,6 +51,16 @@ it('a mudança vale na hora e fica guardada, sem mexer no resto', async () => {
   })
 })
 
+it('duas mudanças no mesmo toque valem as duas', async () => {
+  const tela = await abrir()
+  await act(async () => {
+    mudar({ tema: 'escuro' })
+    mudar({ movimento: 'reduzido' })
+  })
+  expect(textoDe(tela)).toBe('escuro, parado')
+  expect(disco.guardadas).toMatchObject({ tema: 'escuro', movimento: 'reduzido' })
+})
+
 it('sem espaço para guardar, vale agora e quem chamou fica sabendo', async () => {
   const tela = await abrir()
   disco.cheio = true

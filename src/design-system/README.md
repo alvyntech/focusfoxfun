@@ -6,7 +6,7 @@ Cores, textos, espaços, raios, ilustrações e os componentes que todas as tela
 |---|---|
 | `tokens.ts` | Os valores, nos temas claro e escuro, e os tamanhos mínimos de toque |
 | `useCores.ts` | As cores do tema atual |
-| `useReduzirMovimento.ts` | Diz se o aparelho pede menos movimento. Toda animação consulta |
+| `useReduzirMovimento.ts` | Diz se o aparelho ou o app pede menos movimento. Toda animação consulta |
 | `useAnuncioNoIOS.ts` | Faz o VoiceOver ler uma mensagem que surge na tela |
 | `Texto` | Todo texto. Escolhe a fonte, o peso e a cor |
 | `Icone` | Um ícone do Lucide na cor do tema. Cresce com a letra do sistema |
