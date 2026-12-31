@@ -29,8 +29,10 @@ O perfil `equipe` não espera a revisão do conteúdo. Ele serve para a [#93](ht
 
 ```bash
 npx eas-cli@latest login
-npx eas-cli@latest build --profile equipe --platform ios --auto-submit
+FOCUSFOXFUN_PACOTE=desenvolvimento npx eas-cli@latest build --profile equipe --platform ios --auto-submit
 ```
+
+O EAS lê o Metro nesta máquina sem aplicar o `env` do perfil. Sem `FOCUSFOXFUN_PACOTE` na linha de comando, a trava de conteúdo barra o build antes do envio.
 
 Na primeira vez, o EAS cria o projeto e pede a conta da Apple para gerar a assinatura. Diga não à chave de notificações push. Depois do envio, responda sobre criptografia no App Store Connect e ponha o build em um grupo **interno**.
 

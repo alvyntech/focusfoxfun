@@ -32,7 +32,7 @@
   },
   "submit": {
     "equipe": {
-      "ios": {},
+      "ios": { "ascAppId": "6854765796" },
       "android": { "track": "internal", "releaseStatus": "draft" }
     },
     "piloto": {
