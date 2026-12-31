@@ -98,8 +98,8 @@ it('o app só tem as rotas previstas', () => {
     [
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
-      ...['ajustes', 'exportar', 'guardar-copia', 'microaula/[id]', 'seguranca'],
-      ...['sessao', 'trazer-copia'],
+      ...['ajustes', 'apagar-tudo', 'exportar', 'guardar-copia', 'microaula/[id]'],
+      ...['seguranca', 'sessao', 'trazer-copia'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -144,6 +144,7 @@ describe('por link', () => {
     ['/resumo', '(abas)/resumo'],
     ['/ajustes', 'ajustes'],
     ['/seguranca', 'seguranca'],
+    ['/apagar-tudo', 'apagar-tudo'],
     ['/exportar', 'exportar'],
     ['/microaula/um-livro-do-jeito-de-voces', 'microaula/[id]'],
     ['/guardar-copia', 'guardar-copia'],

@@ -21,21 +21,23 @@ import { escolherArquivo } from './arquivos'
 import { CampoDeSenha } from './CampoDeSenha'
 import { ResumoDosDados } from './ResumoDosDados'
 
+/** O que está no aparelho. Nulo se ainda não há nada, e `nao-abre` se há um diário que o app não lê. */
+type Atual = Resumo | 'nao-abre' | null
+
 type Etapa =
   | { tipo: 'arquivo' }
   | { tipo: 'senha'; arquivo: Uint8Array }
-  | { tipo: 'conferir'; dados: DadosConferidos; atual: Resumo | null }
+  | { tipo: 'conferir'; dados: DadosConferidos; atual: Atual }
 
 type Props = {
-  /** O que está no aparelho. Nulo se ainda não há nada. */
-  lerAtual: () => Promise<Resumo | null>
+  lerAtual: () => Promise<Atual>
   /** Põe a cópia no lugar do que está no aparelho. Se rejeitar, nada mudou. */
   aoTrocar: (dados: DadosConferidos) => Promise<void>
 }
 
 /**
  * Traz uma cópia em três passos: escolher o arquivo, escrever a senha e conferir. O que está neste
- * aparelho só muda no último toque.
+ * aparelho só muda no último toque. Não usa o banco, porque a tela de falha também mostra estes passos.
  */
 export function PassosDaCopia({ lerAtual, aoTrocar }: Props) {
   const { copia: textos, comum } = useTextos()
@@ -89,10 +91,10 @@ export function PassosDaCopia({ lerAtual, aoTrocar }: Props) {
       trocou.current = true
     })
 
-  const confirmarTroca = (dados: DadosConferidos) =>
+  const confirmarTroca = (dados: DadosConferidos, naoAbre: boolean) =>
     Alert.alert(
       trazer.confirmar.titulo,
-      trazer.confirmar.mensagem,
+      naoAbre ? trazer.confirmar.semAbrir : trazer.confirmar.mensagem,
       [
         { text: comum.cancelar, style: 'cancel' },
         {
@@ -163,6 +165,7 @@ export function PassosDaCopia({ lerAtual, aoTrocar }: Props) {
   }
 
   const { dados, atual } = etapa
+  const naoAbre = atual === 'nao-abre'
   return (
     <View style={{ gap: ESPACO.g }}>
       <Cartao>
@@ -181,23 +184,25 @@ export function PassosDaCopia({ lerAtual, aoTrocar }: Props) {
           <Texto variante="secao" cabecalho>
             {trazer.nesteAparelho}
           </Texto>
-          <ResumoDosDados resumo={atual} />
-          <Texto>{trazer.vaiSair}</Texto>
+          {naoAbre ? <Texto>{trazer.naoAbre}</Texto> : <ResumoDosDados resumo={atual} />}
+          <Texto>{naoAbre ? trazer.vaiSairSemAbrir : trazer.vaiSair}</Texto>
         </Cartao>
       )}
-      <Texto variante="apoio" cor="textoSecundario">
-        {trazer.preferencias}
-      </Texto>
+      {!naoAbre && (
+        <Texto variante="apoio" cor="textoSecundario">
+          {trazer.preferencias}
+        </Texto>
+      )}
       {mensagemDeErro}
       <Botao
         tipo={atual ? 'perigo' : 'primario'}
         rotulo={ocupado ? trazer.trocando : atual ? trazer.trocar : trazer.restaurar}
         ocupado={ocupado}
-        aoTocar={() => (atual ? confirmarTroca(dados) : void trocar(dados))}
+        aoTocar={() => (atual ? confirmarTroca(dados, naoAbre) : void trocar(dados))}
       />
       <Botao
         tipo="secundario"
-        rotulo={atual ? trazer.manter : trazer.escolherOutro}
+        rotulo={atual && !naoAbre ? trazer.manter : trazer.escolherOutro}
         desativado={ocupado}
         aoTocar={recomecar}
       />

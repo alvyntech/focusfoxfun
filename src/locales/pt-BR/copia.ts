@@ -65,6 +65,9 @@ export const copia = {
     microaulas: (n: number) => (n === 1 ? '1 microaula lida' : `${n} microaulas lidas`),
     nesteAparelho: 'Neste aparelho',
     vaiSair: 'Isto sai para dar lugar ao que está na cópia. Os dois não se juntam.',
+    naoAbre: 'Um diário que o app não consegue abrir.',
+    vaiSairSemAbrir:
+      'Ele sai para dar lugar à cópia, e o que só estava nele se perde. Saem também os arquivos temporários do app e os ajustes, como o idioma e o tema.',
     preferencias:
       'O idioma do app, o tema, as animações e o tamanho do texto continuam como estão neste aparelho.',
     trocar: 'Trocar pelo que está na cópia',
@@ -75,6 +78,8 @@ export const copia = {
       titulo: 'Trocar tudo pela cópia?',
       mensagem:
         'O que está guardado agora no app vai ser apagado deste aparelho, e não dá para desfazer.',
+      semAbrir:
+        'O diário que não abre vai ser apagado deste aparelho, e não dá para desfazer. Antes, o app tenta abrir mais uma vez.',
       trocar: 'Apagar e trocar',
     },
     restaurada: {

@@ -4,6 +4,7 @@ import Share from 'lucide-react-native/icons/share-2'
 import { Botao } from '@/design-system/Botao'
 import { Cartao } from '@/design-system/Cartao'
 import { Texto } from '@/design-system/Texto'
+import { CartaoDeApagar } from '@/features/apagar/CartaoDeApagar'
 import { CartaoDaCopia } from '@/features/copia/CartaoDaCopia'
 import { CartaoDoIdioma } from '@/features/idioma/CartaoDoIdioma'
 import { useTextos } from '@/features/idioma/useTextos'
@@ -35,6 +36,7 @@ export function TelaAjustes() {
           aoTocar={() => router.navigate('/exportar')}
         />
       </Cartao>
+      <CartaoDeApagar />
     </TelaEmpilhada>
   )
 }

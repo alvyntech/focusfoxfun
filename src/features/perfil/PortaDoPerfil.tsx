@@ -1,9 +1,12 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { Alert } from 'react-native'
 
 import type { Perfil } from '@/domain/perfil'
+import { useRecomecar } from '@/features/banco/PortaDoBanco'
 import { TelaBancoIndisponivel } from '@/features/banco/TelaBancoIndisponivel'
 import { useRepositorios } from '@/features/banco/useRepositorios'
 import { BoasVindasComCopia } from '@/features/copia/BoasVindasComCopia'
+import { useTextos } from '@/features/idioma/useTextos'
 import { ContextoDoPerfil } from './usePerfil'
 import { ContextoDeRecarregar } from './useRecarregarDados'
 
@@ -12,6 +15,8 @@ type Leitura = { tipo: 'lida'; perfil: Perfil | null; tentativa: number } | { ti
 /** Só mostra o app quando há um perfil. Sem nenhum, mostra as boas-vindas, também para quem vem por link. */
 export function PortaDoPerfil({ children }: { children: ReactNode }) {
   const { perfil: guardado, ajustes } = useRepositorios()
+  const recomecar = useRecomecar()
+  const { banco: textos } = useTextos()
   const [leitura, setLeitura] = useState<Leitura | null>(null)
   const [tentativa, setTentativa] = useState(0)
   const [tentando, setTentando] = useState(false)
@@ -38,6 +43,18 @@ export function PortaDoPerfil({ children }: { children: ReactNode }) {
 
   const recarregar = () => setTentativa((anterior) => anterior + 1)
 
+  /** O arquivo abriu, mas o perfil não pode ser lido. Pode ter sido passageiro. */
+  async function aindaNaoAbre(): Promise<boolean> {
+    try {
+      await guardado.ler()
+    } catch {
+      return true
+    }
+    recarregar()
+    Alert.alert(textos.voltouAAbrir.titulo, textos.voltouAAbrir.mensagem)
+    return false
+  }
+
   if (leitura === null) return null
 
   // Uma falha não é “sem perfil”: as boas-vindas escreveriam por cima do que a família já escolheu.
@@ -50,6 +67,7 @@ export function PortaDoPerfil({ children }: { children: ReactNode }) {
           setTentando(true)
           recarregar()
         }}
+        aoRecomecar={(copia) => recomecar(copia, aindaNaoAbre)}
       />
     )
   }

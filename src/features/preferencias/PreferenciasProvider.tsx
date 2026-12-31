@@ -10,6 +10,8 @@ type Valor = {
   preferencias: Preferencias
   /** Vale na hora. Devolve `false` se não deu para guardar para a próxima abertura. */
   mudarPreferencias: (mudanca: Partial<Preferencias>) => boolean
+  /** Volta ao que está no aparelho. Depois de apagar tudo, é o padrão. */
+  relerPreferencias: () => void
 }
 
 const Contexto = createContext<Valor | null>(null)
@@ -33,8 +35,13 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
     return guardarPreferencias(novas)
   }
 
+  function relerPreferencias() {
+    atuais.current = lerPreferencias()
+    setPreferencias(atuais.current)
+  }
+
   return (
-    <Contexto value={{ preferencias, mudarPreferencias }}>
+    <Contexto value={{ preferencias, mudarPreferencias, relerPreferencias }}>
       <SemMovimento value={movimento === 'reduzido'}>
         <TextoMaior value={textoMaior}>{children}</TextoMaior>
       </SemMovimento>

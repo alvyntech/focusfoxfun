@@ -55,6 +55,9 @@ export const copia: Textos['copia'] = {
     microaulas: (n) => (n === 1 ? '1 mini lesson read' : `${n} mini lessons read`),
     nesteAparelho: 'On this device',
     vaiSair: 'This is removed to make room for what is in the copy. The two are not combined.',
+    naoAbre: 'A journal the app cannot open.',
+    vaiSairSemAbrir:
+      'It is removed to make room for the copy, and anything that was only in it is lost. The app’s temporary files and settings such as language and theme are removed too.',
     preferencias:
       'The app language, theme, animations and text size stay as they are on this device.',
     trocar: 'Replace with the copy',
@@ -65,6 +68,8 @@ export const copia: Textos['copia'] = {
       titulo: 'Replace everything with the copy?',
       mensagem:
         'What is saved in the app now will be deleted from this device. This cannot be undone.',
+      semAbrir:
+        'The journal that won’t open will be deleted from this device. This cannot be undone. The app will try to open it once more first.',
       trocar: 'Delete and replace',
     },
     restaurada: {
