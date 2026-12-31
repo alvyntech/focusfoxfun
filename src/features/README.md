@@ -15,7 +15,7 @@ Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova 
 | Endereço | Tela |
 |---|---|
 | `/`, `/juntos`, `/microaulas`, `/diario`, `/resumo` | As abas, em `app/(abas)/`. Usam a moldura `TelaDeAba`, que traz o menu |
-| `/ajustes`, `/seguranca`, `/exportar` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
+| `/ajustes`, `/seguranca`, `/exportar`, `/guardar-copia`, `/trazer-copia` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
 | `/microaula/[id]` | A leitura de uma microaula. Abre por cima das abas, e um id fora do catálogo leva à lista |
 | `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
 
@@ -37,9 +37,13 @@ const { perfil, guardarPerfil } = usePerfil() // perfil: { apelido, faixa }
 
 As boas-vindas não são uma rota, e nelas não há `useRouter`, `useLeitura` nem `usePerfil`.
 
-**Para trazer uma cópia ([#48](https://github.com/alvyntech/pipali/issues/48)):** o botão entra no primeiro passo de `boas-vindas/TelaBoasVindas.tsx`, depois de “Começar”, no lugar marcado por um comentário. Abra um `Dialogo`. Depois de restaurar, `PortaDoPerfil` precisa ler o perfil de novo, como já faz em “Tentar de novo”, somando 1 a `tentativa`.
-
 `conforto/ControlesDeConforto.tsx` são os controles de som, animações, texto maior e tema, no último passo e em Ajustes.
+
+## Cópia cifrada
+
+Em `copia/`. As boas-vindas e Ajustes levam a ela, e `CartaoDaCopia` é a entrada em Ajustes. `PassosDaCopia` traz uma cópia em três passos: arquivo, senha e conferência. O que está no aparelho só muda no último toque.
+
+Depois de trocar tudo o que está no banco, chame `useRecarregarDados()`, de `perfil/useRecarregarDados.ts`. Ele lê o perfil de novo e refaz as telas abertas. Uma cópia não traz o idioma, o tema nem o movimento: o motivo está no [ADR 0009](../../docs/adr/0009-formato-da-copia-cifrada.md).
 
 ## Preferências
 

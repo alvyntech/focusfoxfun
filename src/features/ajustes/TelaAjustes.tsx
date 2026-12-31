@@ -4,6 +4,7 @@ import Share from 'lucide-react-native/icons/share-2'
 import { Botao } from '@/design-system/Botao'
 import { Cartao } from '@/design-system/Cartao'
 import { Texto } from '@/design-system/Texto'
+import { CartaoDaCopia } from '@/features/copia/CartaoDaCopia'
 import { CartaoDoIdioma } from '@/features/idioma/CartaoDoIdioma'
 import { useTextos } from '@/features/idioma/useTextos'
 import { TelaEmpilhada } from '@/features/navegacao/TelaEmpilhada'
@@ -19,6 +20,7 @@ export function TelaAjustes() {
       <CartaoDoPerfil />
       <CartaoDoIdioma />
       <CartaoDoConforto />
+      <CartaoDaCopia />
       <Cartao>
         <Texto variante="secao" cabecalho>
           {privacidade.titulo}

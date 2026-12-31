@@ -33,6 +33,14 @@ await registros.criar({ tema: 'sono', dia, hora, detalhes: { como: 'acordou' }, 
 
 Em `preferencias/`. O idioma do app, o tema, o movimento e o texto maior ficam em um arquivo sem cifra, na pasta do banco, porque valem antes de o diário abrir. Não guarde ali nada do perfil nem do diário.
 
+## A cópia cifrada
+
+Em `copia/`. `criarCopia()` lê todas as tabelas e devolve o arquivo `.pipali`. `abrirCopia()` confere a cópia em um banco na memória, e só `trocarDados()` muda o que está guardado. O formato e os motivos estão no [ADR 0009](../../docs/adr/0009-formato-da-copia-cifrada.md).
+
+- Uma tabela nova entra na cópia sozinha. Uma regra que o SQLite não confere, como uma data válida, entra em `conferirRegras()`, em `dados.ts`.
+- Uma cópia antiga passa pelas migrações e depois pelas regras de hoje. Tirar um código ou diminuir um limite em `src/domain/` faria o app recusar cópias que as famílias já guardaram.
+- Não mude nem gere de novo a cópia fixa de `formato.test.ts`.
+
 ## Mudar as tabelas
 
 1. Crie `banco/migracoes/NNNN-<o-que-muda>.ts` com o SQL e acrescente no fim da lista em `index.ts`. Não mude uma migração que já saiu em uma versão do app.
