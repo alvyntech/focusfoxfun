@@ -7,6 +7,7 @@ import { PortaDoBanco } from '@/features/banco/PortaDoBanco'
 import { apagarExportados } from '@/features/exportar/arquivo'
 import { useTemaDaNavegacao } from '@/features/navegacao/useTemaDaNavegacao'
 import { PortaDoPerfil } from '@/features/perfil/PortaDoPerfil'
+import { EscutaDoLembrete } from '@/features/piloto/pecas'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 import { apagarPdfs } from '@/features/resumo/pdf'
 
@@ -42,6 +43,7 @@ function App() {
               animation: reduzirMovimento ? 'none' : undefined,
             }}
           />
+          <EscutaDoLembrete />
         </PortaDoPerfil>
       </PortaDoBanco>
     </ThemeProvider>

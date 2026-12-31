@@ -17,6 +17,7 @@ import {
   desmontarTudo,
   esperarOBanco,
   estaMarcada,
+  nomeDe,
   renderizar,
   textoDe,
   tocar,
@@ -168,6 +169,20 @@ describe('as boas-vindas', () => {
     expect(estaMarcada(achar(app, 'Pressable', 'Animações'))).toBe(false)
     await tocarE(app, boasVindas.conforto.abrir)
     expect((await repositorios.ajustes.ler()).som).toBe(true)
+  })
+
+  it('abaixo de 2 anos não oferecem som, nem guardam o que foi ligado antes de trocar a faixa', async () => {
+    const app = await abrir()
+    await tocarE(app, boasVindas.inicio.comecar)
+    await tocarE(app, textos.faixas['2_a_3'])
+    await tocarE(app, comum.continuar)
+    await tocarE(app, 'Som')
+    await tocarE(app, 'Voltar')
+    await tocarE(app, textos.faixas.abaixo_de_2)
+    await tocarE(app, comum.continuar)
+    expect(todos(app, 'Pressable').map(nomeDe)).not.toContain('Som')
+    await tocarE(app, boasVindas.conforto.abrir)
+    expect((await repositorios.ajustes.ler()).som).toBe(false)
   })
 
   it('se o aparelho já reduz o movimento, dizem por que não dá para ligar', async () => {

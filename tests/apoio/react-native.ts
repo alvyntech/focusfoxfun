@@ -1,13 +1,26 @@
 // Troca o React Native nos testes de componentes (veja vitest.config.mts). Cada peça vira um elemento
 // com o mesmo nome e as mesmas props, o bastante para conferir estilos, papéis e toques sem simulador.
 // Não mede layout: a palavra final é do aparelho. Acrescente aqui a peça que uma tela nova usar.
-import { createElement, Fragment, useState, useSyncExternalStore, type ReactNode } from 'react'
+import {
+  createElement,
+  Fragment,
+  useImperativeHandle,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+  type Ref,
+} from 'react'
 
 import { peca, type Props } from './peca'
 
 export const View = peca('View')
 export const Text = peca('Text')
-export const TextInput = peca('TextInput')
+/** O `focus()` de verdade abre o teclado e leva o leitor de tela. Aqui, só anota o campo. */
+export const TextInput = ({ ref, ...props }: Props & { ref?: Ref<{ focus: () => void }> }) => {
+  const nome = props.accessibilityLabel as string | undefined
+  useImperativeHandle(ref, () => ({ focus: () => void (sistema.campoComFoco = nome) }), [nome])
+  return createElement('TextInput', props)
+}
 export const Pressable = peca('Pressable')
 export const KeyboardAvoidingView = peca('KeyboardAvoidingView')
 export const ScrollView = ({ contentContainerStyle, children, ...props }: Props) =>
@@ -65,6 +78,8 @@ export const sistema = {
   fontScale: 1,
   reduzirMovimento: false,
   anuncios: [] as string[],
+  /** O nome do último campo que recebeu o foco por código. */
+  campoComFoco: undefined as string | undefined,
   /** Quantas animações começaram. */
   animacoes: 0,
   /** Tudo o que o app mandou o aparelho abrir: páginas e ligações. */

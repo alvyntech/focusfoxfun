@@ -15,6 +15,7 @@ As telas usam `listarBrincadeiras(faixa, idioma)` e `listarMicroaulas(faixa, idi
 | `arte` | O desenho, da lista em `src/domain/conteudo.ts` |
 | `faixas` | `abaixo_de_2`, `2_a_3` e `4_a_5`. Brincadeiras não aceitam a primeira |
 | `titulo`, `paraOAdulto`, `convite`, `ideiaParaDepois` | Textos da brincadeira |
+| `palavrasDoQuadro` | As palavras que a brincadeira mostra ou o leitor de tela diz a cada toque, na ordem das cenas. O mesmo número em todos os idiomas |
 | `titulo`, `passos`, `ideia` | Textos da microaula, sempre com três passos |
 | `revisoes` | `profissional` e `pessoaAutista`: `null` ou uma aprovação |
 
@@ -22,7 +23,11 @@ O protótipo não dizia a faixa das microaulas. Elas estão nas três, como no P
 
 A ordem dos itens, as faixas e as artes são iguais nos três idiomas. Um campo que não está na tabela é recusado, porque ficaria fora da revisão.
 
-Uma brincadeira nova pede também uma interação, em `src/features/juntos/brincadeiras/Brincar.tsx`. As palavras dentro do quadro, como “Tum” e “Uma pausa”, ficam em `sessao.brincar`, em `src/locales/`, e **não** entram na impressão digital: mostre-as à parte a quem revisa.
+Uma brincadeira nova pede também uma interação, em `src/features/juntos/brincadeiras/Brincar.tsx`. As palavras do quadro vêm de `palavrasDoQuadro` e entram na impressão digital: mudar uma reabre a revisão. O desenho e o movimento não entram, e uma mudança neles precisa ser mostrada a quem revisou.
+
+## Revisar
+
+`npm run conteudo:dossie` refaz o [dossiê](../../docs/conteudo/dossie.md) com todos os itens em pt-BR e en-CA lado a lado. Um teste acusa um dossiê velho. As notas de cada item ficam em `scripts/conteudo/notas-da-revisao.ts`.
 
 ## Aprovar
 
@@ -50,11 +55,11 @@ Apague o item dos três idiomas. O texto continua no histórico do Git. Os pacot
 
 `npm run conteudo -- piloto` lista o que falta, sem gerar nada. O build faz a mesma conferência e para se algo faltar ([ADR 0008](../../docs/adr/0008-trava-de-conteudo.md)).
 
-| Perfil no `eas.json` | Pacote |
+| Perfil no `eas.json`, e nome do pacote | O que aceita |
 |---|---|
 | `desenvolvimento` | Aceita rascunho |
 | `piloto` | Só itens revisados |
-| `production` | Só itens revisados. É o perfil que o EAS usa quando nenhum é pedido |
+| `publico` | Só itens revisados |
 
 ## Artes do protótipo
 

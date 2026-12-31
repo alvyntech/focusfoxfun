@@ -1,17 +1,15 @@
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { IDIOMAS_LIBERADOS } from '@/domain/conteudo'
+import { pedidas, retiradasDoRelease } from './apoio/permissoes'
+import { copiarProjeto, raiz } from './apoio/projeto'
 
 // Gera os projetos nativos como o build faz, em uma cópia, e lê o resultado. É aqui que aparece um
 // app.json sem SQLCipher ou uma atualização do Expo que mude o código em que os plugins se encaixam.
 // Não compila nada: se o código gerado funciona, quem diz é o aparelho.
-const raiz = fileURLToPath(new URL('..', import.meta.url))
-const NAO_COPIAR = ['.git', '.claude', '.expo', 'node_modules', 'android', 'ios', 'dist']
 let projeto: string
 let compiladosDoCodigo: Record<'android' | 'ios', string[]>
 const ler = (caminho: string) => readFileSync(join(projeto, caminho), 'utf8')
@@ -29,12 +27,7 @@ const doCodigo = (plataforma: string): string[] =>
   ).configuration.buildFromSource
 
 beforeAll(() => {
-  projeto = mkdtempSync(join(tmpdir(), 'pipali-nativo-'))
-  for (const item of readdirSync(raiz)) {
-    if (NAO_COPIAR.includes(item)) continue
-    cpSync(join(raiz, item), join(projeto, item), { recursive: true })
-  }
-  symlinkSync(join(raiz, 'node_modules'), join(projeto, 'node_modules'))
+  projeto = copiarProjeto()
   execFileSync(
     process.execPath,
     [join(raiz, 'node_modules/expo/bin/cli'), 'prebuild', '--no-install'],
@@ -92,6 +85,38 @@ describe('backup do sistema', () => {
   })
 })
 
+describe('permissões do Android', () => {
+  // As que ficam em cada pacote estão em pacotes.test.ts.
+  it('o release tira a biometria, que vem de uma biblioteca baixada pelo Gradle', () => {
+    expect(retiradasDoRelease(projeto)).toEqual(
+      expect.arrayContaining([
+        'android.permission.USE_BIOMETRIC',
+        'android.permission.USE_FINGERPRINT',
+      ]),
+    )
+  })
+
+  it('tira o que o tocador de som traz pelo Gradle', () => {
+    expect(retiradasDoRelease(projeto)).toEqual(
+      expect.arrayContaining([
+        'android.permission.ACCESS_NETWORK_STATE',
+        'android.permission.WAKE_LOCK',
+      ]),
+    )
+  })
+
+  it('o build de desenvolvimento continua com internet, para falar com o Metro', () => {
+    expect(pedidas(ler('android/app/src/main/AndroidManifest.xml'))).toContain(
+      'android.permission.INTERNET',
+    )
+    for (const tipo of ['main', 'debug', 'debugOptimized']) {
+      expect(ler(`android/app/src/${tipo}/AndroidManifest.xml`)).not.toMatch(
+        /<uses-permission[^>]*node="remove"/,
+      )
+    }
+  })
+})
+
 describe('imagem na lista de recentes', () => {
   it('no Android, o sistema não guarda a imagem, e a captura só é barrada até o 12', () => {
     const [, criacao] = /fun onCreate\(.*?\{\n(.*?)\n  \}\n/s.exec(
@@ -119,6 +144,12 @@ describe('imagem na lista de recentes', () => {
 
 it('não pede Face ID, que o app não usa', () => {
   expect(ler('ios/Pipali/Info.plist')).not.toContain('NSFaceIDUsageDescription')
+})
+
+it('o som não pede microfone nem toca em segundo plano', () => {
+  const manifesto = ler('android/app/src/main/AndroidManifest.xml')
+  expect(manifesto).not.toMatch(/RECORD_AUDIO|FOREGROUND_SERVICE|expo\.modules\.audio/)
+  expect(ler('ios/Pipali/Info.plist')).not.toMatch(/NSMicrophoneUsageDescription|UIBackgroundModes/)
 })
 
 // Sem isto, o iPhone mostraria a folha de compartilhar e o teclado em inglês para quem usa português.

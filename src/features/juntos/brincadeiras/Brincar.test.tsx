@@ -6,7 +6,6 @@ import { listarBrincadeiras } from '@/conteudo'
 import { ALVO_INFANTIL, ESPACO } from '@/design-system/tokens'
 import type { SessaoEmAndamento } from '@/domain/sessao'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
-import { IDIOMAS } from '@/locales'
 import { contraste } from '../../../../tests/apoio/contraste'
 import { ancestrais, fundoDe } from '../../../../tests/apoio/fundo'
 import { ComPerfil } from '../../../../tests/apoio/perfil'
@@ -37,7 +36,7 @@ beforeEach(() => {
 })
 
 const CATALOGO = listarBrincadeiras('2_a_3', 'pt-BR')
-const { sessao } = IDIOMAS['pt-BR']
+const palavrasDe = (id: string) => CATALOGO.find((item) => item.id === id)!.palavrasDoQuadro
 
 function abrir(id: string) {
   const aberta: SessaoEmAndamento = {
@@ -88,6 +87,26 @@ describe.each(CATALOGO.map((item) => [item.titulo, item] as const))('%s', (_titu
       const texto = textoDe(await abrir(item.id))
       for (const parte of [convite, paraOAdulto, titulo]) expect(texto).toContain(parte)
     }
+  })
+
+  // A revisão cobre as palavras do catálogo. Uma escrita só na tela ficaria sem ninguém ler.
+  it.each(['pt-BR', 'en-CA'] as const)('usa todas as palavras do quadro em %s', async (idioma) => {
+    escolher({ idioma })
+    const { convite, palavrasDoQuadro } = listarBrincadeiras('2_a_3', idioma).find(
+      ({ id }) => id === item.id,
+    )!
+    const tela = await abrir(item.id)
+    const ditas = new Set<string>()
+    for (let vez = 0; vez < 6; vez++) {
+      for (const alvo of alvos(tela)) {
+        const nome = alvo.props.accessibilityLabel as string
+        const estado = alvo.props.accessibilityValue as { text: string } | undefined
+        if (nome !== convite) ditas.add(nome.replace(/ \d$/, ''))
+        if (estado) ditas.add(estado.text)
+      }
+      await apertar(alvos(tela)[0]!)
+    }
+    expect([...ditas].sort()).toEqual([...palavrasDoQuadro].sort())
   })
 
   it('responde a todo toque com movimento reduzido, sem animar nada', async () => {
@@ -142,18 +161,18 @@ it('dois alvos cabem lado a lado em uma tela de 320', async () => {
 
 it('nas bolhas, cada uma estoura sozinha e volta com outro toque', async () => {
   const tela = await abrir('bolhas')
-  const { bolha } = sessao.brincar
+  const [bolha, inteira, estourada] = palavrasDe('bolhas')
   const estados = () =>
     alvos(tela).map(({ props }) => (props.accessibilityValue as { text: string }).text)
-  await tocar(tela, 'Pressable', bolha.nome(2))
-  expect(estados()).toEqual([bolha.inteira, bolha.estourada, bolha.inteira])
-  await tocar(tela, 'Pressable', bolha.nome(2))
-  expect(estados()).toEqual([bolha.inteira, bolha.inteira, bolha.inteira])
+  await tocar(tela, 'Pressable', `${bolha} 2`)
+  expect(estados()).toEqual([inteira, estourada, inteira])
+  await tocar(tela, 'Pressable', `${bolha} 2`)
+  expect(estados()).toEqual([inteira, inteira, inteira])
 })
 
 it('em Bola ou livro, dá para mudar de ideia, e só uma fica escolhida', async () => {
   const tela = await abrir('bola-ou-livro')
-  const { bola, livro } = sessao.brincar.figuras
+  const [bola, livro] = palavrasDe('bola-ou-livro') as [string, string]
   const escolhida = (nome: string) => achar(tela, 'Pressable', nome).props.accessibilityState
   for (const [toque, outra] of [
     [bola, livro],
@@ -167,7 +186,7 @@ it('em Bola ou livro, dá para mudar de ideia, e só uma fica escolhida', async 
 
 it('no tambor, depois do primeiro toque, todo toque é uma batida', async () => {
   const tela = await abrir('nosso-tambor')
-  const { silencio, umaMao, outraMao } = sessao.brincar.tambor
+  const [silencio, umaMao, outraMao] = palavrasDe('nosso-tambor')
   const ouvidos: string[] = []
   for (let vez = 0; vez < 5; vez++) {
     ouvidos.push((alvos(tela)[0]!.props.accessibilityValue as { text: string }).text)

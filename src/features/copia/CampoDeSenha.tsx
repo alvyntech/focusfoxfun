@@ -1,6 +1,9 @@
+import type { ComponentProps } from 'react'
+
 import { Campo } from '@/design-system/Campo'
 
 type Props = {
+  ref?: ComponentProps<typeof Campo>['ref']
   rotulo: string
   valor: string
   aoMudar: (valor: string) => void

@@ -122,6 +122,7 @@ export function FormularioDoRegistro({ titulo, inicial, aoGuardar, children }: P
         ))}
         <Campo
           rotulo={textos.observacao}
+          testID="campo-observacao"
           valor={observacao ?? ''}
           aoMudar={(texto) => mudar({ observacao: texto })}
           exemplo={textos.exemploDaObservacao}

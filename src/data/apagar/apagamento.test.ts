@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { pedirApagamento, terminarApagamento, type PartesDoApagamento } from './apagamento'
 
-const TUDO = { chave: true, banco: true, temporarios: true }
+const TUDO = { chave: true, banco: true, temporarios: true, lembrete: true }
 type Passo = keyof PartesDoApagamento
 
 /** Um aparelho de mentira, em que cada passo pode falhar ou ser o último antes de o app fechar. */
@@ -39,6 +39,7 @@ class Aparelho {
       this.guardado.banco = false
     }),
     apagarTemporarios: this.passo('apagarTemporarios', () => (this.guardado.temporarios = false)),
+    cancelarLembrete: this.passo('cancelarLembrete', () => (this.guardado.lembrete = false)),
   }
 
   /** O app abre de novo: a memória se foi, e o que está no aparelho continua. */
@@ -59,12 +60,13 @@ class Aparelho {
   }
 }
 
-const VAZIO = { chave: false, banco: false, temporarios: false }
+const VAZIO = { chave: false, banco: false, temporarios: false, lembrete: false }
 const PASSOS = [
   'fecharBanco',
   'apagarChave',
   'apagarBanco',
   'apagarTemporarios',
+  'cancelarLembrete',
   'desmarcar',
 ] as const
 
@@ -121,7 +123,7 @@ describe.each(PASSOS)('no passo %s', (passo) => {
     await pedirApagamento(aparelho.partes)
     expect(await terminarApagamento(aparelho.partes)).toBe('sobrou')
     expect(aparelho.marca).toBe(true)
-    expect(aparelho.feitos).toContain('apagarTemporarios')
+    expect(aparelho.feitos).toContain('cancelarLembrete')
 
     aparelho.falham.clear()
     expect(await terminarApagamento(aparelho.partes)).toBe('apagou')

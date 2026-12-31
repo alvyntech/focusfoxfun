@@ -93,7 +93,7 @@ const Ondas = ({ aparecem, viradas }: { aparecem: boolean; viradas?: boolean }) 
   </Svg>
 )
 
-/** O som em desenho: o app não toca nada, e quem faz o barulho são vocês. */
+/** O som em desenho. Está sempre aqui, porque o de verdade só toca se o adulto ligar. */
 export const Som = ({ figura, ondas }: PropsDoSom) => (
   <View style={estilos.linha}>
     <Ondas viradas aparecem={ondas === 'esquerda' || ondas === 'duas'} />

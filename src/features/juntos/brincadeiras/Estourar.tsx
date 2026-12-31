@@ -5,7 +5,8 @@ import { Bolha } from './desenhos'
 import { LadoALado } from './LadoALado'
 
 type Props = {
-  nome: (numero: number) => string
+  /** Ganha o número de cada uma. */
+  nome: string
   inteira: string
   estourada: string
 }
@@ -23,7 +24,7 @@ export function Estourar({ nome, inteira, estourada }: Props) {
         return (
           <Alvo
             key={bolha}
-            nome={nome(bolha)}
+            nome={`${nome} ${bolha}`}
             estado={estourou ? estourada : inteira}
             aoTocar={() =>
               setEstouradas((atuais) =>

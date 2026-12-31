@@ -10,6 +10,8 @@ export const resumo = {
     editar: 'Editar pergunta',
     apagar: 'Apagar pergunta',
     confirmar: 'Apagar esta pergunta?',
+    adicionada: 'Pergunta adicionada.',
+    atualizada: 'Pergunta atualizada.',
     apagada: 'Pergunta apagada.',
     vazio: 'Nenhuma pergunta ainda.',
   },

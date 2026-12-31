@@ -11,6 +11,7 @@ export const ajustes: Textos['ajustes'] = {
   conforto: {
     titulo: 'Sensory settings',
     som: 'Sound',
+    ajudaDoSom: 'Only for the drum and the note, in Together. Follows your device’s silent mode.',
     animacoes: 'Animations',
     reduzidoNoAparelho: 'Your device is set to reduce motion.',
     textoMaior: 'Larger text',
