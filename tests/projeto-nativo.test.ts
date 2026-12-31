@@ -1,25 +1,15 @@
 import { execFileSync } from 'node:child_process'
-import {
-  cpSync,
-  existsSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  symlinkSync,
-} from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { IDIOMAS_LIBERADOS } from '@/domain/conteudo'
+import { pedidas, retiradasDoRelease } from './apoio/permissoes'
+import { copiarProjeto, raiz } from './apoio/projeto'
 
 // Gera os projetos nativos como o build faz, em uma cópia, e lê o resultado. É aqui que aparece um
 // app.json sem SQLCipher ou uma atualização do Expo que mude o código em que os plugins se encaixam.
 // Não compila nada: se o código gerado funciona, quem diz é o aparelho.
-const raiz = fileURLToPath(new URL('..', import.meta.url))
-const NAO_COPIAR = ['.git', '.claude', '.expo', 'node_modules', 'android', 'ios', 'dist']
 let projeto: string
 let compiladosDoCodigo: Record<'android' | 'ios', string[]>
 const ler = (caminho: string) => readFileSync(join(projeto, caminho), 'utf8')
@@ -37,12 +27,7 @@ const doCodigo = (plataforma: string): string[] =>
   ).configuration.buildFromSource
 
 beforeAll(() => {
-  projeto = mkdtempSync(join(tmpdir(), 'pipali-nativo-'))
-  for (const item of readdirSync(raiz)) {
-    if (NAO_COPIAR.includes(item)) continue
-    cpSync(join(raiz, item), join(projeto, item), { recursive: true })
-  }
-  symlinkSync(join(raiz, 'node_modules'), join(projeto, 'node_modules'))
+  projeto = copiarProjeto()
   execFileSync(
     process.execPath,
     [join(raiz, 'node_modules/expo/bin/cli'), 'prebuild', '--no-install'],
@@ -101,43 +86,9 @@ describe('backup do sistema', () => {
 })
 
 describe('permissões do Android', () => {
-  const PEDIDO = /<uses-permission\b[^>]*android:name="([^"]+)"[^>]*>/g
-  const pedidas = (manifesto: string) => [...manifesto.matchAll(PEDIDO)].map(([, nome]) => nome!)
-  const principal = () => ler('android/app/src/main/AndroidManifest.xml')
-
-  /** As que o Gradle tira do release, venham do app ou de uma biblioteca. */
-  const retiradas = () =>
-    [...ler('android/app/src/release/AndroidManifest.xml').matchAll(PEDIDO)]
-      .filter(([pedido]) => pedido.includes('tools:node="remove"'))
-      .map(([, nome]) => nome!)
-
-  /** As das bibliotecas com código em node_modules. As que o Gradle baixa prontas não aparecem aqui. */
-  function dasBibliotecas() {
-    const { packages } = JSON.parse(ler('package-lock.json')) as { packages: object }
-    return Object.keys(packages)
-      .filter((pacote) => pacote.startsWith('node_modules/'))
-      .flatMap((pacote) =>
-        ['main', 'release'].map((tipo) =>
-          join(raiz, pacote, 'android/src', tipo, 'AndroidManifest.xml'),
-        ),
-      )
-      .filter(existsSync)
-      .flatMap((manifesto) => pedidas(readFileSync(manifesto, 'utf8')))
-  }
-
-  // Se falhar depois de instalar algo, decida se o app usa a permissão. Se não usa, ela entra em
-  // plugins/permissoes-do-android.js. Se usa, entra na lista daqui, com o motivo na documentação.
-  it('nenhuma chega ao release sem decisão', () => {
-    const daBiblioteca = dasBibliotecas()
-    expect(daBiblioteca).toContain('android.permission.INTERNET')
-    const ficam = [...pedidas(principal()), ...daBiblioteca].filter(
-      (nome) => !retiradas().includes(nome),
-    )
-    expect(ficam).toEqual([])
-  })
-
-  it('tira a biometria, que vem de uma biblioteca baixada pelo Gradle', () => {
-    expect(retiradas()).toEqual(
+  // As que ficam em cada pacote estão em pacotes.test.ts.
+  it('o release tira a biometria, que vem de uma biblioteca baixada pelo Gradle', () => {
+    expect(retiradasDoRelease(projeto)).toEqual(
       expect.arrayContaining([
         'android.permission.USE_BIOMETRIC',
         'android.permission.USE_FINGERPRINT',
@@ -146,9 +97,13 @@ describe('permissões do Android', () => {
   })
 
   it('o build de desenvolvimento continua com internet, para falar com o Metro', () => {
-    expect(pedidas(principal())).toContain('android.permission.INTERNET')
+    expect(pedidas(ler('android/app/src/main/AndroidManifest.xml'))).toContain(
+      'android.permission.INTERNET',
+    )
     for (const tipo of ['main', 'debug', 'debugOptimized']) {
-      expect(ler(`android/app/src/${tipo}/AndroidManifest.xml`)).not.toContain('node="remove"')
+      expect(ler(`android/app/src/${tipo}/AndroidManifest.xml`)).not.toMatch(
+        /<uses-permission[^>]*node="remove"/,
+      )
     }
   })
 })

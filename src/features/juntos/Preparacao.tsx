@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router'
 import Play from 'lucide-react-native/icons/play'
 import Shuffle from 'lucide-react-native/icons/shuffle'
 import { useRef, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { AccessibilityInfo, StyleSheet, View } from 'react-native'
 
 import { Botao } from '@/design-system/Botao'
 import { Cartao } from '@/design-system/Cartao'
@@ -44,6 +44,14 @@ export function Preparacao({ houveHoje }: Props) {
   const escolher = (novas: string[]) => {
     setIds(novas)
     setSemVaga(null)
+  }
+
+  function trocarTodas() {
+    const novas = outraCombinacao(idsDoCatalogo, ids)
+    escolher(novas)
+    // A contagem continua em três, e sem isto o leitor de tela não diria que algo mudou.
+    const titulos = novas.flatMap((id) => catalogo.find((item) => item.id === id)?.titulo ?? [])
+    AccessibilityInfo.announceForAccessibilityWithOptions(titulos.join('. '), { queue: true })
   }
 
   const tocarEm = (id: string) => {
@@ -96,12 +104,7 @@ export function Preparacao({ houveHoje }: Props) {
           desativado={!completas}
           aoTocar={() => void comecar()}
         />
-        <Botao
-          tipo="texto"
-          rotulo={juntos.outraCombinacao}
-          icone={Shuffle}
-          aoTocar={() => escolher(outraCombinacao(idsDoCatalogo, ids))}
-        />
+        <Botao tipo="texto" rotulo={juntos.outraCombinacao} icone={Shuffle} aoTocar={trocarTodas} />
       </Cartao>
 
       <Texto variante="secao" cabecalho>

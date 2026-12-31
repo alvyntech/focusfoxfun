@@ -7,17 +7,25 @@
     "desenvolvimento": {
       "developmentClient": true,
       "distribution": "internal",
+      "environment": "development",
       "env": { "PIPALI_PACOTE": "desenvolvimento" }
     },
     "piloto": {
       "distribution": "store",
       "autoIncrement": true,
+      "environment": "preview",
       "env": { "PIPALI_PACOTE": "piloto" }
     },
-    "production": {
+    "publico": {
       "distribution": "store",
       "autoIncrement": true,
+      "environment": "production",
       "env": { "PIPALI_PACOTE": "publico" }
+    }
+  },
+  "submit": {
+    "piloto": {
+      "android": { "track": "internal", "releaseStatus": "draft" }
     }
   }
 }

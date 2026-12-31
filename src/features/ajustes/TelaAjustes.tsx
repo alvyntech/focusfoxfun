@@ -10,6 +10,7 @@ import { CartaoDoIdioma } from '@/features/idioma/CartaoDoIdioma'
 import { useTextos } from '@/features/idioma/useTextos'
 import { TelaEmpilhada } from '@/features/navegacao/TelaEmpilhada'
 import { CartaoDoPerfil } from '@/features/perfil/CartaoDoPerfil'
+import { CartaoDoLembrete } from '@/features/piloto/pecas'
 import { CartaoDoConforto } from './CartaoDoConforto'
 
 export function TelaAjustes() {
@@ -21,6 +22,7 @@ export function TelaAjustes() {
       <CartaoDoPerfil />
       <CartaoDoIdioma />
       <CartaoDoConforto />
+      <CartaoDoLembrete />
       <CartaoDaCopia />
       <Cartao>
         <Texto variante="secao" cabecalho>

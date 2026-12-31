@@ -1,0 +1,22 @@
+# Abre o app como novo e passa pelas boas-vindas, em português. FAIXA é o nome da faixa etária.
+appId: com.alvyntech.pipali
+---
+- launchApp:
+    clearState: true
+    # A chave do banco fica nas Chaves do iPhone, que sobrevivem ao clearState.
+    clearKeychain: true
+# Em qualquer aparelho que não esteja em português, o app abre em inglês.
+- extendedWaitUntil:
+    visible: Passo 1 de 3|Step 1 of 3
+    timeout: 60000
+- runFlow: { file: tocar.yaml, env: { ALVO: 'Português \(Brasil\)' } }
+- scrollUntilVisible:
+    element: Começar
+    direction: UP
+- tapOn: Começar
+- assertVisible: Passo 2 de 3
+- runFlow: { file: tocar.yaml, env: { ALVO: '${FAIXA}' } }
+- runFlow: { file: tocar.yaml, env: { ALVO: Continuar } }
+- assertVisible: Passo 3 de 3
+- runFlow: { file: tocar.yaml, env: { ALVO: Abrir o app } }
+- assertVisible: Olá, família!

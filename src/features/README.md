@@ -19,6 +19,7 @@ Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova 
 | `/novo-registro?tema=sono` | Um registro novo no diário. Sem um tema válido, a tela pergunta qual |
 | `/registro/[id]` | Editar ou apagar um registro |
 | `/microaula/[id]` | A leitura de uma microaula. Abre por cima das abas, e um id fora do catálogo leva à lista |
+| `/mensagem-da-semana?ate=2027-01-16` | A mensagem semanal. Só existe no pacote do piloto |
 | `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
 
 As duas molduras rolam e abrem espaço para o teclado, por meio de `RolagemComTeclado`. Um campo pode ficar direto na tela. Uma lista longa vai em `lista`, na `TelaDeAba`, com as propriedades de `ROLAGEM`: dentro da rolagem comum, todos os itens ficariam montados.
@@ -87,6 +88,12 @@ Os telefones, as páginas e as datas ficam em [`src/domain/contatos.ts`](../doma
 `/exportar` gera um JSON com tudo, no idioma do app, e abre a folha de compartilhamento. O arquivo pode ser lido por qualquer pessoa e não serve para restaurar. Ele tem `versao`: suba `VERSAO_DA_EXPORTACAO` quando a forma mudar.
 
 `apagarExportados()`, de `exportar/arquivo.ts`, tira o arquivo temporário. Roda depois de compartilhar, antes do próximo e quando o app abre.
+
+## Só no piloto
+
+Em `piloto/`. O que termina em `.piloto.ts` ou `.piloto.tsx` só entra no pacote do piloto. O resto do app importa `piloto/pecas`, que no pacote do piloto vira `pecas.piloto.tsx` e nos outros não mostra nada. Importar um arquivo `.piloto` de outro lugar quebra o build público, de propósito. Os textos ficam em `src/locales/piloto/`.
+
+`npm start` usa o pacote de desenvolvimento e não mostra o lembrete. Quem o cobre são os testes, e o aviso de verdade só aparece em um build do piloto ([ADR 0002](../../docs/adr/0002-notificacao-local-sem-fcm.md)).
 
 ## Ler e guardar no banco
 

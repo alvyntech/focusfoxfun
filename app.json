@@ -30,6 +30,7 @@
       "./plugins/banco-fora-do-backup",
       "./plugins/cobrir-nos-recentes",
       "./plugins/permissoes-do-android",
+      "./plugins/lembrete-do-piloto",
       "react-native-quick-crypto",
       [
         "expo-font",

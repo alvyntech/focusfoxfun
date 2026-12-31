@@ -51,6 +51,7 @@ export function CampoDaPergunta({
     <>
       <Campo
         rotulo={rotulo}
+        testID="campo-pergunta"
         valor={texto}
         aoMudar={setTexto}
         exemplo={resumo.perguntas.exemplo}
