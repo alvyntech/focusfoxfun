@@ -17,4 +17,15 @@ export const inicio: Textos['inicio'] = {
     descricao: 'Three short activities to share, at your own pace.',
     abrir: 'View activities',
   },
+  ideiaDeHoje: {
+    titulo: 'Today’s idea',
+    fizemos: 'We tried it',
+    tirar: 'Remove for today',
+    saiu: 'The idea is off your home screen.',
+  },
+  resumo: {
+    titulo: 'For your next appointment',
+    descricao: 'The past 14 days of entries and your family’s questions.',
+    abrir: 'View summary',
+  },
 }
