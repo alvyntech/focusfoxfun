@@ -18,6 +18,8 @@ Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova 
 | `/ajustes`, `/seguranca` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
 | `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
 
+As duas molduras rolam e abrem espaço para o teclado, por meio de `RolagemComTeclado`. Um campo pode ficar direto na tela.
+
 Em outra aba, o Voltar do Android leva ao Início antes de sair do app. Um endereço que não existe abre o Início.
 
 O início abre com a microaula (tela B). É o desempate do PRD, e [a decisão](../../docs/validacao/decisao-tela-inicial.md) será revista quando houver testes com famílias.
@@ -36,11 +38,19 @@ const lerPerguntas = ({ perguntas }: Repositorios) => perguntas.listar()
 export function Perguntas() {
   const { dados, falhou, reler, escrever } = useLeitura(lerPerguntas)
 
+  async function adicionar() {
+    try {
+      await escrever(({ perguntas }) => perguntas.criar(texto))
+    } catch {
+      setNaoGuardou(true)
+    }
+  }
+
   return (
     <>
       {falhou && <FalhaAoLer aoTentarDeNovo={() => void reler()} />}
       {dados?.map(/* … */)}
-      <Botao rotulo={perguntas.adicionar} aoTocar={() => void escrever((r) => r.perguntas.criar(texto))} />
+      <Botao rotulo={resumo.perguntas.adicionar} aoTocar={() => void adicionar()} />
     </>
   )
 }
