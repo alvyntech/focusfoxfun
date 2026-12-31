@@ -11,7 +11,7 @@ A variável `PIPALI_PACOTE` escolhe o pacote:
 
 **Sem a variável, vale `publico`.** `NODE_ENV` não entra na conta. Quem desenvolve pede o rascunho de forma explícita, pelos comandos do `package.json`.
 
-Cada aprovação guarda o SHA-256 do que foi aprovado: textos, versão, idioma, faixas e arte. Se algo mudar, a impressão digital deixa de bater e o item volta a ser rascunho, sem depender de alguém lembrar.
+Cada aprovação guarda o SHA-256 do que foi aprovado: textos, inclusive as palavras dentro do quadro de cada brincadeira, versão, idioma, faixas e arte. Se algo mudar, a impressão digital deixa de bater e o item volta a ser rascunho, sem depender de alguém lembrar.
 
 **Opções consideradas**
 

@@ -34,6 +34,7 @@ const brincadeira = (posicao: number): Brincadeira => ({
   paraOAdulto: 'Texto para o adulto.',
   convite: 'Convite',
   ideiaParaDepois: 'Ideia.',
+  palavrasDoQuadro: ['Uma cena', 'Outra cena'],
   revisoes: { profissional: null, pessoaAutista: null },
 })
 
@@ -164,6 +165,8 @@ describe('pacote desenvolvimento', () => {
     ['nenhuma faixa', { faixas: [] }],
     ['brincadeira abaixo de 2 anos', { faixas: ['abaixo_de_2'] }],
     ['texto vazio', { convite: '' }],
+    ['quadro sem palavras', { palavrasDoQuadro: [] }],
+    ['palavra vazia no quadro', { palavrasDoQuadro: ['Uma cena', ''] }],
     ['campo fora da impressão digital', { dica: 'Texto que ninguém revisou.' }],
     ['revisões ausentes', { revisoes: undefined }],
     ['aprovação sem data', { revisoes: { profissional: { por: 'P0' }, pessoaAutista: null } }],
@@ -183,7 +186,7 @@ describe('pacote desenvolvimento', () => {
     expect(problemas(catalogo, 'desenvolvimento')).toHaveLength(IDIOMAS_DO_CONTEUDO.length)
   })
 
-  it('barra um idioma com outros itens ou outras faixas', () => {
+  it('barra um idioma com outros itens, outras faixas ou outro número de palavras no quadro', () => {
     const semItem = catalogoAprovado()
     arquivo(semItem, 'fr-CA', 'microaulas').itens.pop()
     expect(problemas(semItem, 'desenvolvimento')).toHaveLength(1)
@@ -191,6 +194,10 @@ describe('pacote desenvolvimento', () => {
     const outraFaixa = catalogoAprovado()
     primeira(outraFaixa, 'en-CA').faixas = ['4_a_5']
     expect(problemas(outraFaixa, 'desenvolvimento')).toHaveLength(1)
+
+    const semPalavra = catalogoAprovado()
+    primeira(semPalavra, 'en-CA').palavrasDoQuadro = ['Uma cena']
+    expect(problemas(semPalavra, 'desenvolvimento')).toHaveLength(1)
   })
 
   it('barra um arquivo com o idioma trocado ou o identificador repetido', () => {
@@ -211,6 +218,8 @@ it.each<[string, Partial<Brincadeira>]>([
   ['o título', { titulo: 'Outro' }],
   ['o texto para o adulto', { paraOAdulto: 'Outro.' }],
   ['a ideia para depois', { ideiaParaDepois: 'Outra.' }],
+  ['uma palavra do quadro', { palavrasDoQuadro: ['Uma cena', 'Nova cena'] }],
+  ['a ordem das palavras do quadro', { palavrasDoQuadro: ['Outra cena', 'Uma cena'] }],
 ])('mudar %s reabre a revisão', (_, mudanca) => {
   const item = brincadeira(0)
   aprovar('brincadeiras', 'pt-BR', item)
