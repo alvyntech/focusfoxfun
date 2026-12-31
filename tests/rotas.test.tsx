@@ -74,7 +74,7 @@ it('o app só tem as rotas previstas', () => {
     [
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
-      ...['ajustes', 'seguranca', 'sessao'],
+      ...['ajustes', 'guardar-copia', 'seguranca', 'sessao', 'trazer-copia'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -119,6 +119,8 @@ describe('por link', () => {
     ['/resumo', '(abas)/resumo'],
     ['/ajustes', 'ajustes'],
     ['/seguranca', 'seguranca'],
+    ['/guardar-copia', 'guardar-copia'],
+    ['/trazer-copia', 'trazer-copia'],
     ['/nao-existe', '+not-found'],
   ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
 
