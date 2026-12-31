@@ -12,7 +12,7 @@ export const boasVindas: Textos['boasVindas'] = {
   },
   conforto: {
     titulo: 'Make it yours.',
-    descricao: 'Sound starts off. You can change everything later in Settings.',
+    descricao: 'You can change everything later in Settings.',
     abrir: 'Open the app',
   },
   oQueNaoFaz:

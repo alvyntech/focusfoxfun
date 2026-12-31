@@ -66,8 +66,16 @@ const PROPOSTAS: Record<string, (textos: Textos, convite: string) => ReactNode> 
       convite={convite}
       cenas={[
         { desenho: <Som figura="tambor" ondas="nenhuma" />, legenda: tambor.silencio },
-        { desenho: <Som figura="tambor" ondas="esquerda" />, legenda: tambor.umaMao },
-        { desenho: <Som figura="tambor" ondas="direita" />, legenda: tambor.outraMao },
+        {
+          desenho: <Som figura="tambor" ondas="esquerda" />,
+          legenda: tambor.umaMao,
+          som: 'tamborUmaMao',
+        },
+        {
+          desenho: <Som figura="tambor" ondas="direita" />,
+          legenda: tambor.outraMao,
+          som: 'tamborOutraMao',
+        },
       ]}
       // Depois do primeiro toque, todo toque é uma batida.
       voltaPara={1}
@@ -120,7 +128,7 @@ const PROPOSTAS: Record<string, (textos: Textos, convite: string) => ReactNode> 
       convite={convite}
       cenas={[
         { desenho: <Som figura="musica" ondas="nenhuma" />, legenda: musica.pausa },
-        { desenho: <Som figura="musica" ondas="duas" />, legenda: musica.som },
+        { desenho: <Som figura="musica" ondas="duas" />, legenda: musica.som, som: 'nota' },
       ]}
     />
   ),

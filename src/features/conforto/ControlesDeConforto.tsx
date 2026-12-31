@@ -12,13 +12,15 @@ import { useTextos } from '@/features/idioma/useTextos'
 import { usePreferencias } from '@/features/preferencias/PreferenciasProvider'
 
 type Props = {
+  /** Só Juntos tem som. Abaixo de 2 anos, o controle não faria nada. */
+  temJuntos: boolean
   /** Fica no banco, com os ajustes. Quem usa os controles é que guarda. */
   som: boolean
   aoMudarSom: (som: boolean) => void
 }
 
 /** Som, animações, texto maior e tema, nas boas-vindas e em Ajustes. */
-export function ControlesDeConforto({ som, aoMudarSom }: Props) {
+export function ControlesDeConforto({ temJuntos, som, aoMudarSom }: Props) {
   const { conforto, naoGuardou } = useTextos().ajustes
   const { preferencias, mudarPreferencias } = usePreferencias()
   const semMovimento = useReduzirMovimento()
@@ -30,7 +32,15 @@ export function ControlesDeConforto({ som, aoMudarSom }: Props) {
 
   return (
     <>
-      <Alternador rotulo={conforto.som} icone={Volume2} ligado={som} aoMudar={aoMudarSom} />
+      {temJuntos && (
+        <Alternador
+          rotulo={conforto.som}
+          icone={Volume2}
+          ligado={som}
+          ajuda={conforto.ajudaDoSom}
+          aoMudar={aoMudarSom}
+        />
+      )}
       <Alternador
         rotulo={conforto.animacoes}
         icone={Wind}

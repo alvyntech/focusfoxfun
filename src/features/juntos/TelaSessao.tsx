@@ -11,8 +11,10 @@ import { TelaEmpilhada } from '@/features/navegacao/TelaEmpilhada'
 import { SoComJuntos } from '@/features/perfil/SoComJuntos'
 import { BrincadeiraDaVez } from './BrincadeiraDaVez'
 import { FimDaSessao } from './FimDaSessao'
+import { SomLigado } from './som/SomLigado'
 
 const lerAberta = ({ sessoes }: Repositorios) => sessoes.emAndamento()
+const lerSom = async ({ ajustes }: Repositorios) => (await ajustes.ler()).som
 
 /**
  * A sessão aberta, de onde parou, e a despedida. Fica fora das abas e não leva ao diário. Sem sessão aberta
@@ -29,6 +31,8 @@ export function TelaSessao() {
 function Sessao() {
   const { sessao } = useTextos()
   const { dados: aberta, falhou, reler, escrever } = useLeitura(lerAberta)
+  // Se não der para ler, a sessão segue em silêncio.
+  const { dados: som = false } = useLeitura(lerSom)
   const [fim, setFim] = useState<{ ideiaDe: string | undefined } | null>(null)
 
   const terminar = (etapas: Etapa[]) => setFim({ ideiaDe: brincadeiraDaIdeia(etapas) })
@@ -55,7 +59,9 @@ function Sessao() {
       {fim ? (
         <FimDaSessao ideiaDe={fim.ideiaDe} />
       ) : aberta ? (
-        <BrincadeiraDaVez sessao={aberta} aoMarcar={marcar} aoEncerrar={encerrar} />
+        <SomLigado value={som}>
+          <BrincadeiraDaVez sessao={aberta} aoMarcar={marcar} aoEncerrar={encerrar} />
+        </SomLigado>
       ) : falhou ? (
         <TelaEmpilhada titulo={sessao.titulo}>
           <FalhaAoLer aoTentarDeNovo={() => void reler()} />

@@ -66,7 +66,9 @@ O que a criança toca está em `juntos/brincadeiras/`. `Brincar.tsx` liga o `id`
 | `Estourar`: cada bolha estoura e volta | bolhas |
 | `Escolher`: duas figuras, nenhuma certa | bola ou livro |
 
-Todas usam `Alvo`, que garante o tamanho do alvo infantil. A resposta ao toque é a mudança do desenho, e a animação só reforça: com movimento reduzido, nada se perde. O app não toca som, e o tambor e a nota o mostram em desenho. Brincadeira nova no catálogo pede uma entrada em `Brincar.tsx`, e o teste ao lado cobra.
+Todas usam `Alvo`, que garante o tamanho do alvo infantil. A resposta ao toque é a mudança do desenho, e a animação só reforça: com movimento reduzido, nada se perde. O tambor e a nota mostram o som em desenho, e a brincadeira fica completa em silêncio. Brincadeira nova no catálogo pede uma entrada em `Brincar.tsx`, e o teste ao lado cobra.
+
+O som começa desligado e só existe em “Nosso tambor” e “Um som, uma pausa”, em que ele é a própria brincadeira. Só responde a um toque, segue o silencioso do aparelho e para quando o app sai da frente. Nada chama, premia ou toca sozinho. Quem toca é `useSons()`, de `juntos/som/`, a partir do campo `som` de uma cena de `Mudar`. Os arquivos saem de `npm run sons`: nenhum vem de fora.
 
 Abaixo de 2 anos, Juntos não existe. A tela inteira fica dentro de `<SoComJuntos>`, de `perfil/`, que leva ao início por qualquer caminho. Um botão ou cartão que convide para Juntos consulta `useTemJuntos()`, da mesma pasta. Os caminhos estão em `tests/abaixo-de-dois.test.tsx`: um caminho novo entra lá.
 

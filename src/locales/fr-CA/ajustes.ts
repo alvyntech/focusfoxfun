@@ -12,6 +12,8 @@ export const ajustes: Textos['ajustes'] = {
   conforto: {
     titulo: 'Préférences sensorielles',
     som: 'Son',
+    ajudaDoSom:
+      'Dans Ensemble, le tambour et la note font un son doux quand on les touche. En mode silencieux, ils restent muets.',
     animacoes: 'Animations',
     reduzidoNoAparelho: 'La réduction des animations est activée sur votre appareil.',
     textoMaior: 'Texte agrandi',
