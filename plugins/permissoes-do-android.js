@@ -14,6 +14,9 @@ const DISPENSADAS = [
   'android.permission.VIBRATE',
   'android.permission.USE_BIOMETRIC',
   'android.permission.USE_FINGERPRINT',
+  'android.permission.MODIFY_AUDIO_SETTINGS',
+  'android.permission.ACCESS_NETWORK_STATE',
+  'android.permission.WAKE_LOCK',
 ]
 
 const MANIFESTO = `<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
