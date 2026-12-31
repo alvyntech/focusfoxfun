@@ -46,7 +46,7 @@ Para mudar o protótipo, edite `docs/prototype/src/` ou `docs/prototype/conteudo
 
 ## Rodar o app
 
-O app usa um build de desenvolvimento próprio, e não o Expo Go, porque o banco cifrado vai precisar de um módulo nativo que o Expo Go não tem ([ADR 0001](docs/adr/0001-banco-cifrado-fora-do-backup.md)). A compilação é no seu computador, sem conta na Expo.
+O app usa um build de desenvolvimento próprio, e não o Expo Go, porque o banco cifrado precisa de um módulo nativo que o Expo Go não tem ([ADR 0001](docs/adr/0001-banco-cifrado-fora-do-backup.md)). A compilação é no seu computador, sem conta na Expo.
 
 **Antes de começar**
 
@@ -86,6 +86,8 @@ Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
 | [`src/features/`](src/features/README.md) | Telas, componentes e hooks, uma pasta por funcionalidade |
 | [`src/domain/`](src/domain/README.md) | Regras puras. Não importa React, Expo nem o banco, e o lint barra |
 | [`src/data/`](src/data/README.md) | O banco e os repositórios, a partir da [#17](../../issues/17) |
+| `src/locales/` | Os textos da interface, uma pasta por idioma. Por enquanto, só o de privacidade |
+| `plugins/` | O que o app muda nos projetos nativos: backup e lista de recentes |
 | `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
 
 ### Identificador provisório
@@ -94,7 +96,7 @@ O nome Pipali ainda depende da [#11](../../issues/11). Até lá, `com.alvyntech.
 
 ## Tecnologia
 
-Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)). Ainda vão entrar o SQLite local cifrado e o PDF gerado no aparelho. O conteúdo vai ficar separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
+Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). Ainda vai entrar o PDF gerado no aparelho. O conteúdo vai ficar separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
 
 ## Documentação
 
