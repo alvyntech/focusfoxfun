@@ -6,6 +6,7 @@ import { MensagemDeErro } from '@/design-system/MensagemDeErro'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, RAIO, TOQUE_MINIMO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 import type { Brincadeira } from '@/domain/conteudo'
 import { useTextos } from '@/features/idioma/useTextos'
 
@@ -21,6 +22,7 @@ type Props = {
 /** Uma linha do catálogo, para o adulto pôr na sessão ou tirar dela. */
 export function OpcaoDeBrincadeira({ brincadeira, posicao, semVaga, aoTocar }: Props) {
   const cores = useCores()
+  const { grande } = useLetra()
   const { juntos } = useTextos()
   const { arte, titulo } = brincadeira
   const escolhida = posicao > 0
@@ -33,6 +35,7 @@ export function OpcaoDeBrincadeira({ brincadeira, posicao, semVaga, aoTocar }: P
         onPress={aoTocar}
         style={({ pressed }) => [
           estilos.opcao,
+          grande && estilos.emColuna,
           {
             backgroundColor: escolhida || pressed ? cores.destaqueSuave : cores.cartao,
             borderColor: escolhida ? cores.destaque : cores.contorno,
@@ -43,7 +46,7 @@ export function OpcaoDeBrincadeira({ brincadeira, posicao, semVaga, aoTocar }: P
         <Texto
           variante={escolhida ? 'rotulo' : 'corpo'}
           cor={escolhida ? 'destaque' : 'texto'}
-          estilo={estilos.titulo}
+          estilo={!grande && estilos.titulo}
         >
           {titulo}
         </Texto>
@@ -71,6 +74,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderRadius: RAIO.campo,
   },
+  emColuna: { flexDirection: 'column', alignItems: 'flex-start' },
   titulo: { flex: 1 },
   posicao: { flexShrink: 1 },
 })

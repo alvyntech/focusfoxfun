@@ -350,6 +350,22 @@ describe('o aviso da segunda sessão do dia', () => {
     expect(avisa(app)).toBe(false)
   })
 
+  it('some à meia-noite com a preparação aberta, sem mexer no que já foi escolhido', async () => {
+    agora(10, 23, 59)
+    await repositorios.sessoes.comecar(ids(0, 1, 2))
+    await repositorios.sessoes.marcar(0, 'feita')
+    await repositorios.sessoes.encerrar()
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    const app = await abrir()
+    expect(avisa(app)).toBe(true)
+    await tocarE(app, juntos.outraCombinacao)
+    await act(async () => vi.advanceTimersByTime(61_000))
+    await esperarOBanco()
+    expect(avisa(app)).toBe(false)
+    await tocarE(app, juntos.comecar)
+    expect(await emAndamento()).toEqual(ids(3, 4, 5))
+  })
+
   it('conta no dia em que a sessão começou, mesmo que termine depois da meia-noite', async () => {
     agora(10, 23, 55)
     const app = await abrir()

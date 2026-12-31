@@ -2,8 +2,6 @@ import type { Textos } from '..'
 
 export const ajustes: Textos['ajustes'] = {
   titulo: 'Settings',
-  emBreve:
-    'This is where you will also change sound, motion, text and theme. It is still being built.',
   idioma: {
     titulo: 'Language',
     pergunta: 'App language',
@@ -16,6 +14,7 @@ export const ajustes: Textos['ajustes'] = {
     animacoes: 'Animations',
     reduzidoNoAparelho: 'Your device is set to reduce motion.',
     textoMaior: 'Larger text',
+    somaAoAparelho: 'Makes text bigger than your device setting.',
     tema: 'Theme',
     temas: {
       sistema: 'Device default',

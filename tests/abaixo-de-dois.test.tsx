@@ -142,6 +142,15 @@ describe('abaixo de 2 anos', () => {
     esperarOInicio(await abrir(Tela))
   })
 
+  it('o início não oferece continuar uma sessão aberta', async () => {
+    await comecarUmaSessao()
+    await conexao.runAsync("UPDATE perfil SET faixa = 'abaixo_de_2'", [])
+    const texto = textoDe(await abrir(TelaInicial))
+    expect(texto).toContain(inicio.microaula.titulo)
+    expect(texto).not.toContain(inicio.sessaoAberta.titulo)
+    expect(texto).not.toContain(inicio.sessaoAberta.continuar)
+  })
+
   it('trocar a faixa encerra a sessão aberta, que não volta ao desfazer a troca', async () => {
     await comecarUmaSessao()
     await mudarParaAbaixoDe2(await abrir(TelaAjustes))
@@ -163,8 +172,12 @@ describe('abaixo de 2 anos', () => {
 })
 
 it('a partir de 2 anos, os mesmos caminhos abrem', async () => {
-  await comecarUmaSessao()
+  await repositorios.perfil.guardar({ apelido: 'Lia', faixa: '2_a_3' })
   expect(textoDe(await abrir(TelaInicial))).toContain(inicio.juntos.abrir)
+  await desmontarTudo()
+
+  await comecarUmaSessao()
+  expect(textoDe(await abrir(TelaInicial))).toContain(inicio.sessaoAberta.continuar)
   expect(textoDe(await abrir(TelaJuntos))).toContain(juntos.aberta.titulo)
   expect(textoDe(await abrir(TelaSessao))).toContain(sessao.etapa(2, 3))
   expect(aparelho.ir).not.toHaveBeenCalled()
