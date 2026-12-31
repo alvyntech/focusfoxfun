@@ -6,6 +6,7 @@ export const seguranca: Textos['seguranca'] = {
     pergunta: 'Contacts d’aide',
     ajuda: 'La région ne change pas avec la langue.',
     opcoes: { ontario: 'Ontario, Canada', outro_lugar: 'Ailleurs' },
+    semDiario: 'Le journal ne s’est pas ouvert. La région choisie ici ne sera pas enregistrée.',
     naoGuardou:
       'La région a changé pour l’instant, mais elle n’a pas pu être enregistrée. Elle pourrait revenir à la fermeture de l’appli.',
   },

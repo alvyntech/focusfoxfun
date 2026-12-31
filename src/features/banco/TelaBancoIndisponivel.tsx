@@ -9,8 +9,10 @@ import { Dialogo } from '@/design-system/Dialogo'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
+import type { Regiao } from '@/domain/ajustes'
 import { PassosDaCopia } from '@/features/copia/PassosDaCopia'
 import { useTextos } from '@/features/idioma/useTextos'
+import { ContatosSemDiario } from '@/features/seguranca/ContatosSemDiario'
 import { ComecarDeNovo } from './ComecarDeNovo'
 
 interface Props {
@@ -21,6 +23,8 @@ interface Props {
   temCopiaEmEspera?: boolean
   tentando: boolean
   aoTentarDeNovo: () => void
+  /** A região dos contatos de ajuda, quando ainda dá para ler. */
+  lerRegiao?: () => Promise<Regiao>
   /**
    * Apaga o diário que não abre e começa outro, com a cópia ou vazio. Só é chamada depois das duas
    * confirmações. Se rejeitar, nada foi apagado.
@@ -34,6 +38,7 @@ export function TelaBancoIndisponivel({
   temCopiaEmEspera = false,
   tentando,
   aoTentarDeNovo,
+  lerRegiao,
   aoRecomecar,
 }: Props) {
   const cores = useCores()
@@ -75,6 +80,7 @@ export function TelaBancoIndisponivel({
           ocupado={tentando}
           aoTocar={aoTentarDeNovo}
         />
+        <ContatosSemDiario lerRegiao={lerRegiao} />
         {temSaida && (
           <>
             <Texto variante="secao" cabecalho>

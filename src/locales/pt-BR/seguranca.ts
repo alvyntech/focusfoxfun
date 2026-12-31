@@ -5,6 +5,7 @@ export const seguranca = {
     pergunta: 'Contatos de ajuda',
     ajuda: 'A região não muda com o idioma.',
     opcoes: { ontario: 'Ontário, Canadá', outro_lugar: 'Outro lugar' },
+    semDiario: 'O diário não abriu. A região que você escolher aqui não fica guardada.',
     naoGuardou:
       'A região mudou agora, mas não foi possível salvar. Ela pode voltar à anterior quando o app fechar.',
   },
