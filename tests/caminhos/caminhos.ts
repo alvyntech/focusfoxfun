@@ -189,6 +189,30 @@ describe('adulto e criança de 3 anos', () => {
     })
   }
 
+  it.each([
+    ['uma microaula que não existe', '/microaula/nao-existe', 'Microaulas'],
+    ['um endereço que não existe', '/nao-existe', 'Olá, família!'],
+  ])('um link para %s usa as abas que já estavam abertas', async (_nome, rota, titulo) => {
+    await tocar('Diário')
+    await abrirLink(`pipali://${rota}`)
+    expect(textoNaTela()).toContain(titulo)
+    if (Platform.OS === 'android') {
+      // De uma aba, o Voltar leva ao início. Dali, sai do app.
+      if (titulo === 'Microaulas') expect(await voltarNoAndroid()).toBe(true)
+      expect(textoNaTela()).toContain('Olá, família!')
+      expect(await voltarNoAndroid()).toBe(false)
+    }
+
+    await fecharApp()
+    await abrirApp({ link: `pipali://${rota}` })
+    expect(textoNaTela()).toContain(titulo)
+    if (Platform.OS === 'android') {
+      if (titulo === 'Microaulas') expect(await voltarNoAndroid()).toBe(true)
+      expect(textoNaTela()).toContain('Olá, família!')
+      expect(await voltarNoAndroid()).toBe(false)
+    }
+  })
+
   it('mudar para menos de 2 anos fecha o caminho de volta à sessão e mantém o diário', async () => {
     await anotarUmMomentoBom()
     await tocar('Início')

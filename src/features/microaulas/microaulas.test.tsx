@@ -1,4 +1,4 @@
-import { act, createElement } from 'react'
+import { act } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { listarMicroaulas } from '@/conteudo'
@@ -23,7 +23,6 @@ const router = vi.hoisted(() => ({
 }))
 vi.mock('expo-router', async () => ({
   ...(await import('../../../tests/apoio/foco')),
-  Redirect: ({ href }: { href: string }) => createElement('Redirect', { href }),
   useLocalSearchParams: () => ({ id: aparelho.id }),
   useRouter: () => router,
 }))
@@ -191,7 +190,7 @@ describe('a leitura', () => {
 
   it('um endereço com um id que não existe abre a lista', async () => {
     aparelho.id = 'nao-existe'
-    const [redirecionamento] = todos(await abrir(TelaMicroaula), 'Redirect')
-    expect(redirecionamento!.props.href).toBe('/microaulas')
+    await abrir(TelaMicroaula)
+    expect(router.dismissTo).toHaveBeenCalledExactlyOnceWith('/microaulas')
   })
 })

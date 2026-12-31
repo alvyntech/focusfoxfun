@@ -54,7 +54,6 @@ vi.mock('expo-router', async () => ({
   ...(await import('./apoio/foco')),
   Stack: { Screen: () => null },
   DefaultTheme: { colors: {} },
-  Redirect: ({ href }: { href: string }) => createElement('Redirect', { href }),
   useRouter: () => router,
 }))
 vi.mock('expo-router/js-tabs', () => ({
@@ -165,8 +164,8 @@ describe('por link', () => {
 })
 
 it('um endereço que não existe volta ao início', async () => {
-  const tela = await renderizar(<NaoEncontrada />)
-  expect(todos(tela, 'Redirect')[0]?.props.href).toBe('/')
+  await renderizar(<NaoEncontrada />)
+  expect(router.dismissTo).toHaveBeenCalledExactlyOnceWith('/')
 })
 
 describe('o Voltar do Android nas abas', () => {
