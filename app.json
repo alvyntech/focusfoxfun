@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Pipali",
+    "slug": "pipali",
+    "scheme": "pipali",
+    "version": "0.1.0",
+    "platforms": ["ios", "android"],
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/marca/icone.png",
+    "ios": {
+      "bundleIdentifier": "com.alvyntech.pipali",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.alvyntech.pipali",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/marca/icone-android-frente.png",
+        "monochromeImage": "./assets/marca/icone-android-mono.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "plugins": ["expo-router", "expo-status-bar", "expo-system-ui"],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

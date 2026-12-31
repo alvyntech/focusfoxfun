@@ -6,7 +6,7 @@ Pipali é um projeto de app para famílias com crianças de 0 a 5 anos que aguar
 
 O primeiro mercado é Ontário, no Canadá, com atenção às famílias recém-chegadas: a interface pode ficar em português e o resumo da consulta, em inglês.
 
-**Situação:** o protótipo está pronto. O app para iOS e Android ainda não começou. As brincadeiras e microaulas são exemplos, sem revisão profissional nem de pessoas autistas. Pipali é um nome em teste.
+**Situação:** o protótipo está pronto. O app para iOS e Android está no começo: por enquanto, só abre uma tela provisória. As brincadeiras e microaulas são exemplos, sem revisão profissional nem de pessoas autistas. Pipali é um nome em teste.
 
 [Protótipo](docs/prototype/README.md) · [PRD](docs/prd-pipali.md) · [Board](https://github.com/orgs/alvyntech/projects/12) · [Issues](../../issues) · [In English](#in-english) · [En français](#en-français)
 
@@ -44,9 +44,57 @@ Abra `docs/prototype/onboarding.html` no navegador para começar do zero, ou `do
 
 Para mudar o protótipo, edite `docs/prototype/src/` ou `docs/prototype/conteudo/` e rode `node docs/prototype/build.mjs`.
 
-## Tecnologia prevista
+## Rodar o app
 
-Expo, React Native e TypeScript, com SQLite local cifrado e PDF gerado no aparelho. O conteúdo fica separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
+O app usa um build de desenvolvimento próprio, e não o Expo Go, porque o banco cifrado vai precisar de um módulo nativo que o Expo Go não tem ([ADR 0001](docs/adr/0001-banco-cifrado-fora-do-backup.md)). A compilação é no seu computador, sem conta na Expo.
+
+**Antes de começar**
+
+- [Node.js](https://nodejs.org) 24
+- Para Android: JDK 17, Android Studio e um emulador, conforme o [guia do Expo](https://docs.expo.dev/workflow/android-studio-emulator/)
+- Para iOS: um Mac com Xcode 26.4 ou mais novo, CocoaPods e um simulador, conforme o [guia do Expo](https://docs.expo.dev/workflow/ios-simulator/)
+
+**Primeira vez**
+
+```bash
+git clone https://github.com/alvyntech/pipali.git
+cd pipali
+npm ci
+npm run android   # ou: npm run ios
+```
+
+O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o servidor. Essas pastas ficam fora do Git: mude o `app.json`, não elas.
+
+**Depois disso**, `npm start` basta. Compile de novo só quando entrar uma biblioteca nativa ou mudar o `app.json`, com `npx expo prebuild --clean` antes.
+
+| Comando | O que faz |
+|---|---|
+| `npm run check` | Tipos, lint, formatação e testes. Rode antes de abrir um pull request |
+| `npm run typecheck` | Confere os tipos |
+| `npm run lint` | Roda o ESLint |
+| `npm run format:check` | Confere a formatação. `npm run format` corrige |
+| `npm test` | Roda os testes, sem simulador |
+| `npm run icones` | Refaz os ícones do app a partir de `docs/prototype/marca/` |
+
+Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
+
+### Pastas
+
+| Pasta | O que tem |
+|---|---|
+| `app/` | As rotas. Cada arquivo só exporta uma tela |
+| [`src/features/`](src/features/README.md) | Telas, componentes e hooks, uma pasta por funcionalidade |
+| [`src/domain/`](src/domain/README.md) | Regras puras. Não importa React, Expo nem o banco, e o lint barra |
+| [`src/data/`](src/data/README.md) | O banco e os repositórios, a partir da [#17](../../issues/17) |
+| `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
+
+### Identificador provisório
+
+O nome Pipali ainda depende da [#11](../../issues/11). Até lá, `com.alvyntech.pipali`, no `app.json`, também é provisório: não o reserve na App Store nem no Google Play. Ele precisa estar decidido antes do primeiro build do piloto, porque trocar depois separaria as famílias do diário que já escreveram.
+
+## Tecnologia
+
+Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)). Ainda vão entrar o SQLite local cifrado e o PDF gerado no aparelho. O conteúdo vai ficar separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
 
 ## Documentação
 
@@ -67,11 +115,11 @@ Não coloque nome, foto, relato ou documento de nenhuma criança em issues, capt
 
 ## In English
 
-**Pipali is a planned family app with short play ideas, mini lessons and a private journal for parents and caregivers of children aged 0 to 5 who are waiting for a developmental or autism assessment, or for services, starting in Ontario, Canada.** Families will be able to bring a one-page summary to their next appointment. No account, no ads, and data stays on the device. Pipali does not screen or diagnose, and it does not replace health professionals. A working [HTML prototype](docs/prototype/README.md) is available in English, French and Portuguese. The iOS and Android app has not been built yet.
+**Pipali is a planned family app with short play ideas, mini lessons and a private journal for parents and caregivers of children aged 0 to 5 who are waiting for a developmental or autism assessment, or for services, starting in Ontario, Canada.** Families will be able to bring a one-page summary to their next appointment. No account, no ads, and data stays on the device. Pipali does not screen or diagnose, and it does not replace health professionals. A working [HTML prototype](docs/prototype/README.md) is available in English, French and Portuguese. The iOS and Android app is at an early stage and only shows a placeholder screen.
 
 ## En français
 
-**Pipali est un projet d’appli pour les familles d’enfants de 0 à 5 ans en attente d’une évaluation du développement ou de services, d’abord en Ontario.** Elle proposera de courts jeux à deux, des mini-leçons et un journal conservé sur l’appareil. Pipali ne fait ni dépistage ni diagnostic et ne remplace pas les professionnels de la santé. Un [prototype HTML](docs/prototype/README.md) est disponible en français, en anglais et en portugais.
+**Pipali est un projet d’appli pour les familles d’enfants de 0 à 5 ans en attente d’une évaluation du développement ou de services, d’abord en Ontario.** Elle proposera de courts jeux à deux, des mini-leçons et un journal conservé sur l’appareil. Pipali ne fait ni dépistage ni diagnostic et ne remplace pas les professionnels de la santé. Un [prototype HTML](docs/prototype/README.md) est disponible en français, en anglais et en portugais. L’application iOS et Android en est à ses débuts et n’affiche qu’un écran provisoire.
 
 ---
 
