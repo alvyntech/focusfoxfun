@@ -58,6 +58,7 @@ Apague o item dos três idiomas. O texto continua no histórico do Git. Os pacot
 | Perfil no `eas.json`, e nome do pacote | O que aceita |
 |---|---|
 | `desenvolvimento` | Aceita rascunho |
+| `equipe`, com o pacote `desenvolvimento` | O mesmo, para testadores internos do TestFlight |
 | `piloto` | Só itens revisados |
 | `publico` | Só itens revisados |
 

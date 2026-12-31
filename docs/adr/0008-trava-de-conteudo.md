@@ -24,6 +24,7 @@ Cada aprovação guarda o SHA-256 do que foi aprovado: textos, inclusive as pala
 - `npx expo start` e `npx expo export` param sem a variável. `npm start` e `npm run bundle` já a definem.
 - O build do piloto só passa depois da revisão do catálogo ([#37](https://github.com/alvyntech/focusfoxfun/issues/37)).
 - A trava confere se a aprovação foi registrada, não se ela aconteceu. Isso continua com quem confere o pull request.
-- Quem definir `FOCUSFOXFUN_PACOTE=desenvolvimento` consegue gerar uma versão com rascunhos. No `eas.json`, só o perfil `desenvolvimento` faz isso, e um teste confere.
+- Quem definir `FOCUSFOXFUN_PACOTE=desenvolvimento` consegue gerar uma versão com rascunhos. No `eas.json`, só os perfis `desenvolvimento` e `equipe` fazem isso, e um teste confere.
+- O perfil `equipe` leva rascunhos ao TestFlight para testar o app em aparelho antes da revisão. A trava não alcança o que acontece depois do envio: esse build vai **só para testadores internos**, nunca para um grupo externo, uma família ou a loja.
 - A trava está em TypeScript e o Node a lê sem compilar, o que pede o Node 22.18 ou mais novo.
 - Mudar o formato do texto que gera a impressão digital reabre a revisão de todos os itens.

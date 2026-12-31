@@ -110,7 +110,7 @@ O app se chama **FocusFoxFun**, com o lema **Play while you wait**, que fica em 
 
 ### Gerar um build para testes
 
-O `eas.json` tem três perfis, `desenvolvimento`, `piloto` e `publico`, cada um com o pacote de mesmo nome. O passo a passo está em [docs/piloto](docs/piloto/README.md). Ninguém criou ainda o projeto no EAS nem as contas das lojas.
+O `eas.json` tem quatro perfis: `desenvolvimento`, `equipe`, `piloto` e `publico`. O `equipe` leva o app com conteúdo em rascunho ao TestFlight, só para testadores internos. O passo a passo está em [docs/piloto](docs/piloto/README.md). Ninguém criou ainda o projeto no EAS nem as contas das lojas.
 
 ## Tecnologia
 

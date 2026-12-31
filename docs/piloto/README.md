@@ -23,6 +23,17 @@ O build do piloto para sozinho enquanto as duas primeiras linhas não estiverem 
 | Nome e identificador decididos | O identificador não muda depois do primeiro envio. Trocar depois separaria as famílias do diário | [#11](https://github.com/alvyntech/focusfoxfun/issues/11) |
 | Política, termo e respostas do advogado | As dúvidas D1, D2, D7, D8 e D9 são para antes do piloto | [#40](https://github.com/alvyntech/focusfoxfun/issues/40) |
 
+## Testar com a equipe antes do piloto
+
+O perfil `equipe` não espera a revisão do conteúdo. Ele serve para a [#93](https://github.com/alvyntech/focusfoxfun/issues/93), e **só para testadores internos do TestFlight**: os textos são rascunhos e nenhuma família deve recebê-los.
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest build --profile equipe --platform ios --auto-submit
+```
+
+Na primeira vez, o EAS cria o projeto e pede a conta da Apple para gerar a assinatura. Diga não à chave de notificações push. Depois do envio, responda sobre criptografia no App Store Connect e ponha o build em um grupo **interno**.
+
 ## 1. Contas
 
 Prefira conta de organização nas duas lojas. No Google, uma conta pessoal criada depois de 13/11/2023 só publica depois de um [teste fechado com ao menos 12 pessoas inscritas por 14 dias seguidos](https://support.google.com/googleplay/android-developer/answer/14151465). O teste interno não conta para isso.
@@ -52,6 +63,7 @@ O `eas.json` já tem os perfis:
 | Perfil | Pacote | Para quê | Ambiente no EAS |
 |---|---|---|---|
 | `desenvolvimento` | Aceita rascunho | A equipe, com o servidor do Expo | `development` |
+| `equipe` | Aceita rascunho | TestFlight, só para testadores internos | `development` |
 | `piloto` | Só conteúdo revisado, com a mensagem semanal | TestFlight e teste do Google Play | `preview` |
 | `publico` | Só conteúdo revisado, sem notificação | A loja, na v1.0 | `production` |
 

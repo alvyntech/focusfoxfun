@@ -54,7 +54,7 @@ describe('build', () => {
     expect(stderr).toContain('Pacote desconhecido')
   })
 
-  it('no EAS, cada perfil tem o nome do pacote dele, e só o de desenvolvimento aceita rascunho', () => {
+  it('no EAS, só os perfis da equipe aceitam rascunho', () => {
     const eas = JSON.parse(readFileSync(`${raiz}/eas.json`, 'utf8')) as {
       build: Record<string, { developmentClient?: boolean; env?: { FOCUSFOXFUN_PACOTE?: string } }>
       submit: Record<string, { android?: { track?: string } }>
@@ -64,10 +64,12 @@ describe('build', () => {
     ])
     expect(perfis).toEqual([
       ['desenvolvimento', 'desenvolvimento', true],
+      ['equipe', 'desenvolvimento', false],
       ['piloto', 'piloto', false],
       ['publico', 'publico', false],
     ])
-    // O envio do piloto nunca vai direto para a loja aberta.
-    expect(eas.submit.piloto?.android?.track).toBe('internal')
+    // O envio destes perfis nunca vai direto para a loja aberta.
+    for (const perfil of ['equipe', 'piloto'])
+      expect(eas.submit[perfil]?.android?.track).toBe('internal')
   })
 })
