@@ -1,12 +1,27 @@
+.DS_Store
 node_modules/
+*.log
+*.tsbuildinfo
+
+# Claude Code
+.claude/
+
+# Expo
 .expo/
 dist/
+expo-env.d.ts
+.metro-health-check*
+
+# Projetos nativos, gerados pelo expo prebuild
 /ios/
 /android/
-*.log
+
+# Credenciais
 .env*
 !.env.example
-.DS_Store
-
-# Configuração local do Claude Code
-.claude/settings.local.json
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
