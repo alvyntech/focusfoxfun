@@ -116,7 +116,7 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 | [Glossário](docs/GLOSSARY.md) | Os termos do projeto, e os que evitamos |
 | [Banco](docs/diagrams/database.md) | O que o app guarda no aparelho |
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
-| [Privacidade](docs/privacidade/README.md) | Regras aplicáveis, com fonte e data, e dúvidas para o advogado |
+| [Privacidade](docs/privacidade/README.md) | Regras aplicáveis, dúvidas para o advogado e rascunhos da política e do termo do piloto |
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
 | [Guia de revisão](docs/conteudo/guia-de-revisao.md) | Como uma brincadeira ou microaula é revisada e aprovada, com o dossiê-modelo |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
