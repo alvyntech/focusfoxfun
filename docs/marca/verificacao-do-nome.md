@@ -8,10 +8,10 @@
 
 Não encontramos marca "Pipali" registrada nem pedida no Canadá ou no Brasil. O problema é o uso: já existem dois softwares ativos com o nome idêntico.
 
-1. **[pipali.ai](https://pipali.ai)**, da Khoj Inc.: assistente de IA para computador, com site também em francês e [código aberto](https://github.com/khoj-ai/pipali). O próprio site lista "Pippali", "Pipli", "Pippli" e "Peepali" como nomes alternativos.
-2. **[pipali.com.br](https://www.pipali.com.br/pt-BR)**: catálogo e cardápio digital para pequenos negócios, em português. O pipali.app leva ao mesmo site.
+1. **[pipali.ai](https://pipali.ai)**, da Khoj Inc.: assistente de IA para computador, com [código aberto](https://github.com/khoj-ai/pipali). O código da página lista "Pippali", "Pipli", "Pippli" e "Peepali" como nomes alternativos.
+2. **[pipali.com.br](https://www.pipali.com.br/pt-BR)**: catálogo e cardápio digital para pequenos negócios, com site em português, inglês, francês e outros idiomas. O pipali.app leva ao mesmo site.
 
-Na nossa busca na web por "Pipali", quase tudo que veio com esse nome era o assistente de IA, que lê e altera arquivos do computador. É uma confusão ruim para um app que promete guardar tudo no aparelho. A pimenta e o som de "pipi" em francês, abaixo, pesam menos, mas na mesma direção.
+O assistente de IA lê e altera arquivos do computador. É uma confusão ruim para um app que promete guardar tudo no aparelho. A pimenta e o som de "pipi" em francês, abaixo, pesam menos, mas na mesma direção.
 
 Isto é uma triagem, não um parecer jurídico.
 
