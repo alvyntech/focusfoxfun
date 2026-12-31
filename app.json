@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "FocusFoxFun",
-    "slug": "focusfoxfun",
+    "slug": "focus-fox-fun",
+    "owner": "maarkn",
     "scheme": "focusfoxfun",
     "version": "0.1.0",
     "platforms": ["ios", "android"],
@@ -88,6 +89,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f58e0755-5745-4331-96ca-643b22c975f0"
+      }
     }
   }
 }
