@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { AppState } from 'react-native'
 
 import type { Repositorios } from '@/data/repositorios'
@@ -44,6 +44,12 @@ export function useLeitura<Dados>(ler: Ler<Dados>) {
     }
   }, [ler, repositorios])
 
+  // O filtro pode mudar enquanto uma escrita termina. Reler o de antes descartaria a leitura do atual.
+  const relerAtual = useRef(reler)
+  useLayoutEffect(() => {
+    relerAtual.current = reler
+  }, [reler])
+
   useFocusEffect(
     useCallback(() => {
       void reler()
@@ -61,10 +67,10 @@ export function useLeitura<Dados>(ler: Ler<Dados>) {
   const escrever = useCallback(
     async <Resultado>(acao: (repositorios: Repositorios) => Promise<Resultado>) => {
       const resultado = await acao(repositorios)
-      await reler()
+      await relerAtual.current()
       return resultado
     },
-    [reler, repositorios],
+    [repositorios],
   )
 
   return {

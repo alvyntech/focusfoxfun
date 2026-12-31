@@ -168,3 +168,26 @@ it('ao trocar de leitura, os dados da anterior somem', async () => {
   await act(async () => outra.terminar(['outra']))
   expect(lista(tela)).toBe('["outra"]')
 })
+
+it('se a leitura mudar enquanto guarda, relê a de agora, e não a de antes', async () => {
+  const escrita = adiada<void>()
+  const lerOutra: Ler = async () => ['outra']
+  function Pai() {
+    const [ler, setLer] = useState<Ler>(() => lerPerguntas)
+    return (
+      <>
+        <Lista ler={ler} />
+        {createElement('Pressable', { onPress: () => setLer(() => lerOutra) }, 'trocar')}
+      </>
+    )
+  }
+  const tela = await renderizar(<Pai />)
+  await esperar()
+  const escrevendo = leituraDe(tela).escrever(() => escrita.promessa)
+  await tocar(tela, 'Pressable', 'trocar')
+  await act(async () => {
+    escrita.terminar()
+    await escrevendo
+  })
+  expect(lista(tela)).toBe('["outra"]')
+})
