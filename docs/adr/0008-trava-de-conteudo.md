@@ -7,7 +7,7 @@ A variável `PIPALI_PACOTE` escolhe o pacote:
 | Pacote | O que exige |
 |---|---|
 | `desenvolvimento` | Só a estrutura dos arquivos. Aceita rascunho |
-| `piloto` e `publico` | As duas aprovações em cada item, em pt-BR e en-CA, e ao menos 6 brincadeiras e 5 microaulas |
+| `piloto` e `publico` | As duas aprovações em cada item, em pt-BR e en-CA, e ao menos 6 brincadeiras e 5 microaulas. Em cada faixa, uma sessão possível (3 brincadeiras, menos abaixo de 2 anos) e 1 microaula |
 
 **Sem a variável, vale `publico`.** `NODE_ENV` não entra na conta. Quem desenvolve pede o rascunho de forma explícita, pelos comandos do `package.json`.
 
