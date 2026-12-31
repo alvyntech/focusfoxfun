@@ -5,6 +5,7 @@ export const documento: Textos['documento'] = {
   perguntas: 'Family questions',
   semPerguntas: 'No questions added.',
   contagens: 'Entries by topic',
+  contagem: (tema, quantos) => `${tema}: ${quantos}`,
   registros: 'Dated entries',
   semRegistros: 'No entries in this period.',
   outrosItens: (quantos) =>

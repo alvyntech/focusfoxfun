@@ -4,6 +4,7 @@ export const documento = {
   perguntas: 'Perguntas da família',
   semPerguntas: 'Nenhuma pergunta registrada.',
   contagens: 'Registros por tema',
+  contagem: (tema: string, quantos: number) => `${tema}: ${quantos}`,
   registros: 'Observações em ordem de data',
   semRegistros: 'Nenhum registro no período.',
   outrosItens: (quantos: number) =>
