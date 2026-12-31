@@ -1,5 +1,6 @@
 import { Cartao } from '@/design-system/Cartao'
 import { Texto } from '@/design-system/Texto'
+import { CartaoDeApagar } from '@/features/apagar/CartaoDeApagar'
 import { CartaoDaCopia } from '@/features/copia/CartaoDaCopia'
 import { CartaoDoIdioma } from '@/features/idioma/CartaoDoIdioma'
 import { useTextos } from '@/features/idioma/useTextos'
@@ -18,6 +19,7 @@ export function TelaAjustes() {
       <Cartao>
         <Texto cor="textoSecundario">{ajustes.emBreve}</Texto>
       </Cartao>
+      <CartaoDeApagar />
     </TelaEmpilhada>
   )
 }

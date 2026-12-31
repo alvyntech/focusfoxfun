@@ -58,6 +58,9 @@ export const copia: Textos['copia'] = {
     nesteAparelho: 'Sur cet appareil',
     vaiSair:
       'Ces données seront supprimées et remplacées par celles de la copie. Les deux ne sont pas réunies.',
+    naoAbre: 'Un journal que l’appli ne peut pas ouvrir.',
+    vaiSairSemAbrir:
+      'Il est retiré pour faire place à la copie, et ce qui n’était que là est perdu. Les fichiers temporaires de l’appli et les réglages, comme la langue et le thème, sont retirés aussi.',
     preferencias:
       'La langue de l’appli, le thème, les animations et la taille du texte restent tels quels sur cet appareil.',
     trocar: 'Remplacer par la copie',
@@ -68,6 +71,8 @@ export const copia: Textos['copia'] = {
       titulo: 'Tout remplacer par la copie?',
       mensagem:
         'Ce qui est enregistré dans l’appli sera supprimé de cet appareil. Cette action est irréversible.',
+      semAbrir:
+        'Le journal qui ne s’ouvre pas sera supprimé de cet appareil. Cette action est irréversible. L’appli essaiera d’abord de l’ouvrir une dernière fois.',
       trocar: 'Supprimer et remplacer',
     },
     restaurada: {

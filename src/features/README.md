@@ -15,7 +15,7 @@ Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova 
 | Endereço | Tela |
 |---|---|
 | `/`, `/juntos`, `/microaulas`, `/diario`, `/resumo` | As abas, em `app/(abas)/`. Usam a moldura `TelaDeAba`, que traz o menu |
-| `/ajustes`, `/seguranca`, `/guardar-copia`, `/trazer-copia` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
+| `/ajustes`, `/seguranca`, `/guardar-copia`, `/trazer-copia`, `/apagar-tudo` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
 | `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
 
 As duas molduras rolam e abrem espaço para o teclado, por meio de `RolagemComTeclado`. Um campo pode ficar direto na tela.
@@ -43,6 +43,12 @@ As boas-vindas não são uma rota, e nelas não há `useRouter`, `useLeitura` ne
 Em `copia/`. As boas-vindas e Ajustes levam a ela, e `CartaoDaCopia` é a entrada em Ajustes. `PassosDaCopia` traz uma cópia em três passos: arquivo, senha e conferência. O que está no aparelho só muda no último toque.
 
 Depois de trocar tudo o que está no banco, chame `useRecarregarDados()`, de `perfil/useRecarregarDados.ts`. Ele lê o perfil de novo e refaz as telas abertas. Uma cópia não traz o idioma, o tema nem o movimento: o motivo está no [ADR 0009](../../docs/adr/0009-formato-da-copia-cifrada.md).
+
+## Apagar tudo e recomeçar
+
+`useApagarTudo()`, de `banco/PortaDoBanco.tsx`, apaga o banco, a chave, as preferências e os arquivos temporários, e o app volta às boas-vindas. Pergunte antes de chamar. `CartaoDeApagar` é a entrada em Ajustes e só abre a tela.
+
+Quando o diário não abre e tentar de novo não resolve, `TelaBancoIndisponivel` oferece **Trazer uma cópia** e **Começar de novo**. As duas confirmam duas vezes, e o app tenta abrir mais uma vez antes de apagar.
 
 ## Preferências
 

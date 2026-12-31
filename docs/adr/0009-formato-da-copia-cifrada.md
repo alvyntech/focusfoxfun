@@ -44,7 +44,9 @@ O que fica de fora é a escolha de como este aparelho mostra o app, e não um da
 3. Monta os dados em um banco na memória, na versão em que eles foram guardados, e aplica as migrações que faltam ([ADR 0006](0006-migracoes-em-sql.md)). Depois confere as ligações e as regras do domínio.
 4. Mostra de quem é e quanto há, ao lado do que está no aparelho. A família confirma, e tudo é trocado em uma transação.
 
-O que está guardado só muda no passo 4. Se a troca falhar no meio, fica como estava. Em um aparelho ainda sem perfil não há segunda pergunta, porque não há o que perder.
+O que está guardado só muda no passo 4. Se a troca falhar no meio, fica como estava. Se o diário deste aparelho não abre, a cópia entra em um banco novo, depois de apagar o antigo ([ADR 0010](0010-apagar-tudo-com-marca.md)). Nesse caminho, as preferências também saem.
+
+Em um aparelho ainda sem perfil não há segunda pergunta, porque não há o que perder.
 
 **O custo da derivação**
 
@@ -77,7 +79,7 @@ O leitor aceita N de 2^14 a 2^18, r = 8 e p de 1 a 4. O limite existe porque o c
 - Mudar o formato pede uma versão nova no byte 6, e o app continua lendo as antigas. `formato.test.ts` guarda uma cópia do formato 1 que precisa abrir sempre.
 - Um app antigo recusa uma cópia feita por um mais novo e pede para atualizar.
 - As regras de hoje valem para uma cópia antiga. Tirar um código do diário ou diminuir um limite de texto faria o app recusar cópias que as famílias já guardaram.
-- Depois de compartilhar, o arquivo cifrado continua na pasta temporária do app até a próxima cópia ou até o sistema limpar. No iPhone, o arquivo escolhido para restaurar também passa por uma pasta temporária.
+- Depois de compartilhar, o arquivo cifrado continua na pasta temporária do app até a próxima cópia ou até o sistema limpar. No iPhone, o arquivo escolhido para restaurar também passa por uma pasta temporária. Apagar tudo limpa as duas ([ADR 0010](0010-apagar-tudo-com-marca.md)).
 - Entrou código nativo no app, e o iPhone baixa o OpenSSL pronto durante o `pod install`, com a soma conferida. O build de desenvolvimento precisa ser compilado de novo.
 - A declaração de exportação das lojas precisa considerar também esta cifra ([ADR 0001](0001-banco-cifrado-fora-do-backup.md)).
 - Nenhuma cópia passou ainda de um iPhone para um Android de verdade, nem o contrário.
