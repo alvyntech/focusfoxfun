@@ -26,6 +26,8 @@ import { TelaResumo } from '@/features/resumo/TelaResumo'
 import { TelaSeguranca } from '@/features/seguranca/TelaSeguranca'
 import NaoEncontrada from '../app/+not-found'
 import { unstable_settings } from '../app/_layout'
+import { ComPerfil } from './apoio/perfil'
+import { Platform } from './apoio/react-native'
 import { renderizar, textoDe, tocar, todos } from './apoio/renderizar'
 
 const router = vi.hoisted(() => ({
@@ -36,6 +38,7 @@ const router = vi.hoisted(() => ({
 }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco: vi.fn() }))
+vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
 vi.mock('expo-router', () => ({
@@ -55,7 +58,9 @@ const raiz = fileURLToPath(new URL('..', import.meta.url))
 const abrir = (Tela: () => React.ReactNode) =>
   renderizar(
     <PreferenciasProvider>
-      <Tela />
+      <ComPerfil>
+        <Tela />
+      </ComPerfil>
     </PreferenciasProvider>,
   )
 
@@ -176,6 +181,28 @@ it.each([
     await tocar(menu!, 'Pressable', nome)
     expect(router.navigate).toHaveBeenLastCalledWith(rota)
     expect(todos(tela, 'Modal')).toEqual([])
+  }
+})
+
+// Só mostra que as molduras pedem o espaço. Se o campo fica à vista, quem diz é o aparelho.
+it.each([
+  ['aba', TelaDiario],
+  ['empilhada', TelaAjustes],
+])('a moldura %s abre espaço para o teclado nos dois sistemas', async (_moldura, Tela) => {
+  try {
+    for (const sistemaAtual of ['ios', 'android'] as const) {
+      Platform.OS = sistemaAtual
+      const tela = await abrir(Tela)
+      const [espaco] = todos(tela, 'KeyboardAvoidingView')
+      expect(espaco!.props).toMatchObject({
+        behavior: 'padding',
+        enabled: sistemaAtual === 'android',
+      })
+      const [rolagem] = todos(espaco!, 'ScrollView')
+      expect(rolagem!.props.automaticallyAdjustKeyboardInsets).toBe(true)
+    }
+  } finally {
+    Platform.OS = 'ios'
   }
 })
 

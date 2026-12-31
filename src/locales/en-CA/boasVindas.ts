@@ -17,4 +17,6 @@ export const boasVindas: Textos['boasVindas'] = {
   },
   oQueNaoFaz:
     'This app does not monitor entries, screen or diagnose. It does not replace therapy or medical care.',
+  semConta: 'This app works without an account or internet. What you write stays on this device.',
+  passo: (atual, total) => `Step ${atual} of ${total}`,
 }

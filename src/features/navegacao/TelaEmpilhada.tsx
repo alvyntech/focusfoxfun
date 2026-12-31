@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router'
 import ArrowLeft from 'lucide-react-native/icons/arrow-left'
 import type { ReactNode } from 'react'
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { BotaoDeIcone } from '@/design-system/BotaoDeIcone'
@@ -9,6 +9,7 @@ import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
 import { useTextos } from '@/features/idioma/useTextos'
+import { RolagemComTeclado } from './RolagemComTeclado'
 
 type Props = { titulo: string; children: ReactNode }
 
@@ -22,30 +23,19 @@ export function TelaEmpilhada({ titulo, children }: Props) {
 
   return (
     <SafeAreaView style={[estilos.tela, { backgroundColor: cores.fundo }]}>
-      {/* No iPhone, quem abre espaço para o teclado é a própria ScrollView. */}
-      <KeyboardAvoidingView
-        behavior="padding"
-        enabled={Platform.OS === 'android'}
-        // O gesto de voltar do VoiceOver, um Z com dois dedos.
-        onAccessibilityEscape={voltar}
-        // Sem fundo nem borda, o React Native descartaria esta view no iPhone, e o gesto junto.
-        collapsable={false}
-        style={estilos.tela}
+      <RolagemComTeclado
+        aoVoltar={voltar}
+        topo={
+          <View style={estilos.topo}>
+            <BotaoDeIcone rotulo={navegacao.voltar} icone={ArrowLeft} aoTocar={voltar} />
+          </View>
+        }
       >
-        <View style={estilos.topo}>
-          <BotaoDeIcone rotulo={navegacao.voltar} icone={ArrowLeft} aoTocar={voltar} />
-        </View>
-        <ScrollView
-          automaticallyAdjustKeyboardInsets
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={estilos.conteudo}
-        >
-          <Texto variante="titulo" cabecalho>
-            {titulo}
-          </Texto>
-          {children}
-        </ScrollView>
-      </KeyboardAvoidingView>
+        <Texto variante="titulo" cabecalho>
+          {titulo}
+        </Texto>
+        {children}
+      </RolagemComTeclado>
     </SafeAreaView>
   )
 }
@@ -53,5 +43,4 @@ export function TelaEmpilhada({ titulo, children }: Props) {
 const estilos = StyleSheet.create({
   tela: { flex: 1 },
   topo: { flexDirection: 'row', paddingHorizontal: ESPACO.p, paddingVertical: ESPACO.pp },
-  conteudo: { padding: ESPACO.g, gap: ESPACO.g },
 })

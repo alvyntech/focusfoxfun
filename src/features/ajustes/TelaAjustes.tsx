@@ -3,13 +3,15 @@ import { Texto } from '@/design-system/Texto'
 import { CartaoDoIdioma } from '@/features/idioma/CartaoDoIdioma'
 import { useTextos } from '@/features/idioma/useTextos'
 import { TelaEmpilhada } from '@/features/navegacao/TelaEmpilhada'
+import { CartaoDoPerfil } from '@/features/perfil/CartaoDoPerfil'
 
-// O idioma já vale. O resto é provisório, até a #33.
+// O perfil e o idioma já valem. O resto é provisório, até a #33.
 export function TelaAjustes() {
   const { ajustes } = useTextos()
 
   return (
     <TelaEmpilhada titulo={ajustes.titulo}>
+      <CartaoDoPerfil />
       <CartaoDoIdioma />
       <Cartao>
         <Texto cor="textoSecundario">{ajustes.emBreve}</Texto>

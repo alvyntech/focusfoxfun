@@ -68,3 +68,24 @@ export const AccessibilityInfo = {
   },
   announceForAccessibilityWithOptions: (texto: string) => sistema.anuncios.push(texto),
 }
+
+const escutasDoApp = new Set<(situacao: string) => void>()
+export const AppState = {
+  addEventListener: (_: 'change', escuta: (situacao: string) => void) => {
+    escutasDoApp.add(escuta)
+    return { remove: () => void escutasDoApp.delete(escuta) }
+  },
+}
+/** Como quando a pessoa sai do app (`background`) e volta (`active`). */
+export const mudarSituacaoDoApp = (situacao: 'active' | 'background') =>
+  escutasDoApp.forEach((escuta) => escuta(situacao))
+
+const escutasDoVoltar: (() => boolean)[] = []
+export const BackHandler = {
+  addEventListener: (_: 'hardwareBackPress', escuta: () => boolean) => {
+    escutasDoVoltar.push(escuta)
+    return { remove: () => void escutasDoVoltar.splice(escutasDoVoltar.indexOf(escuta), 1) }
+  },
+}
+/** O Voltar do Android. Devolve `false` quando ninguém trata e o sistema sai do app. */
+export const apertarVoltar = () => escutasDoVoltar.toReversed().some((escuta) => escuta())

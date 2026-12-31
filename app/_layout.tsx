@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar'
 import { useReduzirMovimento } from '@/design-system/useReduzirMovimento'
 import { PortaDoBanco } from '@/features/banco/PortaDoBanco'
 import { useTemaDaNavegacao } from '@/features/navegacao/useTemaDaNavegacao'
+import { PortaDoPerfil } from '@/features/perfil/PortaDoPerfil'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 
 // Quem chega por um link direto, como pipali://seguranca, também encontra as abas ao voltar.
@@ -25,13 +26,15 @@ function App() {
     <ThemeProvider value={useTemaDaNavegacao()}>
       <StatusBar style="auto" />
       <PortaDoBanco>
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            // A pilha nativa não consulta “reduzir movimento” por conta própria.
-            animation: reduzirMovimento ? 'none' : undefined,
-          }}
-        />
+        <PortaDoPerfil>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              // A pilha nativa não consulta “reduzir movimento” por conta própria.
+              animation: reduzirMovimento ? 'none' : undefined,
+            }}
+          />
+        </PortaDoPerfil>
       </PortaDoBanco>
     </ThemeProvider>
   )
