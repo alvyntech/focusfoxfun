@@ -122,3 +122,7 @@ export function Perguntas() {
 - `escrever()` não segura o segundo toque. Deixe o botão `ocupado` enquanto guarda.
 - O que só vale hoje usa `useHoje()`, de `inicio/useHoje.ts`, dentro do `useCallback` da leitura. Ele muda à meia-noite e quando o app volta ao primeiro plano, e os dados de ontem somem na hora.
 - Nos testes, `tests/apoio/foco.ts` troca o `useFocusEffect`, e `mudarFoco()` simula sair da aba e voltar.
+
+## Resumo
+
+`resumo/useResumo.ts` lê os registros do período, as perguntas e os ajustes, e monta o resumo com `montarResumo()`, de `src/domain/resumo.ts`. O documento está no idioma escolhido para ele, que pode não ser o do app, e o que a família escreveu fica no original. Sessões e brincadeiras não entram ([ADR 0003](../../docs/adr/0003-registrar-sem-interpretar.md)).

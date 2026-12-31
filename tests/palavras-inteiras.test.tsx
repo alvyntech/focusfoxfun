@@ -15,6 +15,7 @@ import { BrincadeiraDaVez } from '@/features/juntos/BrincadeiraDaVez'
 import { TelaJuntos } from '@/features/juntos/TelaJuntos'
 import { TelaMicroaulas } from '@/features/microaulas/TelaMicroaulas'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
+import { TelaResumo } from '@/features/resumo/TelaResumo'
 import { larguraDe, medir } from './apoio/medir'
 import { ComPerfil } from './apoio/perfil'
 import { escolher } from './apoio/preferencias'
@@ -129,14 +130,16 @@ it.each([320, 360, 390])(
 )
 
 it.each([320, 360, 390])(
-  'no Diário, em %s px de largura, nenhuma palavra se parte com a letra de 1x a 2x',
+  'no Diário e no Resumo, em %s px de largura, nenhuma palavra se parte com a letra de 1x a 2x',
   async (largura) => {
     await (aparelho.repositorios as Repositorios).registros.criar({
       ...{ tema: 'alimentacao', dia: '2026-03-10', hora: '11:00' },
       ...{ detalhes: { refeicao: 'almoco' }, observacao: null },
     })
+    await (aparelho.repositorios as Repositorios).perguntas.criar('Quem pode nos orientar agora?')
     const telas = [
       ['', TelaDiario] as const,
+      ['', TelaResumo] as const,
       ...TEMAS_DO_DIARIO.map((tema) => [tema, TelaNovoRegistro] as const),
     ]
     for (const textoMaior of [false, true])
@@ -167,7 +170,7 @@ it.each([320, 360, 390])(
             for (const palavra of textoDe(no).split(' '))
               expect(
                 larguraDe(palavra, no, fontScale),
-                `${palavra}, letra ${fontScale}, texto maior ${textoMaior}, ${tema || 'Diário'}`,
+                `${palavra}, letra ${fontScale}, texto maior ${textoMaior}, ${tema || Tela.name}`,
               ).toBeLessThanOrEqual(direita - esquerda + 0.1)
           }
           await desmontarTudo()

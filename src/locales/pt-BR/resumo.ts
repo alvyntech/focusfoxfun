@@ -1,18 +1,21 @@
 export const resumo = {
   titulo: 'Resumo',
-  emBreve:
-    'Aqui você vai montar uma página com os últimos 14 dias e as perguntas da família para a consulta. Esta parte ainda está em construção.',
   periodo: 'Últimos 14 dias',
+  conteudo: 'O que vai no resumo',
   perguntas: {
     titulo: 'Perguntas da família',
     ajuda: 'Elas ficam aqui até você apagar.',
     nova: 'Nova pergunta',
     exemplo: 'O que gostaria de perguntar ao pediatra?',
     adicionar: 'Adicionar',
+    editar: 'Editar pergunta',
     apagar: 'Apagar pergunta',
+    confirmar: 'Apagar esta pergunta?',
     apagada: 'Pergunta apagada.',
+    vazio: 'Nenhuma pergunta ainda.',
   },
   idioma: 'Idioma do resumo',
+  idiomaNaoTrocou: 'Não foi possível trocar o idioma do resumo agora. Tente de novo.',
   idiomaDoQueFoiEscrito: 'As perguntas e notas ficam no idioma em que foram escritas.',
   soOQueRegistrou: 'As contagens mostram apenas o que a família registrou.',
   previa: 'Prévia',
