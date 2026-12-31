@@ -13,7 +13,7 @@ export const ajustes: Textos['ajustes'] = {
     titulo: 'Préférences sensorielles',
     som: 'Son',
     ajudaDoSom:
-      'Dans Ensemble, le tambour et la note font un son doux quand on les touche. En mode silencieux, ils restent muets.',
+      'Seulement pour le tambour et la note, dans Ensemble. Suit le mode silencieux de l’appareil.',
     animacoes: 'Animations',
     reduzidoNoAparelho: 'La réduction des animations est activée sur votre appareil.',
     textoMaior: 'Texte agrandi',

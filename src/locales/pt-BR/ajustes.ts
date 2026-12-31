@@ -10,8 +10,7 @@ export const ajustes = {
   conforto: {
     titulo: 'Painel sensorial',
     som: 'Som',
-    ajudaDoSom:
-      'Em Juntos, o tambor e a nota fazem um som baixo quando alguém toca neles. No modo silencioso do aparelho, ficam mudos.',
+    ajudaDoSom: 'Só no tambor e na nota, em Juntos. Segue o modo silencioso do aparelho.',
     animacoes: 'Animações',
     reduzidoNoAparelho: 'O aparelho está com movimento reduzido.',
     textoMaior: 'Texto maior',
