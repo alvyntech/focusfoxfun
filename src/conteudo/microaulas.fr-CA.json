@@ -1,0 +1,175 @@
+{
+  "idioma": "fr-CA",
+  "itens": [
+    {
+      "id": "siga-a-curiosidade",
+      "versao": 1,
+      "arte": "flor",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Suivre sa curiosité",
+      "passos": [
+        "Observez un moment. Qu’est-ce que votre enfant explore en ce moment ?",
+        "Approchez-vous sans interrompre le jeu. Si votre enfant fait tourner une roue, essayez avec une autre.",
+        "Dites quelques mots comme « ça tourne ! ». Laissez votre enfant poursuivre le jeu à sa façon."
+      ],
+      "ideia": "Participer à un jeu choisi par mon enfant.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "de-tempo-para-responder",
+      "versao": 1,
+      "arte": "bolhas",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Laisser du temps",
+      "passos": [
+        "Choisissez une chose que votre enfant aime faire avec vous.",
+        "À une pause naturelle, restez près de votre enfant en silence. Évitez de répéter la question.",
+        "Il peut y avoir un geste, une expression ou rien du tout. Suivez le rythme de votre enfant."
+      ],
+      "ideia": "Laisser une pause dans une conversation aujourd’hui.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "um-livro-do-jeito-de-voces",
+      "versao": 1,
+      "arte": "livro",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Un livre à votre façon",
+      "passos": [
+        "Laissez votre enfant choisir la page, même la dernière.",
+        "Commentez un détail qui l’intéresse sans demander de le répéter.",
+        "Revenir à la même page ou fermer le livre fait aussi partie de la lecture."
+      ],
+      "ideia": "Explorer une page ensemble.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "duas-opcoes-de-verdade",
+      "versao": 1,
+      "arte": "bola",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Deux vrais choix",
+      "passos": [
+        "Prenez deux choses que vous pouvez offrir maintenant.",
+        "Montrez les deux et nommez-les. Attendez sans insister.",
+        "Si vous remarquez un choix, proposez l’objet pour vérifier. Acceptez aussi un refus."
+      ],
+      "ideia": "Proposer deux choix pendant le jeu.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "minha-vez-sua-vez",
+      "versao": 1,
+      "arte": "blocos",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Chacun son tour",
+      "passos": [
+        "Choisissez un geste simple, comme tapoter la table.",
+        "Faites le geste une fois et dites « à ton tour ». Attendez.",
+        "Si votre enfant invente un autre geste, essayez de l’imiter. Regarder est aussi un choix."
+      ],
+      "ideia": "Faire un geste à tour de rôle.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "copie-uma-ideia",
+      "versao": 1,
+      "arte": "raposa",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Imiter une idée",
+      "passos": [
+        "Remarquez un son ou un mouvement que votre enfant fait déjà.",
+        "Faites quelque chose de semblable à côté, sans demander un contact visuel.",
+        "Si le geste change, vous pouvez changer aussi. Arrêtez si votre enfant s’éloigne."
+      ],
+      "ideia": "Accompagner un mouvement spontané.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "uma-cancao-com-espaco",
+      "versao": 1,
+      "arte": "musica",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Une chanson avec des pauses",
+      "passos": [
+        "Choisissez un air connu ou une suite de gestes.",
+        "Arrêtez-vous un instant avant un passage familier.",
+        "Si votre enfant participe, suivez son idée. Si votre enfant préfère écouter, continuez sans pression."
+      ],
+      "ideia": "Faire une pause dans une chanson.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "conte-o-que-aconteceu",
+      "versao": 1,
+      "arte": "sol",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Raconter un moment",
+      "passos": [
+        "Choisissez un petit moment, comme ouvrir une fenêtre.",
+        "Décrivez ce qui se passe en quelques mots. « Voilà le soleil ! »",
+        "Laissez votre enfant montrer ce qu’il remarque. Vous pouvez aussi simplement observer."
+      ],
+      "ideia": "Décrire un moment du quotidien en quelques mots.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "pausa-tambem-e-escolha",
+      "versao": 1,
+      "arte": "chuva",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Une pause est aussi un choix",
+      "passos": [
+        "Remarquez si votre enfant détourne la tête, repousse un objet ou veut partir.",
+        "Arrêtez le jeu et laissez de l’espace. Vous pouvez dire « on arrête ».",
+        "Laissez votre enfant choisir la suite, maintenant ou un autre jour."
+      ],
+      "ideia": "Respecter une pause sans demander un autre tour.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "avise-antes-de-mudar",
+      "versao": 1,
+      "arte": "pipa",
+      "faixas": ["abaixo_de_2", "2_a_3", "4_a_5"],
+      "titulo": "Annoncer un changement",
+      "passos": [
+        "Choisissez un changement familier, comme ranger le livre avant de sortir.",
+        "Montrez la suite. « On ferme le livre et on prend nos souliers. »",
+        "Laissez le temps de finir. Si le plan change, expliquez la nouvelle suite."
+      ],
+      "ideia": "Annoncer la prochaine étape d’une routine.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    }
+  ]
+}

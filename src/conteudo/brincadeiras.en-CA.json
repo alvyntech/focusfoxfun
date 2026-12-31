@@ -1,0 +1,173 @@
+{
+  "idioma": "en-CA",
+  "itens": [
+    {
+      "id": "bolhas",
+      "versao": 1,
+      "arte": "bolhas",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Bubbles in the air",
+      "paraOAdulto": "Tap a bubble and say “pop”. Wait. If your child seems interested, offer another turn. Watching is fine too.",
+      "convite": "Tap the bubbles",
+      "ideiaParaDepois": "Make pretend bubbles with your hands. Let your child decide whether to keep going.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "uma-torre-a-dois",
+      "versao": 1,
+      "arte": "blocos",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "A tower for two",
+      "paraOAdulto": "Place the first block. Say “my turn” and offer your child the next turn. Follow their lead if they want to place them all.",
+      "convite": "Tap to stack",
+      "ideiaParaDepois": "Stack cushions on the floor and knock the tower down together.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "flor-que-se-abre",
+      "versao": 1,
+      "arte": "flor",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "A flower opens",
+      "paraOAdulto": "Close your hand like a flower bud. As you tap, slowly open your fingers. Let your child set the pace or just watch.",
+      "convite": "Open and close the flower",
+      "ideiaParaDepois": "Open and close your hands like two flowers in a garden.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "bola-vai-e-vem",
+      "versao": 1,
+      "arte": "bola",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Roll it back",
+      "paraOAdulto": "Show the ball moving across. Pause before offering to send it back. Your child might have a different direction in mind.",
+      "convite": "Roll the ball",
+      "ideiaParaDepois": "Sit on the floor and roll a soft ball back and forth.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "cade-a-raposa",
+      "versao": 1,
+      "arte": "raposa",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Where’s the fox?",
+      "paraOAdulto": "Tap to hide the fox and ask “where did it go?”. Pause briefly. Keep the fox in view if your child prefers.",
+      "convite": "Hide and find the fox",
+      "ideiaParaDepois": "Hide your face behind your hands and slowly peek out if your child likes the game.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "nosso-tambor",
+      "versao": 1,
+      "arte": "tambor",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Our drum",
+      "paraOAdulto": "Tap once and wait. Copy the rhythm your child makes. This can be a quiet game too.",
+      "convite": "Tap the drum",
+      "ideiaParaDepois": "Make a gentle beat with your fingers on a table or your lap.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "bola-ou-livro",
+      "versao": 1,
+      "arte": "livro",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Ball or book?",
+      "paraOAdulto": "Show both pictures. Notice a glance, sound or gesture. Name what caught your child’s attention. No choice is fine too.",
+      "convite": "Choose a picture",
+      "ideiaParaDepois": "Offer two familiar objects. If your child chooses one, explore it together.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "sol-e-chuva",
+      "versao": 1,
+      "arte": "sol",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Sun and rain",
+      "paraOAdulto": "Make up one gesture for sun and another for rain. Copy your child’s gesture and see what they do next.",
+      "convite": "Change the weather",
+      "ideiaParaDepois": "Look out the window. Make a gesture that matches today’s sky.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "pequeno-jardim",
+      "versao": 1,
+      "arte": "planta",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "A little garden",
+      "paraOAdulto": "Each time you tap, show the plant growing with your hand. Pause to see whether your child wants a turn.",
+      "convite": "Grow the garden",
+      "ideiaParaDepois": "Pretend to be tiny seeds and stretch up into trees.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "voa-pipa",
+      "versao": 1,
+      "arte": "pipa",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "Fly a kite",
+      "paraOAdulto": "Follow the kite with your hand. Say “up high” and “down low” as it moves. Follow your child’s ideas.",
+      "convite": "Fly the kite",
+      "ideiaParaDepois": "Let your hand be a kite and explore an imaginary sky.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "um-som-uma-pausa",
+      "versao": 1,
+      "arte": "musica",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "A tune and a pause",
+      "paraOAdulto": "Hum a short familiar tune or just do the actions. Pause to give your child space to continue, change it or stop.",
+      "convite": "Tap the note",
+      "ideiaParaDepois": "Pick a song and pause in the middle of an action.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    },
+    {
+      "id": "antes-e-depois",
+      "versao": 1,
+      "arte": "refeicao",
+      "faixas": ["2_a_3", "4_a_5"],
+      "titulo": "First and then",
+      "paraOAdulto": "Look at the two pictures in order. Tell a short story like “first a snack, then a book”. Switch them if you like.",
+      "convite": "Swap the order",
+      "ideiaParaDepois": "Choose two things to do now. Talk about what comes first and what comes next.",
+      "revisoes": {
+        "profissional": null,
+        "pessoaAutista": null
+      }
+    }
+  ]
+}
