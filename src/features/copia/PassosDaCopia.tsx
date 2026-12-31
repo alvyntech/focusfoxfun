@@ -51,7 +51,10 @@ export function PassosDaCopia({ lerAtual, aoTrocar }: Props) {
   // Uma segunda pergunta do sistema, respondida depois, traria a cópia por cima do que veio em seguida.
   const trocou = useRef(false)
   const emCurso = useRef(false)
-  useAnuncioNoIOS(etapa.tipo === 'conferir' ? trazer.conferir : undefined)
+  // A tela troca sem o leitor saber. Ele ouve o que ela pede agora.
+  useAnuncioNoIOS(
+    { arquivo: undefined, senha: trazer.senha, conferir: trazer.conferir }[etapa.tipo],
+  )
 
   async function tentar(semMotivo: 'nao-leu' | 'nao-trocou', acao: () => Promise<void>) {
     if (emCurso.current) return
