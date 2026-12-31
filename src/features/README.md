@@ -23,7 +23,7 @@ As duas molduras rolam e abrem espaço para o teclado, por meio de `RolagemComTe
 
 Em outra aba, o Voltar do Android leva ao Início antes de sair do app. Um endereço que não existe abre o Início.
 
-O início abre com a microaula (tela B). É o desempate do PRD, e [a decisão](../../docs/validacao/decisao-tela-inicial.md) será revista quando houver testes com famílias.
+O início abre com a microaula (tela B). É o desempate do PRD, e [a decisão](../../docs/validacao/decisao-tela-inicial.md) será revista quando houver testes com famílias. O botão da microaula cabe sem rolar em 320 × 568, e um teste mede isso com `tests/apoio/medir.ts`. Por isso, o que aparece só às vezes, como a sessão em andamento e a ideia de hoje, vem depois dela.
 
 ## Boas-vindas e perfil
 
