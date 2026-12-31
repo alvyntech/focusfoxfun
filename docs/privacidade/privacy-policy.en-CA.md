@@ -1,6 +1,6 @@
 # Pipali privacy policy
 
-> **Draft of December 31, 2026. Not in effect and not published.** No lawyer has read this text, and no native speaker has reviewed the English. Items in brackets still need to be filled in. The section “Pilot version only” describes a plan that is not in the app yet ([#49](https://github.com/alvyntech/pipali/issues/49)). [Português](politica-de-privacidade.md) · [Français](politique-de-confidentialite.fr-CA.md)
+> **Draft of December 31, 2026. Not in effect and not published.** No lawyer has read this text, and no native speaker has reviewed the English. Items in brackets still need to be filled in. The section “Pilot version only” follows the code and has not been checked on a device yet ([#49](https://github.com/alvyntech/pipali/issues/49)). [Português](politica-de-privacidade.md) · [Français](politique-de-confidentialite.fr-CA.md)
 
 **In short.** Your journal stays encrypted on your device. Pipali has no accounts, no ads and no usage tracking, and we do not receive what you write. Something leaves the app only when you send it.
 
@@ -64,9 +64,9 @@ In **Safety**, the buttons open the phone or the browser. Whoever answers sees t
 
 ## Pilot version only
 
-*A plan, not in the app yet.* Once a week, if you allow it, the device itself shows the notice “Pipali: how was your week?”. Saying no does not block anything.
+If you turn on the reminder in Settings and allow it, the device itself shows the notice “Pipali: how was your week?” once a week, four times. Saying no does not block anything, and you can turn it off at any time.
 
-Tapping it opens an email in your own email app, addressed to [pilot email, to be filled in], with the days of use, the sessions and the question “how did it go?”. The nickname and the contents of your journal are not included. You can change anything, and you send it only if you want to. The app does not keep your answer.
+When you tap it, the app shows the message for that week: the dates, how many days you used the app, how many Together sessions you did and the question “How did it go?”. A button opens it in your own email app, addressed to [pilot email, to be filled in]. The nickname and the contents of your journal are not included. You can change anything, and you send it only if you want to. The app does not keep your answer.
 
 When you send it, we receive the message, your email address and the name it shows. We use this only for the pilot, as the [pilot agreement](pilot-agreement.en-CA.md) explains. The public version will not have this notice.
 
@@ -85,7 +85,7 @@ We do not sell this information or use it in advertising.
 ## How to delete
 
 - **An entry or a question:** open it and delete it. It is removed right away, and this cannot be undone.
-- **Everything:** in Settings, **See how to delete everything**. The app explains, asks you to confirm and deletes the database, the key, the settings and the temporary files. This cannot be undone.
+- **Everything:** in Settings, **See how to delete everything**. The app explains, asks you to confirm and deletes the database, the key, the settings and the temporary files. In the pilot, it also cancels the reminder. This cannot be undone.
 - **What already left the app** stays where it is. Delete each file there.
 - **Uninstalling on iPhone** can leave the key in the system’s secure storage. It does not show anything from your journal. To remove it, use **Delete everything** first.
 

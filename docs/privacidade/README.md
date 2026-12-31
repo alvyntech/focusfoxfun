@@ -28,7 +28,7 @@ O que a política diz do TestFlight e do teste fechado vem da [página do TestFl
 - [ ] Preencher os colchetes: razão social, responsável pela privacidade, contatos, prazos, onde as mensagens ficam e quem as lê
 - [ ] Revisão jurídica dos cinco textos, com as [dúvidas](duvidas-juridicas.md) D1, D2, D5, D6, D9, D10 e D11
 - [ ] Revisão nativa em inglês e em francês
-- [ ] Conferir “Só na versão do piloto” e o termo com a [#49](https://github.com/alvyntech/pipali/issues/49) pronta, inclusive as palavras do aviso e do e-mail em cada idioma e o apagamento do aviso agendado em **Apagar tudo**
+- [ ] Conferir em aparelho o que “Só na versão do piloto” e o termo dizem do lembrete, inclusive o cancelamento em **Apagar tudo**. Os textos já seguem o código da [#49](https://github.com/alvyntech/pipali/issues/49)
 - [ ] Conferir em aparelho o que os textos dizem de backup, arquivos temporários, lista de recentes e apagar tudo
 - [ ] Conferir as permissões do Android no pacote final. O projeto gerado declara algumas que o app não pede nem usa, e a loja pode mostrá-las
 - [ ] Fazer a avaliação de impacto
