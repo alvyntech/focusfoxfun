@@ -1,6 +1,8 @@
 # Backlog do Pipali até a v1
 
-Rascunho das issues, a partir do [PRD](../prd-pipali.md) e do [protótipo](../prototype/README.md). Os códigos `E1` e `T01` servem só para ligar os itens neste arquivo. No GitHub, eles viram o número da issue.
+Ponto de partida das [issues](https://github.com/alvyntech/pipali/issues), escrito a partir do [PRD](../prd-pipali.md) e do [protótipo](../prototype/README.md). O andamento e as mudanças ficam no [board](https://github.com/orgs/alvyntech/projects/12), não neste arquivo.
+
+Os épicos E1 a E7 são as issues #1 a #7. As tarefas T01 a T40 são as issues #8 a #47, na mesma ordem.
 
 ## Repositório
 

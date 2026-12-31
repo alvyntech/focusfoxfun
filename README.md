@@ -8,7 +8,7 @@ O primeiro mercado é Ontário, no Canadá, com atenção às famílias recém-c
 
 **Situação:** o protótipo está pronto. O app para iOS e Android ainda não começou. As atividades e microaulas são exemplos, sem revisão profissional nem de pessoas autistas. Pipali é um nome em teste.
 
-[Protótipo](docs/prototype/README.md) · [PRD](docs/prd-pipali.md) · [Issues](../../issues) · [In English](#in-english) · [En français](#en-français)
+[Protótipo](docs/prototype/README.md) · [PRD](docs/prd-pipali.md) · [Board](https://github.com/orgs/alvyntech/projects/12) · [Issues](../../issues) · [In English](#in-english) · [En français](#en-français)
 
 ![Telas Início, Juntos, Diário e Resumo do protótipo, com dados fictícios](docs/design/media/telas-do-prototipo.png)
 
@@ -54,7 +54,7 @@ Expo, React Native e TypeScript, com SQLite local e PDF gerado no aparelho. O co
 |---|---|
 | [PRD](docs/prd-pipali.md) | Público, requisitos, critérios de aceite, limites e validação |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
-| [Backlog da v1](docs/drafts/backlog-v1.md) | Marcos, épicos e tarefas até a primeira versão pública |
+| [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |
 
 ## Privacidade neste repositório
