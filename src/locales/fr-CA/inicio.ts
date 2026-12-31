@@ -5,7 +5,7 @@ export const inicio: Textos['inicio'] = {
   microaula: {
     titulo: 'Mini-leçon du jour',
     descricao: 'Trois minutes de lecture et une idée à essayer sans écran.',
-    abrir: 'Voir les mini-leçons',
+    ler: 'Lire la mini-leçon',
   },
   diario: {
     titulo: 'Journal express',
@@ -16,6 +16,10 @@ export const inicio: Textos['inicio'] = {
     titulo: 'Ensemble',
     descricao: 'Trois petits jeux à deux, à votre rythme.',
     abrir: 'Voir les jeux',
+  },
+  sessaoAberta: {
+    titulo: 'Séance en cours',
+    continuar: 'Reprendre la séance',
   },
   ideiaDeHoje: {
     titulo: 'L’idée du jour',

@@ -1,16 +1,31 @@
 import { act } from 'react'
+import { View } from 'react-native'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { listarMicroaulas } from '@/conteudo'
+import { listarBrincadeiras, listarMicroaulas } from '@/conteudo'
 import { conexaoDeTeste } from '@/data/banco/conexao-de-teste'
 import { migrar } from '@/data/banco/migrar'
 import { criarRepositorios, type Repositorios } from '@/data/repositorios'
+import type { IdiomaLiberado } from '@/domain/conteudo'
+import { FAIXAS_ETARIAS, type FaixaEtaria } from '@/domain/faixa-etaria'
+import { ABAS } from '@/features/navegacao/abas'
+import { BarraDeAbas } from '@/features/navegacao/BarraDeAbas'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 import { mudarFoco } from '../../../tests/apoio/foco'
+import { medir } from '../../../tests/apoio/medir'
 import { ComPerfil } from '../../../tests/apoio/perfil'
 import { escolher } from '../../../tests/apoio/preferencias'
-import { mudarSituacaoDoApp } from '../../../tests/apoio/react-native'
-import { desmontarTudo, renderizar, textoDe } from '../../../tests/apoio/renderizar'
+import { mudarSituacaoDoApp, sistema } from '../../../tests/apoio/react-native'
+import { margens } from '../../../tests/apoio/react-native-safe-area-context'
+import {
+  achar,
+  desmontarTudo,
+  nomeDe,
+  renderizar,
+  textoDe,
+  tocar,
+  todos,
+} from '../../../tests/apoio/renderizar'
 import { TelaInicial } from './TelaInicial'
 
 const aparelho = vi.hoisted(() => ({ repositorios: undefined as unknown }))
@@ -39,11 +54,23 @@ const passar = (ms = 0) =>
     for (let volta = 0; volta < 20; volta++) await new Promise((seguir) => setImmediate(seguir))
   })
 
-async function abrir() {
+const abas = {
+  state: { index: 0, routes: ABAS.map(({ rota }) => ({ key: rota, name: rota })) },
+  emitter: { emit: () => ({ defaultPrevented: false }) },
+  navigateToTab: () => {},
+} as unknown as Parameters<typeof BarraDeAbas>[0]
+
+/** A tela com a barra das abas embaixo, como no app, para medir o que sobra. */
+async function abrir(faixa: FaixaEtaria = '2_a_3') {
   const tela = await renderizar(
     <PreferenciasProvider>
-      <ComPerfil>
-        <TelaInicial />
+      <ComPerfil perfil={{ apelido: null, faixa }}>
+        <View style={{ flex: 1 }}>
+          <View style={{ flex: 1 }}>
+            <TelaInicial />
+          </View>
+          <BarraDeAbas {...abas} />
+        </View>
       </ComPerfil>
     </PreferenciasProvider>,
   )
@@ -61,6 +88,7 @@ beforeEach(async () => {
   await migrar(conexao)
   repositorios = criarRepositorios(conexao, { novoId: () => 'id', agora: () => new Date() })
   aparelho.repositorios = repositorios
+  await repositorios.perfil.guardar({ apelido: null, faixa: '2_a_3' })
 })
 
 afterEach(async () => {
@@ -118,5 +146,145 @@ describe('a ideia de hoje', () => {
     await passar(60_000)
     expect(textoDe(tela)).toContain('Nada foi apagado.')
     expect(textoDe(tela)).not.toContain(primeira.ideia)
+  })
+
+  it.each(['Fizemos', 'Tirar de hoje'])(
+    '“%s” tira a ideia, sem deixar histórico',
+    async (botao) => {
+      await repositorios.microaulas.tentarHoje(primeira.id)
+      const leituras = await repositorios.microaulas.leituras()
+      const tela = await abrir()
+      await tocar(tela, 'Pressable', botao)
+      await passar()
+      expect(textoDe(tela)).not.toContain(primeira.ideia)
+      expect(textoDe(tela)).toContain('A ideia saiu da tela inicial.')
+      expect(await repositorios.microaulas.ideiaDeHoje()).toBeNull()
+      // A leitura já contava antes do toque, e nada mais foi anotado.
+      expect(await repositorios.microaulas.leituras()).toEqual(leituras)
+
+      // Uma ideia nova aparece no lugar do aviso.
+      await act(async () => mudarFoco(false))
+      await repositorios.microaulas.tentarHoje(segunda.id)
+      await act(async () => mudarFoco(true))
+      await passar()
+      expect(textoDe(tela)).toContain(segunda.ideia)
+      expect(textoDe(tela)).not.toContain('A ideia saiu')
+    },
+  )
+
+  it('se não der para tirar, avisa, e a ideia continua', async () => {
+    await repositorios.microaulas.tentarHoje(primeira.id)
+    vi.spyOn(repositorios.microaulas, 'tirarIdeia').mockRejectedValueOnce(new Error('disco'))
+    const tela = await abrir()
+    await tocar(tela, 'Pressable', 'Fizemos')
+    await passar()
+    expect(textoDe(tela)).toContain('Não foi possível salvar agora.')
+    expect(textoDe(tela)).toContain(primeira.ideia)
+  })
+})
+
+const botoes = (tela: Parameters<typeof todos>[0]) => todos(tela, 'Pressable').map(nomeDe)
+const TRES = listarBrincadeiras('2_a_3', 'pt-BR')
+  .slice(0, 3)
+  .map(({ id }) => id)
+
+describe('os caminhos', () => {
+  it.each([
+    ['Ler a microaula', { pathname: '/microaula/[id]', params: { id: primeira.id } }],
+    ['Ver diário', '/diario'],
+    ['Ver brincadeiras', '/juntos'],
+    ['Ver resumo', '/resumo'],
+  ])('“%s” abre a tela certa', async (botao, rota) => {
+    await tocar(await abrir(), 'Pressable', botao)
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(rota)
+  })
+
+  it('a microaula do dia só muda no dia seguinte ao da leitura', async () => {
+    await repositorios.microaulas.marcarLida(primeira.id)
+    const tela = await abrir()
+    expect(textoDe(tela)).toContain(primeira.titulo)
+    await passar(60_000)
+    expect(textoDe(tela)).toContain(segunda.titulo)
+  })
+
+  it('sem conseguir ler o banco, a microaula e os caminhos continuam ali', async () => {
+    vi.spyOn(repositorios.microaulas, 'leituras').mockRejectedValue(new Error('disco'))
+    const tela = await abrir()
+    expect(textoDe(tela)).toContain('Nada foi apagado.')
+    expect(botoes(tela)).toEqual(expect.arrayContaining(['Ler a microaula', 'Ver diário']))
+  })
+})
+
+describe('uma sessão em andamento', () => {
+  it('aparece com a brincadeira da vez e volta para ela', async () => {
+    await repositorios.sessoes.comecar(TRES)
+    await repositorios.sessoes.marcar(0, 'feita')
+    const tela = await abrir()
+    expect(textoDe(tela)).toContain('Sessão em andamentoBrincadeira 2 de 3')
+    expect(botoes(tela)).not.toContain('Ver brincadeiras')
+    await tocar(tela, 'Pressable', 'Continuar a sessão')
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith('/sessao')
+  })
+
+  it('não aparece se não houver nenhuma', async () => {
+    expect(textoDe(await abrir())).not.toContain('Sessão em andamento')
+  })
+})
+
+it('abaixo de 2 anos, nada convida a criança, nem uma sessão que ficou aberta', async () => {
+  await repositorios.sessoes.comecar(TRES)
+  // Só a tela sabe da faixa nova: no app, o repositório já teria encerrado a sessão.
+  const tela = await abrir('abaixo_de_2')
+  const inicio = textoDe(todos(tela, 'ScrollView')[0]!)
+  expect(inicio).not.toMatch(/Juntos|brincadeira(s)? curta|Sessão|Brincadeira/)
+  expect(inicio).toContain('Nesta idade, só o adulto usa o app.')
+  expect(botoes(tela)).toEqual(
+    expect.arrayContaining(['Ler a microaula', 'Ver diário', 'Ver resumo']),
+  )
+})
+
+// A conta usa o motor de layout do React Native e as medidas das fontes do app. Não substitui um aparelho.
+describe('em 320 × 568, a ação principal aparece sem rolar', () => {
+  const normais = { ...margens }
+  const largura = sistema.largura
+  afterEach(() => {
+    Object.assign(margens, normais)
+    sistema.largura = largura
+  })
+
+  it.each([
+    ['iPhone com botão de início', { top: 20, bottom: 0 }],
+    ['Android com três botões', { top: 24, bottom: 48 }],
+  ])('%s, com qualquer microaula, nos dois idiomas e em todas as faixas', async (_nome, bordas) => {
+    Object.assign(margens, bordas)
+    sistema.largura = 320
+    // Tudo o que pode aparecer junto, para nada empurrar o botão.
+    await repositorios.sessoes.comecar(TRES)
+    await repositorios.microaulas.tentarHoje(primeira.id)
+    const leituras = vi.spyOn(repositorios.microaulas, 'leituras')
+
+    for (const [idioma, botao] of [
+      ['pt-BR', 'Ler a microaula'],
+      ['en-CA', 'Read the mini lesson'],
+    ] as [IdiomaLiberado, string][]) {
+      for (const faixa of FAIXAS_ETARIAS) {
+        const aulas = listarMicroaulas(faixa, idioma)
+        for (const [posicao, { titulo }] of aulas.entries()) {
+          escolher({ idioma })
+          leituras.mockResolvedValue(
+            aulas.slice(0, posicao).map(({ id }) => ({ microaula: id, dia: '2026-03-01' })),
+          )
+          const tela = await abrir(faixa)
+          expect(textoDe(tela)).toContain(titulo)
+          const caixa = medir(todos(tela, 'View')[0]!, { largura: 320, altura: 568 })
+          const rolagem = caixa(todos(tela, 'ScrollView')[0]!)
+          const acao = caixa(achar(tela, 'Pressable', botao))
+          expect(acao.base).toBeLessThanOrEqual(rolagem.base)
+          expect(acao.topo).toBeGreaterThanOrEqual(rolagem.topo)
+          expect(acao.direita).toBeLessThanOrEqual(320)
+          await desmontarTudo()
+        }
+      }
+    }
   })
 })

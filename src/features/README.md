@@ -15,7 +15,7 @@ Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova 
 | Endereço | Tela |
 |---|---|
 | `/`, `/juntos`, `/microaulas`, `/diario`, `/resumo` | As abas, em `app/(abas)/`. Usam a moldura `TelaDeAba`, que traz o menu |
-| `/ajustes`, `/seguranca` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
+| `/ajustes`, `/seguranca`, `/exportar`, `/guardar-copia`, `/trazer-copia`, `/apagar-tudo` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
 | `/microaula/[id]` | A leitura de uma microaula. Abre por cima das abas, e um id fora do catálogo leva à lista |
 | `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
 
@@ -23,7 +23,7 @@ As duas molduras rolam e abrem espaço para o teclado, por meio de `RolagemComTe
 
 Em outra aba, o Voltar do Android leva ao Início antes de sair do app. Um endereço que não existe abre o Início.
 
-O início abre com a microaula (tela B). É o desempate do PRD, e [a decisão](../../docs/validacao/decisao-tela-inicial.md) será revista quando houver testes com famílias.
+O início abre com a microaula (tela B). É o desempate do PRD, e [a decisão](../../docs/validacao/decisao-tela-inicial.md) será revista quando houver testes com famílias. O botão da microaula cabe sem rolar em 320 × 568, e um teste mede isso com `tests/apoio/medir.ts`. Por isso, o que aparece só às vezes, como a sessão em andamento e a ideia de hoje, vem depois dela.
 
 ## Boas-vindas e perfil
 
@@ -37,9 +37,19 @@ const { perfil, guardarPerfil } = usePerfil() // perfil: { apelido, faixa }
 
 As boas-vindas não são uma rota, e nelas não há `useRouter`, `useLeitura` nem `usePerfil`.
 
-**Para trazer uma cópia ([#48](https://github.com/alvyntech/pipali/issues/48)):** o botão entra no primeiro passo de `boas-vindas/TelaBoasVindas.tsx`, depois de “Começar”, no lugar marcado por um comentário. Abra um `Dialogo`. Depois de restaurar, `PortaDoPerfil` precisa ler o perfil de novo, como já faz em “Tentar de novo”, somando 1 a `tentativa`.
+`conforto/ControlesDeConforto.tsx` são os controles de som, animações, texto maior e tema, no último passo e em Ajustes.
 
-`conforto/ControlesDeConforto.tsx` são os controles de som, animações e tema do último passo. Ajustes pode usar os mesmos.
+## Cópia cifrada
+
+Em `copia/`. As boas-vindas e Ajustes levam a ela, e `CartaoDaCopia` é a entrada em Ajustes. `PassosDaCopia` traz uma cópia em três passos: arquivo, senha e conferência. O que está no aparelho só muda no último toque.
+
+Depois de trocar tudo o que está no banco, chame `useRecarregarDados()`, de `perfil/useRecarregarDados.ts`. Ele lê o perfil de novo e refaz as telas abertas. Uma cópia não traz o idioma, o tema nem o movimento: o motivo está no [ADR 0009](../../docs/adr/0009-formato-da-copia-cifrada.md).
+
+## Apagar tudo e recomeçar
+
+`useApagarTudo()`, de `banco/PortaDoBanco.tsx`, apaga o banco, a chave, as preferências e os arquivos temporários, e o app volta às boas-vindas. Pergunte antes de chamar. `CartaoDeApagar` é a entrada em Ajustes e só abre a tela.
+
+Quando o diário não abre e tentar de novo não resolve, `TelaBancoIndisponivel` oferece **Trazer uma cópia** e **Começar de novo**. As duas confirmam duas vezes, e o app tenta abrir mais uma vez antes de apagar.
 
 ## Juntos
 
@@ -52,6 +62,18 @@ Para tirar uma tela da frente, use `router.dismissTo()` ou `<IrPara rota="…" /
 ## Preferências
 
 `usePreferencias()`, de `preferencias/PreferenciasProvider.tsx`, lê e muda o idioma, o tema, o movimento e o texto maior. Vale na hora e antes de o banco abrir. Para o idioma, use `useIdioma()` e `useTextos()`, de `idioma/`. Nos testes de telas, troque o arquivo do aparelho pelo de `tests/apoio/preferencias.ts`.
+
+## Segurança
+
+Os telefones, as páginas e as datas ficam em [`src/domain/contatos.ts`](../domain/contatos.ts), um conjunto por região, e vão dentro do app. Confira cada um na página oficial antes de cada distribuição. A região é uma escolha do adulto: não siga o idioma nem o diário.
+
+`<AcaoExterna>`, de `seguranca/`, liga ou abre uma página. Se o aparelho não abrir, mostra o número ou o endereço para copiar.
+
+## Exportar
+
+`/exportar` gera um JSON com tudo, no idioma do app, e abre a folha de compartilhamento. O arquivo pode ser lido por qualquer pessoa e não serve para restaurar. Ele tem `versao`: suba `VERSAO_DA_EXPORTACAO` quando a forma mudar.
+
+`apagarExportados()`, de `exportar/arquivo.ts`, tira o arquivo temporário. Roda depois de compartilhar, antes do próximo e quando o app abre.
 
 ## Ler e guardar no banco
 
