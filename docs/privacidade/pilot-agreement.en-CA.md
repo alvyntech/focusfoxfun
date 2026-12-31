@@ -1,6 +1,6 @@
 # Pipali pilot agreement
 
-> **Draft of December 31, 2026, pending legal review. Do not use yet.** No lawyer has read this text, and no native speaker has reviewed the English. The weekly reminder is a plan that is not in the app yet ([#49](https://github.com/alvyntech/pipali/issues/49)). Fill in the brackets in a copy kept outside this public repository. [Português](termo-do-piloto.md)
+> **Draft of December 31, 2026, pending legal review. Do not use yet.** No lawyer has read this text, and no native speaker has reviewed the English. The weekly reminder has not been checked on a device yet ([#49](https://github.com/alvyntech/pipali/issues/49)). Fill in the brackets in a copy kept outside this public repository. [Português](termo-do-piloto.md)
 
 ## Using Pipali for four weeks
 
@@ -18,9 +18,9 @@ You have been invited to use an app that is being tested. Take your time and ask
 - One conversation at the start and one at the end, [length, to be filled in] each.
 - One email a week, if you want to send it.
 
-**What we ask by email.** Which days you used the app, how many Together sessions you did and how it went. The app prepares the message with the days and the sessions. A day of use is one when you wrote an entry, did a session or read a mini lesson. You read, change or delete anything before sending, and nothing goes out unless you tap send.
+**What we ask by email.** How many days you used the app, how many Together sessions you did and how it went. The app prepares the message with the days and the sessions. A day of use is one when you wrote an entry, did a session or read a mini lesson. You read, change or delete anything before sending, and nothing goes out unless you tap send.
 
-**The reminder.** If you allow it, your device shows “Pipali: how was your week?” once a week. You can say no, or turn it off in your device settings, and nothing in the app stops working.
+**The reminder.** If you turn it on in **Settings** and allow it, your device shows “Pipali: how was your week?” once a week. There are four reminders, and then they stop on their own. You can say no, or turn it off in **Settings**, and nothing in the app stops working.
 
 **What we ask in the conversations.** What helped, what was confusing, whether there was an appointment during the pilot and whether the summary was used. You can skip any question. [How to ask the professional who saw the summary whether it saved time, to be decided.]
 
@@ -63,7 +63,7 @@ We store this in [service and country]. Only [names or roles] have access. We do
 
 You can leave at any time without giving a reason. Write “I want to leave” to the contact above, or just stop replying.
 
-- We will send no more messages. The reminder comes from your device, and we cannot turn it off from here: turn it off in your device settings or uninstall the app.
+- We will send no more messages. The reminder comes from your device, and we cannot turn it off from here: turn it off in **Settings**, in Pipali, or uninstall the app.
 - Your journal stays with you. Save a copy or an export if you want to keep it, and use **Delete everything** before you uninstall.
 - You can ask to see, correct or delete your emails and the notes from our conversations. Once findings have been combined without identifying anyone, we cannot separate your part.
 

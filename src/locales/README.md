@@ -46,6 +46,8 @@ Cada funcionalidade mexe só no próprio arquivo, para que trabalhos em paralelo
 - `emBreve` é o aviso das telas provisórias. Tire a chave dos três idiomas quando a tela ficar pronta.
 - As palavras são as do [glossário](../../docs/GLOSSARY.md).
 
+Os textos que só o piloto usa ficam em `piloto/`, um arquivo por idioma, fora de `Textos`. Assim eles não vão no pacote público.
+
 ## O que é conferido
 
 - `textos.test.ts` acusa chave que falta, texto vazio, texto igual ao português e valor esquecido no meio de uma frase, nos três idiomas. Se um texto for mesmo igual, como “Menu”, inclua-o em `IGUAIS_DE_PROPOSITO`.

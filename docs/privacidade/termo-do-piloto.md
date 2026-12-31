@@ -1,6 +1,6 @@
 # Termo do piloto do Pipali
 
-> **Rascunho de 31/12/2026, pendente de revisão jurídica. Não use ainda.** Nenhum advogado leu este texto. O lembrete semanal é um plano que ainda não está no app ([#49](https://github.com/alvyntech/pipali/issues/49)). Preencha os colchetes em uma cópia fora deste repositório, que é público. [English](pilot-agreement.en-CA.md)
+> **Rascunho de 31/12/2026, pendente de revisão jurídica. Não use ainda.** Nenhum advogado leu este texto. O lembrete semanal ainda não foi conferido em aparelho ([#49](https://github.com/alvyntech/pipali/issues/49)). Preencha os colchetes em uma cópia fora deste repositório, que é público. [English](pilot-agreement.en-CA.md)
 
 ## Usar o Pipali por quatro semanas
 
@@ -18,9 +18,9 @@ Você recebeu um convite para usar um app em teste. Leia com calma e pergunte o 
 - Uma conversa no início e outra no fim, de [duração, a preencher] cada uma.
 - Uma mensagem por semana, por e-mail, se você quiser enviar.
 
-**O que perguntamos por e-mail.** Em que dias você usou o app, quantas sessões de Juntos fizeram e como foi. O app prepara a mensagem com os dias e as sessões. Conta como dia de uso aquele em que você escreveu um registro, fez uma sessão ou leu uma microaula. Você lê, muda ou apaga o que quiser antes de enviar, e nada sai sem você tocar em enviar.
+**O que perguntamos por e-mail.** Quantos dias você usou o app, quantas sessões de Juntos fizeram e como foi. O app prepara a mensagem com os dias e as sessões. Conta como dia de uso aquele em que você escreveu um registro, fez uma sessão ou leu uma microaula. Você lê, muda ou apaga o que quiser antes de enviar, e nada sai sem você tocar em enviar.
 
-**O lembrete.** Se você permitir, o aparelho mostra uma vez por semana “Pipali: como foi a semana?”. Dá para recusar ou desligar nas configurações do aparelho, e nada no app para de funcionar.
+**O lembrete.** Se você ligar em **Ajustes** e permitir, o aparelho mostra uma vez por semana “Pipali: como foi a semana?”. São quatro avisos, e depois ele para sozinho. Dá para recusar, ou desligar em **Ajustes**, e nada no app para de funcionar.
 
 **O que perguntamos nas conversas.** O que ajudou, o que confundiu, se houve uma consulta no período e se o resumo foi usado. Você pode pular qualquer pergunta. [Como perguntar ao profissional que viu o resumo se ele poupou tempo, a definir.]
 
@@ -63,7 +63,7 @@ Guardamos em [serviço e país]. Só [nomes ou funções] têm acesso. Não vend
 
 Você pode sair quando quiser, sem explicar. Escreva “quero sair” para o contato acima ou só pare de responder.
 
-- Não mandamos mais mensagens. O lembrete é do aparelho, e nós não conseguimos desligá-lo daqui: desligue nas configurações ou desinstale o app.
+- Não mandamos mais mensagens. O lembrete é do aparelho, e nós não conseguimos desligá-lo daqui: desligue em **Ajustes**, no Pipali, ou desinstale o app.
 - O diário continua com você. Guarde uma cópia ou faça uma exportação se quiser ficar com ele, e use **Apagar tudo** antes de desinstalar.
 - Você pode pedir para ver, corrigir ou apagar os seus e-mails e as notas das conversas. Depois que os achados forem reunidos sem identificar ninguém, não dá para separar a sua parte.
 

@@ -10,8 +10,9 @@ Apagar tudo (RF08) mexe em lugares que não têm uma transação em comum: o cof
 | 2. Esperar a escrita em andamento e fechar o banco | O mesmo |
 | 3. Apagar a chave e conferir que ela saiu do cofre | O arquivo que resta não abre mais. A próxima abertura apaga o resto |
 | 4. Apagar o banco e o que mais estiver na pasta dele | A próxima abertura limpa os temporários |
-| 5. Esvaziar as pastas de arquivos temporários | A próxima abertura tira a marca |
-| 6. Tirar a marca | Primeiro uso: chave nova e banco vazio |
+| 5. Esvaziar as pastas de arquivos temporários | A próxima abertura cancela os avisos |
+| 6. Cancelar os avisos do piloto, se houver ([ADR 0002](0002-notificacao-local-sem-fcm.md)) | A próxima abertura tira a marca |
+| 7. Tirar a marca | Primeiro uso: chave nova e banco vazio |
 
 - Se a marca não puder ser criada, nada é apagado, e a tela diz isso.
 - Se um passo falhar, os outros rodam assim mesmo. O app mostra que falta terminar, oferece tentar de novo e não abre um diário novo enquanto a marca existir.
@@ -38,7 +39,7 @@ A tela de falha usa a mesma rotina para tirar um diário que não abre ([ADR 000
 - Depois da segunda confirmação não há como voltar, nem fechando o app.
 - O que a família já salvou ou enviou para fora do app não é alcançado. A tela avisa.
 - Se tudo foi apagado e o banco novo não abre, a tela diz que o apagamento terminou. Isso vale até o app fechar. Depois, sem a marca, o app já não sabe do pedido, e por isso o texto comum diz só que a falha não apagou nada.
-- Um dado novo guardado fora dessas pastas precisa de um passo em [`banco.ts`](../../src/data/banco/banco.ts). O lembrete do piloto ([ADR 0002](0002-notificacao-local-sem-fcm.md)) vai precisar de um, para cancelar a notificação agendada.
+- Um dado novo guardado fora dessas pastas precisa de um passo em [`banco.ts`](../../src/data/banco/banco.ts). O lembrete do piloto tem o dele, `cancelarLembrete`.
 - No Android, a permissão para o arquivo ou a pasta que a família escolheu pode continuar depois de apagar. Ela não guarda nada do diário. Também ficam itens das bibliotecas sem dado da família, como a chave com que o `expo-secure-store` cifra o próprio cofre.
 - O sistema pode guardar imagens das telas para a lista de apps recentes. O app as cobre ([ADR 0007](0007-chave-e-abertura-do-banco.md)). **Ninguém conferiu ainda, em aparelho, o que sobra nas pastas depois de apagar.**
 - Apagar um arquivo não sobrescreve o disco. O que sobrar do banco nele está cifrado com uma chave que já não existe.

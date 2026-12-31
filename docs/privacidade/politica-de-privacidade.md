@@ -1,6 +1,6 @@
 # Política de privacidade do Pipali
 
-> **Rascunho de 31/12/2026. Ainda não vale e não foi publicado.** Nenhum advogado leu este texto. O que está entre colchetes falta preencher. A parte “Só na versão do piloto” descreve um plano que ainda não está no app ([#49](https://github.com/alvyntech/pipali/issues/49)). [English](privacy-policy.en-CA.md) · [Français](politique-de-confidentialite.fr-CA.md)
+> **Rascunho de 31/12/2026. Ainda não vale e não foi publicado.** Nenhum advogado leu este texto. O que está entre colchetes falta preencher. A parte “Só na versão do piloto” segue o código e ainda não foi conferida em aparelho ([#49](https://github.com/alvyntech/pipali/issues/49)). [English](privacy-policy.en-CA.md) · [Français](politique-de-confidentialite.fr-CA.md)
 
 **Em poucas palavras.** O diário fica cifrado no seu aparelho. O Pipali não tem conta, anúncios nem medição de uso, e nós não recebemos o que você escreve. Algo só sai do app quando você manda.
 
@@ -64,9 +64,9 @@ Em **Segurança**, os botões abrem o telefone ou o navegador. Quem atende vê a
 
 ## Só na versão do piloto
 
-*Plano, ainda não está no app.* Uma vez por semana, se você permitir, o próprio aparelho mostra o aviso “Pipali: como foi a semana?”. Recusar não bloqueia nada.
+Se você ligar o lembrete em Ajustes e permitir, o próprio aparelho mostra o aviso “Pipali: como foi a semana?” uma vez por semana, quatro vezes. Recusar não bloqueia nada, e dá para desligar quando quiser.
 
-Ao tocar, abre-se um e-mail no seu programa, para [e-mail do piloto, a preencher], com os dias de uso, as sessões e a pergunta “como foi?”. O apelido e o conteúdo do diário não entram. Você muda o que quiser e só envia se quiser. O app não guarda a sua resposta.
+Ao tocar, o app mostra a mensagem da semana: as datas, quantos dias você usou o app, quantas sessões de Juntos fez e a pergunta “Como foi?”. Um botão a abre no seu programa de e-mail, para [e-mail do piloto, a preencher]. O apelido e o conteúdo do diário não entram. Você muda o que quiser e só envia se quiser. O app não guarda a sua resposta.
 
 Quando você envia, recebemos a mensagem, o seu endereço de e-mail e o nome que ele mostrar. Usamos isso só para o piloto, como explica o [termo do piloto](termo-do-piloto.md). A versão pública não terá esse aviso.
 
@@ -85,7 +85,7 @@ Não vendemos esses dados nem usamos em anúncio.
 ## Como apagar
 
 - **Um registro ou uma pergunta:** abra e apague. Sai na hora, e não dá para desfazer.
-- **Tudo:** em Ajustes, **Ver como apagar tudo**. O app explica, pede confirmação e apaga o banco, a chave, os ajustes e os arquivos temporários. Não dá para desfazer.
+- **Tudo:** em Ajustes, **Ver como apagar tudo**. O app explica, pede confirmação e apaga o banco, a chave, os ajustes e os arquivos temporários. No piloto, também cancela o lembrete. Não dá para desfazer.
 - **O que já saiu do app** continua onde está. Apague cada arquivo por lá.
 - **Desinstalar no iPhone** pode deixar a chave no cofre do sistema. Ela não mostra nada do diário. Para tirá-la, use **Apagar tudo** antes.
 

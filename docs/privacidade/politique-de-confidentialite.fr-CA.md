@@ -1,6 +1,6 @@
 # Politique de confidentialité de Pipali
 
-> **Ébauche du 31 décembre 2026. Elle n’est pas en vigueur ni publiée.** Aucun avocat n’a lu ce texte, et aucune personne de langue maternelle française ne l’a révisé. Les éléments entre crochets restent à remplir. La section « Seulement dans la version du projet pilote » décrit un plan qui n’est pas encore dans l’appli ([#49](https://github.com/alvyntech/pipali/issues/49)). L’appli n’est pas encore offerte en français. [Português](politica-de-privacidade.md) · [English](privacy-policy.en-CA.md)
+> **Ébauche du 31 décembre 2026. Elle n’est pas en vigueur ni publiée.** Aucun avocat n’a lu ce texte, et aucune personne de langue maternelle française ne l’a révisé. Les éléments entre crochets restent à remplir. La section « Seulement dans la version du projet pilote » suit le code et n’a pas encore été vérifiée sur un appareil ([#49](https://github.com/alvyntech/pipali/issues/49)). L’appli n’est pas encore offerte en français. [Português](politica-de-privacidade.md) · [English](privacy-policy.en-CA.md)
 
 **En bref.** Votre journal reste chiffré sur votre appareil. Pipali n’a ni compte, ni publicité, ni mesure d’utilisation, et nous ne recevons pas ce que vous écrivez. Quelque chose sort de l’appli seulement quand vous l’envoyez.
 
@@ -64,9 +64,9 @@ Dans **Sécurité**, les boutons ouvrent le téléphone ou le navigateur. La per
 
 ## Seulement dans la version du projet pilote
 
-*Un plan, qui n’est pas encore dans l’appli.* Une fois par semaine, si vous l’autorisez, l’appareil lui-même affiche l’avis « Pipali : comment s’est passée la semaine? ». Refuser ne bloque rien.
+Si vous activez le rappel dans les Réglages et l’autorisez, l’appareil lui-même affiche l’avis « Pipali : comment s’est passée la semaine? » une fois par semaine, quatre fois. Refuser ne bloque rien, et vous pouvez le désactiver en tout temps.
 
-En le touchant, vous ouvrez un courriel dans votre propre logiciel, adressé à [courriel du projet pilote, à remplir], avec les jours d’utilisation, les séances et la question « comment ça s’est passé? ». Le surnom et le contenu de votre journal n’y sont pas. Vous modifiez ce que vous voulez et ne l’envoyez que si vous le voulez. L’appli ne garde pas votre réponse.
+Quand vous le touchez, l’appli montre le message de la semaine : les dates, le nombre de jours d’utilisation, le nombre de séances Ensemble et la question « Comment ça s’est passé? ». Un bouton l’ouvre dans votre propre logiciel de courriel, adressé à [courriel du projet pilote, à remplir]. Le surnom et le contenu de votre journal n’y sont pas. Vous modifiez ce que vous voulez et ne l’envoyez que si vous le voulez. L’appli ne garde pas votre réponse.
 
 Quand vous l’envoyez, nous recevons le message, votre adresse courriel et le nom qu’elle affiche. Nous les utilisons seulement pour le projet pilote, comme l’explique l’[entente du projet pilote, en anglais](pilot-agreement.en-CA.md). La version publique n’aura pas cet avis.
 
@@ -85,7 +85,7 @@ Nous ne vendons pas ces renseignements et ne les utilisons pas en publicité.
 ## Comment supprimer
 
 - **Une note ou une question :** ouvrez-la et supprimez-la. Elle est retirée tout de suite, et cette action est irréversible.
-- **Tout :** dans les Réglages, **Voir comment tout supprimer**. L’appli explique, demande une confirmation et supprime la base de données, la clé, les réglages et les fichiers temporaires. Cette action est irréversible.
+- **Tout :** dans les Réglages, **Voir comment tout supprimer**. L’appli explique, demande une confirmation et supprime la base de données, la clé, les réglages et les fichiers temporaires. Dans le projet pilote, elle annule aussi le rappel. Cette action est irréversible.
 - **Ce qui est déjà sorti de l’appli** reste où il est. Supprimez chaque fichier à cet endroit.
 - **Désinstaller sur iPhone** peut laisser la clé dans le stockage sécurisé du système. Elle ne montre rien de votre journal. Pour la retirer, utilisez **Tout supprimer** avant.
 

@@ -5,6 +5,7 @@ import { defaultDatabaseDirectory, openDatabaseAsync, type SQLiteDatabase } from
 
 import * as apagamento from '../apagar/apagamento'
 import * as arquivos from '../apagar/arquivos'
+import { cancelarLembrete } from '../lembrete/cancelar'
 import { abrirBancoCifrado, type Abertura, type Partes } from './abertura'
 import { estadoPeloInicio, TAMANHO_DO_INICIO } from './arquivo'
 import { comandoDaChave, GRAVAR_PRIMEIRA_PAGINA, PROVAR_LEITURA, VERSAO_DA_CIFRA } from './comandos'
@@ -107,6 +108,8 @@ const partesDoApagamento: apagamento.PartesDoApagamento = {
   apagarBanco: () => arquivos.apagarArquivosDoBanco(NOME_DO_BANCO),
 
   apagarTemporarios: arquivos.apagarTemporarios,
+
+  cancelarLembrete,
 }
 
 /** O apagamento terminou, e o diário novo ainda não abriu. Vale também nas próximas tentativas. */
