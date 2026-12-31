@@ -9,7 +9,7 @@ import { montarResumo, textoDoResumo } from '@/domain/resumo'
 import { htmlDaFolha } from '@/features/resumo/htmlDaFolha'
 import { IDIOMAS } from '@/locales'
 import { frCA } from '@/locales/fr-CA'
-import { larguraNaFonte } from './apoio/largura-na-fonte'
+import { larguraNaFonte } from './apoio/medir'
 
 const HOJE = '2027-01-05'
 const TEXTOS = { ...IDIOMAS, 'fr-CA': frCA }
@@ -95,8 +95,8 @@ const linhasDa = (pagina: PaginaDoResumo) => [
   pagina.origem,
 ]
 const INTER = {
-  400: larguraNaFonte('400Regular/Inter_400Regular.ttf'),
-  700: larguraNaFonte('700Bold/Inter_700Bold.ttf'),
+  400: (texto: string) => larguraNaFonte('Inter 400', texto),
+  700: (texto: string) => larguraNaFonte('Inter 700', texto),
 }
 /** Só o que a fonte embutida tem. Para o resto, a conta reserva espaço, e quem desenha é o aparelho. */
 const SO_LATINO = /^[\u0020-\u024f\u2010-\u203a]*$/

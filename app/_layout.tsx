@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 
 import { useReduzirMovimento } from '@/design-system/useReduzirMovimento'
 import { PortaDoBanco } from '@/features/banco/PortaDoBanco'
+import { apagarExportados } from '@/features/exportar/arquivo'
 import { useTemaDaNavegacao } from '@/features/navegacao/useTemaDaNavegacao'
 import { PortaDoPerfil } from '@/features/perfil/PortaDoPerfil'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
@@ -25,6 +26,9 @@ function App() {
   const reduzirMovimento = useReduzirMovimento()
   // O app pode ter sido fechado antes de apagar o último.
   useEffect(apagarPdfs, [])
+
+  // Se o app fechou antes da hora, o arquivo legível de uma exportação ainda pode estar aqui.
+  useEffect(apagarExportados, [])
 
   return (
     <ThemeProvider value={useTemaDaNavegacao()}>

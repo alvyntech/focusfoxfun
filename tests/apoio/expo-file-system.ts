@@ -1,11 +1,32 @@
-// Troca o expo-file-system nos testes (veja vitest.config.mts). O app apaga PDFs antigos ao abrir, e assim um
-// teste que abre o app inteiro não precisa simular arquivos. Quem os usa no teste faz o próprio vi.mock.
+// Troca o expo-file-system nos testes (veja vitest.config.mts), com só o que a pasta temporária usa.
+
+/** Os arquivos temporários, de mentira: endereço e conteúdo. */
+export const temporarios = new Map<string, string>()
+
+export const Paths = { cache: 'file:///cache' }
+
 export class Directory {
-  readonly exists = false
-}
-export class File {
-  constructor() {
-    throw new Error('Só funciona no aparelho. Use vi.mock neste teste.')
+  readonly uri: string
+  constructor(...partes: string[]) {
+    this.uri = partes.join('/')
+  }
+  get exists() {
+    return [...temporarios.keys()].some((uri) => uri.startsWith(`${this.uri}/`))
+  }
+  create() {}
+  delete() {
+    for (const uri of temporarios.keys()) {
+      if (uri.startsWith(`${this.uri}/`)) temporarios.delete(uri)
+    }
   }
 }
-export const Paths = {}
+
+export class File {
+  readonly uri: string
+  constructor(pasta: { uri: string }, nome: string) {
+    this.uri = `${pasta.uri}/${nome}`
+  }
+  async write(conteudo: string) {
+    temporarios.set(this.uri, conteudo)
+  }
+}

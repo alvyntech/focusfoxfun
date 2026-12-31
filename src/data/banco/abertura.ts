@@ -22,9 +22,35 @@ export type FalhaAoAbrir =
   | 'nao-atualizou'
   /** O diário foi guardado por uma versão mais nova do app, que esta não sabe ler. */
   | 'banco-mais-novo'
+  /** A família pediu para apagar tudo, e uma parte ainda está no aparelho. */
+  | 'apagar-incompleto'
+
+/**
+ * Em quais falhas a tela oferece trazer uma cópia ou começar de novo, que apagam o diário que não abre.
+ * Só onde esperar ou atualizar o app não resolve. O cofre pode voltar a responder, por exemplo.
+ */
+const PODE_RECOMECAR: Record<FalhaAoAbrir, boolean> = {
+  'chave-ausente': true,
+  'banco-ilegivel': true,
+  'arquivo-legivel': true,
+  'cofre-indisponivel': false,
+  // O arquivo abre. Uma versão corrigida do app ainda pode ler tudo.
+  'nao-atualizou': false,
+  'banco-mais-novo': false,
+  'sem-cifra': false,
+  'apagar-incompleto': false,
+}
+
+export const podeRecomecar = (falha: FalhaAoAbrir): boolean => PODE_RECOMECAR[falha]
 
 export type Abertura<Conexao> =
-  { tipo: 'aberto'; banco: Conexao } | { tipo: 'falha'; falha: FalhaAoAbrir }
+  | { tipo: 'aberto'; banco: Conexao }
+  | {
+      tipo: 'falha'
+      falha: FalhaAoAbrir
+      /** Tudo foi apagado, a pedido da família, e o que não abriu foi o diário novo. */
+      depoisDeApagar?: boolean
+    }
 
 export interface Partes<Conexao> {
   /** Resposta de `PRAGMA cipher_version`, sem tocar no arquivo do diário. */

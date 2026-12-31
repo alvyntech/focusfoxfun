@@ -12,6 +12,7 @@ import { MensagemDeErro } from '@/design-system/MensagemDeErro'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, TEXTO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 import type { Data } from '@/domain/data'
 import { FOLHA, paginarResumo } from '@/domain/pagina-do-resumo'
 import type { Resumo } from '@/domain/resumo'
@@ -33,7 +34,8 @@ export function Previa({ resumo, hoje, documento }: Props) {
   const { resumo: textos } = useTextos()
   const cores = useCores()
   const margens = useSafeAreaInsets()
-  const { width, fontScale } = useWindowDimensions()
+  const { width } = useWindowDimensions()
+  const { escala } = useLetra()
   const [ampliada, setAmpliada] = useState(false)
   const [verTexto, setVerTexto] = useState(false)
   const [situacao, setSituacao] = useState<'parada' | 'gerando' | 'falhou'>('parada')
@@ -44,8 +46,8 @@ export function Previa({ resumo, hoje, documento }: Props) {
   // Por dentro da tela e do cartão, com as bordas do cartão e da folha.
   const disponivel = width - margens.left - margens.right - 4 * ESPACO.g - 4 * BORDA
   const inteira = Math.min(disponivel / FOLHA.largura, 1)
-  // Ampliada, a letra do papel fica do tamanho da letra do app, com o ajuste do sistema.
-  const legivel = (TEXTO.corpo.fontSize * fontScale) / FOLHA.letra.corpo
+  // Ampliada, a letra do papel fica do tamanho da letra do app, com os ajustes do sistema e do app.
+  const legivel = (TEXTO.corpo.fontSize * escala) / FOLHA.letra.corpo
   const folha = <FolhaDaPrevia pagina={pagina} escala={ampliada ? legivel : inteira} />
 
   async function compartilhar() {

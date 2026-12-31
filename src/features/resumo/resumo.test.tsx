@@ -114,6 +114,22 @@ describe('o conteúdo', () => {
     expect(textoDe(tela)).toContain('2 de mar. de 2026 – 15 de mar. de 2026')
   })
 
+  it('à meia-noite, o período anda com a tela aberta e a pergunta começada continua', async () => {
+    await criar('2026-03-01', 'Treze dias.')
+    vi.useFakeTimers({ now: Date.now(), toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    const aberta = await renderizar(
+      <PreferenciasProvider>
+        <ComPerfil>{createElement(TelaResumo)}</ComPerfil>
+      </PreferenciasProvider>,
+    )
+    await act(async () => void (await vi.advanceTimersByTimeAsync(5)))
+    expect(textoDe(aberta)).toContain('Treze dias.')
+    await escrever(aberta, 'Pela metade')
+    await act(async () => void (await vi.advanceTimersByTimeAsync(31 * 60_000)))
+    expect(textoDe(aberta)).not.toContain('Treze dias.')
+    expect(todos(aberta, 'TextInput')[0]!.props.value).toBe('Pela metade')
+  })
+
   it('não traz sessões nem brincadeiras', async () => {
     await repositorios.perfil.guardar({ apelido: 'Lia', faixa: '2_a_3' })
     const antes = textoDe(await abrir(TelaResumo))

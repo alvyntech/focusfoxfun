@@ -5,6 +5,7 @@ import { Icone } from '@/design-system/Icone'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO, RAIO, TOQUE_MINIMO } from '@/design-system/tokens'
 import { useCores } from '@/design-system/useCores'
+import { useLetra } from '@/design-system/useLetra'
 
 type Props<Valor> = {
   rotulo: string
@@ -21,6 +22,8 @@ export function Fichas<Valor extends string | null>({
   aoTocar,
 }: Props<Valor>) {
   const cores = useCores()
+  // Com letra grande, uma palavra como “Comunicação” ocupa a ficha inteira: o sinal vai em cima dela.
+  const { grande } = useLetra()
 
   return (
     <View style={estilos.grupo}>
@@ -36,6 +39,7 @@ export function Fichas<Valor extends string | null>({
               onPress={() => aoTocar(opcao.valor)}
               style={({ pressed }) => [
                 estilos.ficha,
+                grande && estilos.grande,
                 {
                   backgroundColor: marcada || pressed ? cores.destaqueSuave : cores.cartao,
                   borderColor: marcada ? cores.destaque : cores.contorno,
@@ -43,7 +47,11 @@ export function Fichas<Valor extends string | null>({
               ]}
             >
               {marcada && <Icone desenho={Check} cor="destaque" tamanho={18} />}
-              <Texto variante="rotulo" cor={marcada ? 'destaque' : 'texto'} estilo={estilos.nome}>
+              <Texto
+                variante={grande ? 'apoio' : 'rotulo'}
+                cor={marcada ? 'destaque' : 'texto'}
+                estilo={estilos.nome}
+              >
                 {opcao.rotulo}
               </Texto>
             </Pressable>
@@ -70,5 +78,6 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderRadius: RAIO.botao,
   },
+  grande: { flexDirection: 'column', paddingHorizontal: ESPACO.p },
   nome: { flexShrink: 1 },
 })

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { CORES } from '@/design-system/tokens'
 import { IDIOMAS } from '@/locales'
 import Layout from '../app/_layout'
+import { temporarios } from './apoio/expo-file-system'
 import { escolher } from './apoio/preferencias'
 import { Appearance, sistema } from './apoio/react-native'
 import { renderizar, textoDe, todos } from './apoio/renderizar'
@@ -57,4 +58,10 @@ it('com o banco fechado, nenhuma rota abre, nem por link', async () => {
   const app = await renderizar(<Layout />)
   expect(todos(app, 'Stack')).toEqual([])
   expect(textoDe(app)).toContain(IDIOMAS['pt-BR'].banco.falhas['sem-cifra'].titulo)
+})
+
+it('ao abrir, tira o arquivo legível que uma exportação tenha deixado', async () => {
+  temporarios.set('file:///cache/exportacao/a.json', '{}')
+  await renderizar(<Layout />)
+  expect(temporarios.size).toBe(0)
 })

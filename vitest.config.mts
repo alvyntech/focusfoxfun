@@ -12,9 +12,12 @@ export default defineConfig({
       '@react-native-community/datetimepicker': caminho('./tests/apoio/datetimepicker.ts'),
       'expo-clipboard': caminho('./tests/apoio/expo-clipboard.ts'),
       'expo-file-system': caminho('./tests/apoio/expo-file-system.ts'),
+      'expo-localization': caminho('./tests/apoio/expo-localization.ts'),
       'expo-print': caminho('./tests/apoio/expo-print.ts'),
       'expo-sharing': caminho('./tests/apoio/expo-sharing.ts'),
-      'expo-localization': caminho('./tests/apoio/expo-localization.ts'),
+      'expo-sqlite': caminho('./tests/apoio/expo-sqlite.ts'),
+      // A mesma interface e o mesmo OpenSSL, sem o módulo nativo.
+      'react-native-quick-crypto': 'node:crypto',
       'react-native-safe-area-context': caminho('./tests/apoio/react-native-safe-area-context.ts'),
       'react-native-svg': caminho('./tests/apoio/react-native-svg.ts'),
     },
