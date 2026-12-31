@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 
 const raiz = fileURLToPath(new URL('..', import.meta.url))
+process.env.PIPALI_PACOTE = 'desenvolvimento'
 const config = createRequire(import.meta.url)('../metro.config.js') as {
   resolver: { blockList: RegExp[] }
 }
