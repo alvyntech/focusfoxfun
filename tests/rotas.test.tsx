@@ -26,6 +26,7 @@ import { TelaResumo } from '@/features/resumo/TelaResumo'
 import { TelaSeguranca } from '@/features/seguranca/TelaSeguranca'
 import NaoEncontrada from '../app/+not-found'
 import { unstable_settings } from '../app/_layout'
+import { ComPerfil } from './apoio/perfil'
 import { Platform } from './apoio/react-native'
 import { renderizar, textoDe, tocar, todos } from './apoio/renderizar'
 
@@ -37,6 +38,7 @@ const router = vi.hoisted(() => ({
 }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco: vi.fn() }))
+vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
 vi.mock('expo-router', () => ({
@@ -56,7 +58,9 @@ const raiz = fileURLToPath(new URL('..', import.meta.url))
 const abrir = (Tela: () => React.ReactNode) =>
   renderizar(
     <PreferenciasProvider>
-      <Tela />
+      <ComPerfil>
+        <Tela />
+      </ComPerfil>
     </PreferenciasProvider>,
   )
 
