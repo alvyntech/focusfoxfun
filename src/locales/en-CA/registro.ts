@@ -2,6 +2,7 @@ import type { Textos } from '..'
 
 export const registro: Textos['registro'] = {
   titulo: 'Add an entry',
+  editar: 'Edit entry',
   dia: 'Date',
   hora: 'Time',
   escolherDia: 'Choose the date',
@@ -13,7 +14,12 @@ export const registro: Textos['registro'] = {
   exemploDaObservacao: 'What happened?',
   ajuda: 'Choose what to share. Only the date and time are required.',
   guardado: 'Entry saved.',
+  atualizado: 'Entry updated.',
   apagado: 'Entry deleted.',
+  apagar: 'Delete entry',
+  confirmar: 'Delete this entry?',
+  semVolta: 'It will be removed from the journal and the summary, and this can’t be undone.',
+  ausente: 'This entry is no longer in the journal.',
   temas: {
     sono: 'Sleep',
     alimentacao: 'Eating',

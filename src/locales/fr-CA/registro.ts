@@ -2,6 +2,7 @@ import type { Textos } from '..'
 
 export const registro: Textos['registro'] = {
   titulo: 'Ajouter une note',
+  editar: 'Modifier la note',
   dia: 'Date',
   hora: 'Heure',
   escolherDia: 'Choisir la date',
@@ -14,7 +15,12 @@ export const registro: Textos['registro'] = {
   exemploDaObservacao: 'Que s’est-il passé?',
   ajuda: 'Choisissez les détails. Seules la date et l’heure sont requises.',
   guardado: 'Note enregistrée.',
+  atualizado: 'Note mise à jour.',
   apagado: 'Note supprimée.',
+  apagar: 'Supprimer la note',
+  confirmar: 'Supprimer cette note?',
+  semVolta: 'Elle sera retirée du journal et du résumé, et cette action est irréversible.',
+  ausente: 'Cette note n’est plus dans le journal.',
   temas: {
     sono: 'Sommeil',
     alimentacao: 'Repas',

@@ -1,37 +1,125 @@
 import { useRouter } from 'expo-router'
-import { View } from 'react-native'
+import { useCallback, useState } from 'react'
+import { FlatList, StyleSheet, View } from 'react-native'
 
+import type { Repositorios } from '@/data/repositorios'
 import { Cartao } from '@/design-system/Cartao'
 import { Texto } from '@/design-system/Texto'
+import { ESPACO } from '@/design-system/tokens'
 import { useAnuncioNoIOS } from '@/design-system/useAnuncioNoIOS'
+import { dataDe } from '@/domain/data'
+import { TEMAS_DO_DIARIO, type TemaDoDiario } from '@/domain/registro'
+import { FalhaAoLer } from '@/features/banco/FalhaAoLer'
+import { useLeitura } from '@/features/banco/useLeitura'
 import { useTextos } from '@/features/idioma/useTextos'
+import { ROLAGEM } from '@/features/navegacao/RolagemComTeclado'
 import { TelaDeAba } from '@/features/navegacao/TelaDeAba'
-import { useAvisoDoDiario } from './aviso'
+import { useAvisoDoDiario, type Aviso } from './aviso'
 import { BotoesDosTemas } from './BotoesDosTemas'
+import { Fichas } from './Fichas'
+import { LinhaDoRegistro } from './LinhaDoRegistro'
 
+/** O começo de um registro novo e a lista de todos, do mais novo para o mais antigo. */
 export function TelaDiario() {
   const router = useRouter()
   const { diario, registro } = useTextos()
-  const aviso = useAvisoDoDiario()
+  const [filtro, setFiltro] = useState<TemaDoDiario | null>(null)
+  const { dados, falhou, reler } = useLeitura(
+    useCallback(
+      async ({ registros }: Repositorios) => ({
+        // Lido junto com a lista: o dia pode ter virado com o app aberto.
+        hoje: dataDe(new Date()),
+        lista: await registros.listar(filtro ? { tema: filtro } : {}),
+      }),
+      [filtro],
+    ),
+  )
+
+  const aviso = useAvisoDoDiario(
+    // Um filtro de outro tema esconderia o registro que acabou de ser salvo.
+    useCallback((novo: Aviso) => {
+      if (novo === 'guardado') setFiltro(null)
+    }, []),
+  )
   useAnuncioNoIOS(aviso ? registro[aviso] : undefined)
 
+  const abrir = useCallback(
+    (id: string) => router.navigate({ pathname: '/registro/[id]', params: { id } }),
+    [router],
+  )
+
   return (
-    <TelaDeAba titulo={diario.titulo}>
-      {aviso && (
-        <View accessibilityLiveRegion="polite">
-          <Texto variante="rotulo" cor="positivo">
-            {registro[aviso]}
-          </Texto>
-        </View>
-      )}
-      <Cartao>
-        <Texto variante="secao" cabecalho>
-          {diario.pergunta}
-        </Texto>
-        <BotoesDosTemas
-          aoEscolher={(tema) => router.navigate({ pathname: '/novo-registro', params: { tema } })}
+    <TelaDeAba
+      titulo={diario.titulo}
+      lista={(titulo) => (
+        <FlatList
+          {...ROLAGEM}
+          data={dados?.lista ?? []}
+          keyExtractor={({ id }) => id}
+          renderItem={({ item }) => (
+            <View style={estilos.item}>
+              <LinhaDoRegistro registro={item} hoje={dados!.hoje} aoAbrir={abrir} />
+            </View>
+          )}
+          contentContainerStyle={estilos.conteudo}
+          ListHeaderComponent={
+            <View style={estilos.topo}>
+              {titulo}
+              {aviso && (
+                <View accessibilityLiveRegion="polite">
+                  <Texto variante="rotulo" cor="positivo">
+                    {registro[aviso]}
+                  </Texto>
+                </View>
+              )}
+              <Cartao>
+                <Texto variante="secao" cabecalho>
+                  {diario.pergunta}
+                </Texto>
+                <BotoesDosTemas
+                  aoEscolher={(tema) =>
+                    router.navigate({ pathname: '/novo-registro', params: { tema } })
+                  }
+                />
+              </Cartao>
+              <Texto variante="secao" cabecalho>
+                {diario.ultimos}
+              </Texto>
+              <Fichas
+                rotulo={diario.filtrar}
+                opcoes={[
+                  { valor: null, rotulo: diario.todos },
+                  ...TEMAS_DO_DIARIO.map((tema) => ({
+                    valor: tema,
+                    rotulo: registro.temas[tema],
+                  })),
+                ]}
+                escolhida={filtro}
+                aoTocar={setFiltro}
+              />
+              {falhou && <FalhaAoLer aoTentarDeNovo={() => void reler()} />}
+            </View>
+          }
+          ListEmptyComponent={
+            // Antes da primeira leitura, ou se ela falhar, não se sabe se está vazio.
+            dados ? (
+              <Cartao>
+                <Texto variante="rotulo">{diario.vazio.titulo}</Texto>
+                <Texto cor="textoSecundario">
+                  {filtro ? diario.vazio.descricaoComFiltro : diario.vazio.descricao}
+                </Texto>
+              </Cartao>
+            ) : undefined
+          }
         />
-      </Cartao>
-    </TelaDeAba>
+      )}
+    />
   )
 }
+
+// Sem `gap` no conteúdo: a lista calcula a posição de cada item pela altura dele.
+const estilos = StyleSheet.create({
+  conteudo: { padding: ESPACO.g },
+  topo: { gap: ESPACO.g, paddingBottom: ESPACO.g },
+  item: { paddingBottom: ESPACO.p },
+})

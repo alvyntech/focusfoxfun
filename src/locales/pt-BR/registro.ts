@@ -1,6 +1,7 @@
 /** As chaves de `temas` e `detalhes` são os códigos de src/domain/registro.ts. */
 export const registro = {
   titulo: 'Anotar no diário',
+  editar: 'Editar registro',
   dia: 'Data',
   hora: 'Hora',
   escolherDia: 'Escolher a data',
@@ -12,7 +13,12 @@ export const registro = {
   exemploDaObservacao: 'O que aconteceu?',
   ajuda: 'Escolha o que quiser. Apenas a data e a hora são necessárias.',
   guardado: 'Registro salvo.',
+  atualizado: 'Registro atualizado.',
   apagado: 'Registro apagado.',
+  apagar: 'Apagar registro',
+  confirmar: 'Apagar este registro?',
+  semVolta: 'Ele sai do diário e do resumo, e não dá para desfazer.',
+  ausente: 'Este registro não está mais no diário.',
   temas: {
     sono: 'Sono',
     alimentacao: 'Alimentação',

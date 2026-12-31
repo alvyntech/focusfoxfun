@@ -38,6 +38,16 @@ const router = vi.hoisted(() => ({
 }))
 vi.mock('@/data/preferencias/arquivo', () => import('./apoio/preferencias'))
 vi.mock('@/data/banco/banco', () => ({ abrirBanco: vi.fn() }))
+// Um diário vazio, em um SQLite de verdade.
+vi.mock('@/features/banco/useRepositorios', async () => {
+  const { conexaoDeTeste } = await import('@/data/banco/conexao-de-teste')
+  const { migrar } = await import('@/data/banco/migrar')
+  const { criarRepositorios } = await import('@/data/repositorios')
+  const conexao = conexaoDeTeste()
+  await migrar(conexao)
+  const repositorios = criarRepositorios(conexao, { novoId: () => 'id', agora: () => new Date() })
+  return { useRepositorios: () => repositorios }
+})
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
@@ -75,7 +85,7 @@ it('o app só tem as rotas previstas', () => {
     [
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
-      ...['ajustes', 'novo-registro', 'seguranca', 'sessao'],
+      ...['ajustes', 'novo-registro', 'registro/[id]', 'seguranca', 'sessao'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -121,6 +131,7 @@ describe('por link', () => {
     ['/ajustes', 'ajustes'],
     ['/seguranca', 'seguranca'],
     ['/novo-registro?tema=sono', 'novo-registro'],
+    ['/registro/abc', 'registro/[id]'],
     ['/nao-existe', '+not-found'],
   ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
 
@@ -188,7 +199,8 @@ it.each([
 
 // Só mostra que as molduras pedem o espaço. Se o campo fica à vista, quem diz é o aparelho.
 it.each([
-  ['aba', TelaDiario],
+  ['aba', TelaResumo],
+  ['aba com uma lista longa', TelaDiario],
   ['empilhada', TelaAjustes],
 ])('a moldura %s abre espaço para o teclado nos dois sistemas', async (_moldura, Tela) => {
   try {
@@ -200,7 +212,7 @@ it.each([
         behavior: 'padding',
         enabled: sistemaAtual === 'android',
       })
-      const [rolagem] = todos(espaco!, 'ScrollView')
+      const [rolagem] = todos(espaco!, 'ScrollView', 'FlatList')
       expect(rolagem!.props.automaticallyAdjustKeyboardInsets).toBe(true)
     }
   } finally {
