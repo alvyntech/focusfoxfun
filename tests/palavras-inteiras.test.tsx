@@ -98,16 +98,18 @@ it.each([320, 360, 390])(
       for (const fontScale of [1, 1.15, 1.3, 1.45, 2]) {
         escolher({ textoMaior })
         Object.assign(sistema, { largura, fontScale })
-        for (const { id } of listarBrincadeiras('2_a_3', 'pt-BR')) {
-          const etapas = [id, 'b', 'c'].map((brincadeira) => ({
-            brincadeira,
+        const ids = listarBrincadeiras('2_a_3', 'pt-BR').map(({ id }) => id)
+        // Na terceira brincadeira, o botão principal diz “Terminamos”.
+        for (const [id, daVez] of [...ids.map((id) => [id, 0] as const), [ids[0]!, 2] as const]) {
+          const etapas = [0, 1, 2].map((posicao) => ({
+            brincadeira: posicao === daVez ? id : 'outra',
             situacao: 'a_fazer' as const,
           }))
           const tela = await renderizar(
             <PreferenciasProvider>
               <ComPerfil>
                 <BrincadeiraDaVez
-                  sessao={{ dia: '2026-03-10', etapas, daVez: 0 }}
+                  sessao={{ dia: '2026-03-10', etapas, daVez }}
                   aoMarcar={async () => {}}
                   aoEncerrar={async () => {}}
                 />
