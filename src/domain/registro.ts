@@ -45,6 +45,22 @@ export type DadosDoRegistro = {
 
 export type Registro = DadosDoRegistro & { id: string }
 
+/** Os nomes de `DETALHES` em um idioma, como em `registro.detalhes`, de src/locales/. */
+export type NomesDosDetalhes = Record<
+  TemaDoDiario,
+  Readonly<Record<string, Readonly<Record<string, string>>>>
+>
+
+/** O que foi escolhido, por extenso e sempre na mesma ordem, qualquer que tenha sido a dos toques. */
+export const detalhesPorExtenso = (
+  { tema, detalhes }: Pick<DadosDoRegistro, 'tema' | 'detalhes'>,
+  nomes: NomesDosDetalhes,
+): string[] =>
+  Object.keys(DETALHES[tema]).flatMap((grupo) => {
+    const opcao = detalhes[grupo]
+    return opcao === undefined ? [] : [nomes[tema][grupo]![opcao]!]
+  })
+
 function prepararDetalhes(tema: TemaDoDiario, detalhes: Detalhes): Detalhes {
   for (const [grupo, opcao] of Object.entries(detalhes)) {
     const opcoes = Object.hasOwn(DETALHES[tema], grupo) ? DETALHES[tema][grupo] : undefined

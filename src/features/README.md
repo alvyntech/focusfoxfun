@@ -17,10 +17,11 @@ Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova 
 | `/`, `/juntos`, `/microaulas`, `/diario`, `/resumo` | As abas, em `app/(abas)/`. Usam a moldura `TelaDeAba`, que traz o menu |
 | `/ajustes`, `/seguranca`, `/exportar`, `/guardar-copia`, `/trazer-copia`, `/apagar-tudo` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
 | `/novo-registro?tema=sono` | Um registro novo no diário. Sem um tema válido, a tela pergunta qual |
+| `/registro/[id]` | Editar ou apagar um registro |
 | `/microaula/[id]` | A leitura de uma microaula. Abre por cima das abas, e um id fora do catálogo leva à lista |
 | `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
 
-As duas molduras rolam e abrem espaço para o teclado, por meio de `RolagemComTeclado`. Um campo pode ficar direto na tela.
+As duas molduras rolam e abrem espaço para o teclado, por meio de `RolagemComTeclado`. Um campo pode ficar direto na tela. Uma lista longa vai em `lista`, na `TelaDeAba`, com as propriedades de `ROLAGEM`: dentro da rolagem comum, todos os itens ficariam montados.
 
 Em outra aba, o Voltar do Android leva ao Início antes de sair do app. Um endereço que não existe abre o Início.
 

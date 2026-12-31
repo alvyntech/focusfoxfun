@@ -98,7 +98,7 @@ it('o app só tem as rotas previstas', () => {
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
       ...['ajustes', 'apagar-tudo', 'exportar', 'guardar-copia', 'microaula/[id]'],
-      ...['novo-registro', 'seguranca', 'sessao', 'trazer-copia'],
+      ...['novo-registro', 'registro/[id]', 'seguranca', 'sessao', 'trazer-copia'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -144,6 +144,7 @@ describe('por link', () => {
     ['/ajustes', 'ajustes'],
     ['/seguranca', 'seguranca'],
     ['/novo-registro?tema=sono', 'novo-registro'],
+    ['/registro/abc', 'registro/[id]'],
     ['/apagar-tudo', 'apagar-tudo'],
     ['/exportar', 'exportar'],
     ['/microaula/um-livro-do-jeito-de-voces', 'microaula/[id]'],
@@ -216,7 +217,8 @@ it.each([
 
 // Só mostra que as molduras pedem o espaço. Se o campo fica à vista, quem diz é o aparelho.
 it.each([
-  ['aba', TelaDiario],
+  ['aba', TelaResumo],
+  ['aba com uma lista longa', TelaDiario],
   ['empilhada', TelaAjustes],
 ])('a moldura %s abre espaço para o teclado nos dois sistemas', async (_moldura, Tela) => {
   try {
@@ -228,7 +230,7 @@ it.each([
         behavior: 'padding',
         enabled: sistemaAtual === 'android',
       })
-      const [rolagem] = todos(espaco!, 'ScrollView')
+      const [rolagem] = todos(espaco!, 'ScrollView', 'FlatList')
       expect(rolagem!.props.automaticallyAdjustKeyboardInsets).toBe(true)
     }
   } finally {

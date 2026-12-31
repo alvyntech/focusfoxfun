@@ -1,7 +1,7 @@
 // Troca o React Native nos testes de componentes (veja vitest.config.mts). Cada peça vira um elemento
 // com o mesmo nome e as mesmas props, o bastante para conferir estilos, papéis e toques sem simulador.
 // Não mede layout: a palavra final é do aparelho. Acrescente aqui a peça que uma tela nova usar.
-import { createElement, useState, useSyncExternalStore } from 'react'
+import { createElement, Fragment, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import { peca, type Props } from './peca'
 
@@ -15,6 +15,36 @@ export const ScrollView = ({ contentContainerStyle, children, ...props }: Props)
     'ScrollView',
     props,
     createElement('View', { style: contentContainerStyle }, children),
+  )
+/** Desenha todos os itens. Quantos ficam montados de verdade, quem diz é o aparelho. */
+export const FlatList = <Item>({
+  data,
+  renderItem,
+  keyExtractor,
+  ListHeaderComponent,
+  ListEmptyComponent,
+  contentContainerStyle,
+  ...props
+}: {
+  data: readonly Item[]
+  renderItem: (linha: { item: Item }) => ReactNode
+  keyExtractor: (item: Item) => string
+  ListHeaderComponent?: ReactNode
+  ListEmptyComponent?: ReactNode
+  contentContainerStyle?: unknown
+}) =>
+  createElement(
+    'FlatList',
+    props,
+    createElement(
+      'View',
+      { style: contentContainerStyle },
+      ListHeaderComponent,
+      data.length === 0 && ListEmptyComponent,
+      ...data.map((item) =>
+        createElement(Fragment, { key: keyExtractor(item) }, renderItem({ item })),
+      ),
+    ),
   )
 export const Modal = ({ visible, ...props }: Props) =>
   visible ? createElement('Modal', props) : null

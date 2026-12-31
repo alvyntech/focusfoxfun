@@ -229,7 +229,7 @@ export function medir(
       return node
     }
     // O estilo de base da ScrollView no React Native, que também é o da lista.
-    if (no.type === 'ScrollView' || no.type === 'SectionList')
+    if (['ScrollView', 'FlatList', 'SectionList'].includes(no.type as string))
       aplicar(node, { flexGrow: 1, flexShrink: 1 })
     if (no.type === 'SafeAreaView') {
       const bordas = (no.props.edges ?? [

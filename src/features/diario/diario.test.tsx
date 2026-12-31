@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { conexaoDeTeste } from '@/data/banco/conexao-de-teste'
 import { migrar } from '@/data/banco/migrar'
 import { criarRepositorios, type Repositorios } from '@/data/repositorios'
-import { DETALHES, TEMAS_DO_DIARIO } from '@/domain/registro'
+import { DETALHES, TEMAS_DO_DIARIO, type TemaDoDiario } from '@/domain/registro'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
 import { aberturas } from '../../../tests/apoio/datetimepicker'
 import { mudarFoco } from '../../../tests/apoio/foco'
@@ -23,6 +23,7 @@ import {
 import { TelaInicial } from '../inicio/TelaInicial'
 import { TelaDiario } from './TelaDiario'
 import { TelaNovoRegistro } from './TelaNovoRegistro'
+import { TelaRegistro } from './TelaRegistro'
 
 const app = vi.hoisted(() => ({
   repositorios: undefined as unknown,
@@ -167,7 +168,8 @@ describe('detalhes e observação', () => {
   it('nenhuma nota faz aparecer um alerta ou uma recomendação', async () => {
     const tela = await abrir(TelaNovoRegistro, { tema: 'momento_dificil' })
     const antes = textoDe(tela)
-    await escrever(tela, 'Caiu, bateu a cabeça, convulsão, emergência, 911.')
+    const nota = 'Caiu, bateu a cabeça, convulsão, emergência, 911.'
+    await escrever(tela, nota)
     expect(textoDe(tela)).toBe(antes)
     expect(todos(tela, 'Modal')).toEqual([])
     await tocar(tela, 'Pressable', 'Mais de 15 min')
@@ -175,7 +177,9 @@ describe('detalhes e observação', () => {
     expect(todos(tela, 'Modal')).toEqual([])
     const diario = await abrir(TelaDiario)
     expect(todos(diario, 'Modal')).toEqual([])
-    expect(textoDe(diario)).not.toMatch(/911|médic|procure|ligue|atenção/i)
+    await esperar()
+    expect(textoDe(diario)).toContain(nota)
+    expect(textoDe(diario).replace(nota, '')).not.toMatch(/911|médic|procure|ligue|atenção/i)
   })
 })
 
@@ -232,4 +236,146 @@ it('se não guardar, diz e mantém o que foi escrito', async () => {
   await salvar(tela)
   expect(criar).toHaveBeenCalledTimes(2)
   expect(app.router.dismissTo).toHaveBeenCalledOnce()
+})
+
+describe('a lista', () => {
+  const criar = (tema: TemaDoDiario, dia: string, hora: string, observacao: string) =>
+    repositorios.registros.criar({ tema, dia, hora, detalhes: {}, observacao })
+  const linhas = (tela: Parameters<typeof todos>[0]) =>
+    todos(tela, 'Pressable')
+      .filter(({ props }) => props.accessibilityHint === 'Abre para editar ou apagar')
+      .map(textoDe)
+  const abrirDiario = async () => {
+    const tela = await abrir(TelaDiario)
+    await esperar()
+    return tela
+  }
+  /** Abre um registro por cima do Diário, como a pilha faz, sem desmontar a aba. */
+  const abrirRegistro = async (id: string) => {
+    await act(async () => mudarFoco(true))
+    const tela = await abrir(TelaRegistro, { id })
+    await esperar()
+    return tela
+  }
+
+  beforeEach(async () => {
+    await criar('sono', '2026-03-09', '21:00', 'Ontem à noite.')
+    await criar('banheiro', '2025-12-31', '08:00', 'Ano passado.')
+    await criar('momento_bom', '2026-03-10', '07:00', 'Hoje cedo.')
+    await criar('sono', '2026-03-10', '13:00', 'Hoje à tarde.')
+  })
+
+  it('vai do mais novo ao mais antigo, com quando foi', async () => {
+    expect(linhas(await abrirDiario())).toEqual([
+      'SonoHoje · 13:00Hoje à tarde.',
+      'Momento bomHoje · 07:00Hoje cedo.',
+      'SonoOntem · 21:00Ontem à noite.',
+      'Banheiro31 de dez. de 2025 · 08:00Ano passado.',
+    ])
+  })
+
+  it('filtra por tema e volta a mostrar todos', async () => {
+    const tela = await abrirDiario()
+    const filtrar = async (nome: string) => {
+      const ficha = todos(tela, 'Pressable').find(
+        (no) => estaMarcada(no) !== undefined && textoDe(no) === nome,
+      )
+      await act(async () => (ficha!.props.onPress as () => void)())
+      await esperar()
+    }
+    await filtrar('Sono')
+    expect(linhas(tela)).toHaveLength(2)
+    await filtrar('Alimentação')
+    expect(linhas(tela)).toEqual([])
+    expect(textoDe(tela)).toContain('experimente outro filtro')
+    await filtrar('Todos')
+    expect(linhas(tela)).toHaveLength(4)
+
+    // Um registro novo de outro tema não pode nascer escondido pelo filtro.
+    await filtrar('Alimentação')
+    await act(async () => mudarFoco(false))
+    await salvar(await abrir(TelaNovoRegistro, { tema: 'banheiro' }))
+    await act(async () => mudarFoco(true))
+    await esperar()
+    expect(linhas(tela)[0]).toBe('BanheiroHoje · 14:05')
+  })
+
+  it('vazio, diz isso só depois de ler', async () => {
+    for (const { id } of await repositorios.registros.listar())
+      await repositorios.registros.apagar(id)
+    const ler = vi.spyOn(repositorios.registros, 'listar')
+    let terminar = () => {}
+    ler.mockReturnValueOnce(new Promise((seguir) => (terminar = () => seguir([]))))
+    const tela = await abrir(TelaDiario)
+    expect(textoDe(tela)).not.toContain('Nenhum registro por aqui.')
+    await act(async () => terminar())
+    expect(textoDe(tela)).toContain('Nenhum registro por aqui.')
+    expect(textoDe(tela)).not.toContain('outro filtro')
+  })
+
+  it('se não der para ler, não diz que está vazio', async () => {
+    vi.spyOn(repositorios.registros, 'listar').mockRejectedValueOnce(new Error('sem leitura'))
+    const tela = await abrirDiario()
+    expect(textoDe(tela)).toContain('Nada foi apagado.')
+    expect(textoDe(tela)).not.toContain('Nenhum registro por aqui.')
+    await tocar(tela, 'Pressable', 'Tentar de novo')
+    await esperar()
+    expect(linhas(tela)).toHaveLength(4)
+  })
+
+  it('usa a lista que só monta o que está perto da tela', async () => {
+    expect(todos(await abrirDiario(), 'FlatList')).toHaveLength(1)
+  })
+
+  it('um registro editado muda na lista sem reabrir o app', async () => {
+    const diario = await abrirDiario()
+    const registro = await abrirRegistro('id-4')
+    expect(todos(registro, 'TextInput')[0]!.props.value).toBe('Hoje à tarde.')
+    await escrever(registro, 'Corrigido.')
+    await tocar(registro, 'Pressable', 'Acordou')
+    await salvar(registro)
+    expect(app.router.dismissTo).toHaveBeenCalledExactlyOnceWith('/diario')
+    await act(async () => mudarFoco(false))
+    await act(async () => mudarFoco(true))
+    await esperar()
+    expect(linhas(diario)[0]).toBe('SonoHoje · 13:00AcordouCorrigido.')
+    expect(linhas(diario)).toHaveLength(4)
+    expect(textoDe(diario)).toContain('Registro atualizado.')
+  })
+
+  it('apagar pede confirmação, e cancelar não apaga', async () => {
+    const diario = await abrirDiario()
+    const registro = await abrirRegistro('id-4')
+    await tocar(registro, 'Pressable', 'Apagar registro')
+    expect(textoDe(todos(registro, 'Modal')[0]!)).toContain('Sono · Hoje · 13:00')
+    await tocar(registro, 'Pressable', 'Cancelar')
+    expect(todos(registro, 'Modal')).toEqual([])
+    expect(await repositorios.registros.listar()).toHaveLength(4)
+
+    await tocar(registro, 'Pressable', 'Apagar registro')
+    await tocar(todos(registro, 'Modal')[0]!, 'Pressable', 'Apagar')
+    await esperar()
+    expect(app.router.dismissTo).toHaveBeenCalledExactlyOnceWith('/diario')
+    await act(async () => mudarFoco(false))
+    await act(async () => mudarFoco(true))
+    await esperar()
+    expect(linhas(diario)).toHaveLength(3)
+    expect(textoDe(diario)).toContain('Registro apagado.')
+  })
+
+  it('se não apagar, diz e continua na tela', async () => {
+    vi.spyOn(repositorios.registros, 'apagar').mockRejectedValueOnce(new Error('disco cheio'))
+    const registro = await abrirRegistro('id-4')
+    await tocar(registro, 'Pressable', 'Apagar registro')
+    await tocar(todos(registro, 'Modal')[0]!, 'Pressable', 'Apagar')
+    await esperar()
+    expect(textoDe(registro)).toContain('Não foi possível apagar agora.')
+    expect(app.router.dismissTo).not.toHaveBeenCalled()
+  })
+
+  it('um registro que não existe mais não abre um formulário vazio', async () => {
+    const registro = await abrirRegistro('apagado')
+    expect(textoDe(registro)).toContain('Este registro não está mais no diário.')
+    expect(todos(registro, 'TextInput')).toEqual([])
+  })
 })

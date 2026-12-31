@@ -4,7 +4,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { listarBrincadeiras, listarMicroaulas } from '@/conteudo'
 import { conexaoDeTeste } from '@/data/banco/conexao-de-teste'
 import { migrar } from '@/data/banco/migrar'
-import { criarRepositorios } from '@/data/repositorios'
+import { criarRepositorios, type Repositorios } from '@/data/repositorios'
 import { FAIXAS_ETARIAS } from '@/domain/faixa-etaria'
 import { temJuntos } from '@/domain/perfil'
 import { TEMAS_DO_DIARIO } from '@/domain/registro'
@@ -131,6 +131,10 @@ it.each([320, 360, 390])(
 it.each([320, 360, 390])(
   'no Diário, em %s px de largura, nenhuma palavra se parte com a letra de 1x a 2x',
   async (largura) => {
+    await (aparelho.repositorios as Repositorios).registros.criar({
+      ...{ tema: 'alimentacao', dia: '2026-03-10', hora: '11:00' },
+      ...{ detalhes: { refeicao: 'almoco' }, observacao: null },
+    })
     const telas = [
       ['', TelaDiario] as const,
       ...TEMAS_DO_DIARIO.map((tema) => [tema, TelaNovoRegistro] as const),

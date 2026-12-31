@@ -11,5 +11,6 @@ export const comum: Textos['comum'] = {
   hoje: 'Aujourd’hui',
   ontem: 'Hier',
   naoGuardou: 'Impossible d’enregistrer pour le moment. Votre texte est toujours ici. Réessayez.',
+  naoApagou: 'Impossible de supprimer pour le moment. Réessayez.',
   naoLeu: 'Impossible de lire ce qui est enregistré pour le moment. Rien n’a été supprimé.',
 }
