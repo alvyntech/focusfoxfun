@@ -55,6 +55,7 @@ Expo, React Native e TypeScript, com SQLite local cifrado e PDF gerado no aparel
 | [PRD](docs/prd-pipali.md) | Público, requisitos, critérios de aceite, limites e validação |
 | [Glossário](docs/GLOSSARY.md) | Os termos do projeto, e os que evitamos |
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
+| [Privacidade](docs/privacidade/README.md) | Regras aplicáveis, com fonte e data, e dúvidas para o advogado |
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
