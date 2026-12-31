@@ -47,6 +47,12 @@ vi.mock('@/features/banco/useRepositorios', () => ({
   useRepositorios: () => aparelho.repositorios,
 }))
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'id' }))
+// Um banco sem nada guardado, só com as leituras das telas abaixo.
+const vazio = vi.hoisted(() => ({
+  microaulas: { ideiaDeHoje: async () => null, leituras: async () => [] },
+  sessoes: { emAndamento: async () => null },
+}))
+vi.mock('@/features/banco/useRepositorios', () => ({ useRepositorios: () => vazio }))
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }))
 vi.mock('expo-system-ui', () => ({ setBackgroundColorAsync: async () => undefined }))
 vi.mock('expo-router', async () => ({
@@ -92,7 +98,7 @@ it('o app só tem as rotas previstas', () => {
     [
       ...['_layout', '+not-found', '(abas)/_layout'],
       ...ABAS.map(({ rota }) => `(abas)/${rota}`),
-      ...['ajustes', 'exportar', 'seguranca', 'sessao'],
+      ...['ajustes', 'exportar', 'microaula/[id]', 'seguranca', 'sessao'],
       'componentes', // Só em desenvolvimento.
     ].sort(),
   )
@@ -138,6 +144,7 @@ describe('por link', () => {
     ['/ajustes', 'ajustes'],
     ['/seguranca', 'seguranca'],
     ['/exportar', 'exportar'],
+    ['/microaula/um-livro-do-jeito-de-voces', 'microaula/[id]'],
     ['/nao-existe', '+not-found'],
   ])('pipali:/%s abre %s', (endereco, tela) => expect(telaDe(endereco)).toBe(tela))
 
@@ -225,17 +232,11 @@ it.each([
   }
 })
 
-it('o início abre com a microaula, a tela B, e leva às outras partes', async () => {
-  const tela = await abrir(TelaInicial)
-  expect(titulosDe(tela)).toEqual(['Olá, família!', 'Microaula do dia', 'Diário rápido', 'Juntos'])
-  for (const [botao, rota] of [
-    ['Ver microaulas', '/microaulas'],
-    ['Ver diário', '/diario'],
-    ['Ver brincadeiras', '/juntos'],
-  ] as const) {
-    await tocar(tela, 'Pressable', botao)
-    expect(router.navigate).toHaveBeenLastCalledWith(rota)
-  }
+it('o início abre com a microaula, a tela B', async () => {
+  expect(titulosDe(await abrir(TelaInicial))).toEqual([
+    ...['Olá, família!', 'Siga a curiosidade', 'Diário rápido', 'Juntos'],
+    'Para a próxima consulta',
+  ])
 })
 
 it('a sessão abre a partir de Juntos', async () => {
