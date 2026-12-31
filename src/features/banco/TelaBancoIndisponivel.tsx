@@ -1,21 +1,19 @@
 import { useState } from 'react'
-import { Pressable, ScrollView, StyleSheet, Text, useColorScheme } from 'react-native'
+import { ScrollView, StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import type { FalhaAoAbrir } from '@/data/banco/abertura'
 import { lerPreferencias } from '@/data/preferencias/arquivo'
+import { Botao } from '@/design-system/Botao'
+import { Texto } from '@/design-system/Texto'
+import { ESPACO } from '@/design-system/tokens'
+import { useCores } from '@/design-system/useCores'
 import { textosDe } from '@/locales'
-
-// Cores de docs/prototype/src/estilo.css. Os componentes e tokens da #15 substituem estes valores.
-const CORES = {
-  claro: { fundo: '#f7f8fc', texto: '#201c3e', textoSecundario: '#676782' },
-  escuro: { fundo: '#131321', texto: '#f4f3ff', textoSecundario: '#b5b4cf' },
-}
 
 type Props = { falha: FalhaAoAbrir; tentando: boolean; aoTentarDeNovo: () => void }
 
 export function TelaBancoIndisponivel({ falha, tentando, aoTentarDeNovo }: Props) {
-  const cores = useColorScheme() === 'dark' ? CORES.escuro : CORES.claro
+  const cores = useCores()
   // O banco não abriu, então o idioma vem do arquivo de preferências ou do aparelho.
   const [{ banco }] = useState(() =>
     textosDe(lerPreferencias().idioma ?? Intl.DateTimeFormat().resolvedOptions().locale),
@@ -25,25 +23,19 @@ export function TelaBancoIndisponivel({ falha, tentando, aoTentarDeNovo }: Props
   return (
     <SafeAreaView style={[estilos.tela, { backgroundColor: cores.fundo }]}>
       <ScrollView contentContainerStyle={estilos.conteudo}>
-        <Text accessibilityRole="header" style={[estilos.titulo, { color: cores.texto }]}>
+        <Texto variante="titulo" cabecalho>
           {titulo}
-        </Text>
+        </Texto>
         {paragrafos.map((paragrafo) => (
-          <Text key={paragrafo} style={[estilos.texto, { color: cores.textoSecundario }]}>
+          <Texto key={paragrafo} cor="textoSecundario">
             {paragrafo}
-          </Text>
+          </Texto>
         ))}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ busy: tentando, disabled: tentando }}
-          disabled={tentando}
-          onPress={aoTentarDeNovo}
-          style={[estilos.botao, { backgroundColor: cores.texto }]}
-        >
-          <Text style={[estilos.rotulo, { color: cores.fundo }]}>
-            {tentando ? banco.tentando : banco.tentarDeNovo}
-          </Text>
-        </Pressable>
+        <Botao
+          rotulo={tentando ? banco.tentando : banco.tentarDeNovo}
+          ocupado={tentando}
+          aoTocar={aoTentarDeNovo}
+        />
       </ScrollView>
     </SafeAreaView>
   )
@@ -51,9 +43,5 @@ export function TelaBancoIndisponivel({ falha, tentando, aoTentarDeNovo }: Props
 
 const estilos = StyleSheet.create({
   tela: { flex: 1 },
-  conteudo: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 12 },
-  titulo: { fontSize: 26, fontWeight: '700' },
-  texto: { fontSize: 17, lineHeight: 25 },
-  botao: { minHeight: 48, borderRadius: 16, padding: 12, justifyContent: 'center', marginTop: 12 },
-  rotulo: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
+  conteudo: { flexGrow: 1, justifyContent: 'center', padding: ESPACO.gg, gap: ESPACO.m },
 })

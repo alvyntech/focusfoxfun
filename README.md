@@ -69,7 +69,8 @@ O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o ser
 
 | Comando | O que faz |
 |---|---|
-| `npm run check` | Tipos, lint, formatação e testes. Rode antes de abrir um pull request |
+| `npm run check` | Dependências, tipos, lint, formatação e testes. Rode antes de abrir um pull request |
+| `npm run dependencias` | Barra bibliotecas de anúncios, análise e telemetria, inclusive as que entram por meio de outra |
 | `npm run typecheck` | Confere os tipos |
 | `npm run lint` | Roda o ESLint |
 | `npm run format:check` | Confere a formatação. `npm run format` corrige |
@@ -77,6 +78,8 @@ O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o ser
 | `npm run icones` | Refaz os ícones do app a partir de `docs/prototype/marca/` |
 
 Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
+
+Cada pull request passa por essas verificações e pelo bundle de iOS e Android no [GitHub Actions](.github/workflows/verificar.yml).
 
 ### Pastas
 
@@ -88,6 +91,7 @@ Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
 | [`src/data/`](src/data/README.md) | O banco, as migrações e os repositórios |
 | `src/locales/` | Os textos da interface, uma pasta por idioma. Por enquanto, os de privacidade e os da abertura do banco |
 | `plugins/` | O que o app muda nos projetos nativos: backup e lista de recentes |
+| [`src/design-system/`](src/design-system/README.md) | Cores, textos, componentes e ilustrações que todas as telas usam |
 | `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
 
 ### Identificador provisório
@@ -96,7 +100,7 @@ O nome Pipali ainda depende da [#11](../../issues/11). Até lá, `com.alvyntech.
 
 ## Tecnologia
 
-Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). Ainda vai entrar o PDF gerado no aparelho. O conteúdo vai ficar separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
+Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)), com componentes próprios, sem biblioteca de estilo ([ADR 0005](docs/adr/0005-estilos-sem-biblioteca.md)). O SQLite local é cifrado com SQLCipher e fica fora do backup do sistema ([ADR 0007](docs/adr/0007-chave-e-abertura-do-banco.md)). Ainda vai entrar o PDF gerado no aparelho. O conteúdo vai ficar separado do código, em arquivos versionados por idioma. O primeiro pacote cobre pt-BR e en-CA. O francês canadense entra depois da revisão nativa.
 
 ## Documentação
 
@@ -106,9 +110,13 @@ Expo SDK 58, React Native e TypeScript ([ADR 0004](docs/adr/0004-expo-sdk-58.md)
 | [Glossário](docs/GLOSSARY.md) | Os termos do projeto, e os que evitamos |
 | [Banco](docs/diagrams/database.md) | O que o app guarda no aparelho |
 | [Decisões](docs/adr/) | O que foi decidido, e por quê |
+| [Privacidade](docs/privacidade/README.md) | Regras aplicáveis, com fonte e data, e dúvidas para o advogado |
 | [Perguntas e respostas](docs/drafts/perguntas-v1.md) | A entrevista que fechou o escopo da v1 |
+| [Guia de revisão](docs/conteudo/guia-de-revisao.md) | Como uma brincadeira ou microaula é revisada e aprovada, com o dossiê-modelo |
 | [Protótipo](docs/prototype/README.md) | Como explorar, fontes consultadas e testes |
+| [Validação](docs/validacao/README.md) | Termo, roteiros e modelo de achados. As conversas ainda não aconteceram |
 | [Backlog da v1](docs/drafts/backlog-v1.md) | Ponto de partida dos marcos, épicos e tarefas |
+| [Verificação do nome](docs/marca/verificacao-do-nome.md) | Marcas, lojas, domínios e pronúncia de "Pipali" |
 | [Imagem de compartilhamento](docs/design/og/README.md) | Como editar e gerar a prévia social |
 
 ## Privacidade neste repositório
