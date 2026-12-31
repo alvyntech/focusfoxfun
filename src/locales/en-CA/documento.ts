@@ -10,5 +10,7 @@ export const documento: Textos['documento'] = {
   semRegistros: 'No entries in this period.',
   outrosItens: (quantos) =>
     quantos === 1 ? '+ 1 more item in the full text.' : `+ ${quantos} more items in the full text.`,
+  selecao: 'This page shows a selection. The family has the full text.',
   origem: 'Family notes. No clinical assessment.',
+  arquivo: 'appointment-summary',
 }

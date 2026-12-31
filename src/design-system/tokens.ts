@@ -57,6 +57,9 @@ const escuro: Cores = {
 
 export const CORES = { claro, escuro }
 
+/** O resumo impresso é papel branco nos dois temas. */
+export const PAPEL = { fundo: '#ffffff', texto: '#1a1a1a', linha: '#767676' }
+
 export const ESPACO = { pp: 4, p: 8, m: 12, g: 16, gg: 24, xg: 32 }
 
 // O botão de uma linha fica todo arredondado. Um raio maior cortaria os cantos do texto quando, com

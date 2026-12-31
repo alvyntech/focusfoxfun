@@ -3,7 +3,6 @@ import type { Textos } from '..'
 export const resumo: Textos['resumo'] = {
   titulo: 'Résumé',
   periodo: '14 derniers jours',
-  conteudo: 'Ce que contient le résumé',
   perguntas: {
     titulo: 'Questions de la famille',
     ajuda: 'Elles restent ici jusqu’à ce que vous les supprimiez.',
@@ -22,5 +21,23 @@ export const resumo: Textos['resumo'] = {
   soOQueRegistrou: 'Les nombres indiquent seulement ce que la famille a noté.',
   previa: 'Aperçu',
   ampliar: 'Agrandir',
+  reduzir: 'Réduire',
+  dicaDaPagina: 'Glissez sur le côté pour lire toute la page.',
+  cabeTudo: 'Tout tient sur une page.',
   soUmaSelecao: 'Cette page présente une sélection. Le texte intégral comprend tous les éléments.',
+  pdf: {
+    compartilhar: 'Partager le PDF',
+    gerando: 'Création du PDF…',
+    antes:
+      'Le PDF ne quitte l’appli que si vous le partagez. Toute personne qui le reçoit peut tout y lire.',
+    falhou: 'Impossible de partager le PDF pour le moment. Réessayez.',
+  },
+  texto: {
+    ver: 'Voir le texte intégral',
+    titulo: 'Texte intégral',
+    copiar: 'Copier le texte',
+    copiado: 'Texte copié',
+    compartilhar: 'Partager le texte',
+    falhou: 'Impossible de copier ou de partager pour le moment. Réessayez.',
+  },
 }

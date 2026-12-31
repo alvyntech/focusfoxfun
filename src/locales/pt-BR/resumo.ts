@@ -1,7 +1,6 @@
 export const resumo = {
   titulo: 'Resumo',
   periodo: 'Últimos 14 dias',
-  conteudo: 'O que vai no resumo',
   perguntas: {
     titulo: 'Perguntas da família',
     ajuda: 'Elas ficam aqui até você apagar.',
@@ -20,5 +19,23 @@ export const resumo = {
   soOQueRegistrou: 'As contagens mostram apenas o que a família registrou.',
   previa: 'Prévia',
   ampliar: 'Ampliar',
+  reduzir: 'Reduzir',
+  dicaDaPagina: 'Deslize para os lados para ler a página inteira.',
+  cabeTudo: 'Tudo cabe em uma página.',
   soUmaSelecao: 'O resumo traz uma seleção. O texto completo inclui todos os itens.',
+  pdf: {
+    compartilhar: 'Compartilhar PDF',
+    gerando: 'Gerando o PDF…',
+    antes:
+      'O PDF sai do app só quando você compartilha. Quem o receber pode ler tudo o que está nele.',
+    falhou: 'Não foi possível compartilhar o PDF agora. Tente de novo.',
+  },
+  texto: {
+    ver: 'Ver o texto completo',
+    titulo: 'Texto completo',
+    copiar: 'Copiar o texto',
+    copiado: 'Texto copiado',
+    compartilhar: 'Compartilhar o texto',
+    falhou: 'Não foi possível copiar ou compartilhar agora. Tente de novo.',
+  },
 }

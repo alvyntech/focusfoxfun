@@ -1,11 +1,13 @@
 import { Stack, ThemeProvider } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
+import { useEffect } from 'react'
 
 import { useReduzirMovimento } from '@/design-system/useReduzirMovimento'
 import { PortaDoBanco } from '@/features/banco/PortaDoBanco'
 import { useTemaDaNavegacao } from '@/features/navegacao/useTemaDaNavegacao'
 import { PortaDoPerfil } from '@/features/perfil/PortaDoPerfil'
 import { PreferenciasProvider } from '@/features/preferencias/PreferenciasProvider'
+import { apagarPdfs } from '@/features/resumo/pdf'
 
 // Quem chega por um link direto, como pipali://seguranca, também encontra as abas ao voltar.
 export const unstable_settings = { anchor: '(abas)' }
@@ -21,6 +23,8 @@ export default function Layout() {
 
 function App() {
   const reduzirMovimento = useReduzirMovimento()
+  // O app pode ter sido fechado antes de apagar o último.
+  useEffect(apagarPdfs, [])
 
   return (
     <ThemeProvider value={useTemaDaNavegacao()}>
