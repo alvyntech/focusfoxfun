@@ -39,6 +39,8 @@ export function TelaDiario() {
     }, []),
   )
   useAnuncioNoIOS(aviso ? registro[aviso] : undefined)
+  // Quem tocou em um filtro e não vê a lista precisa saber que ela ficou vazia.
+  useAnuncioNoIOS(filtro && dados?.length === 0 ? diario.vazio.titulo : undefined)
 
   const abrir = useCallback(
     (id: string) => router.navigate({ pathname: '/registro/[id]', params: { id } }),
@@ -101,7 +103,9 @@ export function TelaDiario() {
             // Antes da primeira leitura, ou se ela falhar, não se sabe se está vazio.
             dados ? (
               <Cartao>
-                <Texto variante="rotulo">{diario.vazio.titulo}</Texto>
+                <View accessibilityLiveRegion="polite">
+                  <Texto variante="rotulo">{diario.vazio.titulo}</Texto>
+                </View>
                 <Texto cor="textoSecundario">
                   {filtro ? diario.vazio.descricaoComFiltro : diario.vazio.descricao}
                 </Texto>

@@ -10,6 +10,7 @@
       "paraOAdulto": "Touchez une bulle et faites « pop ». Attendez. Si votre enfant semble intéressé, recommencez. Regarder suffit aussi.",
       "convite": "Touchez les bulles",
       "ideiaParaDepois": "Faites semblant de faire des bulles avec les mains. Laissez votre enfant décider de continuer ou non.",
+      "palavrasDoQuadro": ["Bulle", "Entière", "Plop"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -24,6 +25,7 @@
       "paraOAdulto": "Placez un premier bloc. Dites « mon tour » et proposez le suivant à votre enfant. Si votre enfant veut tous les placer, suivez son idée.",
       "convite": "Touchez pour empiler",
       "ideiaParaDepois": "Empilez des coussins au sol et faites tomber la tour ensemble.",
+      "palavrasDoQuadro": ["Blocs au sol", "Un bloc", "Deux blocs", "Une tour"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -38,6 +40,7 @@
       "paraOAdulto": "Fermez la main comme un bouton de fleur. Ouvrez lentement les doigts en touchant la fleur. Votre enfant peut choisir le rythme ou regarder.",
       "convite": "Ouvrez et fermez la fleur",
       "ideiaParaDepois": "Ouvrez et fermez les mains comme deux fleurs dans un jardin.",
+      "palavrasDoQuadro": ["Fermée", "Ouverte"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -52,6 +55,7 @@
       "paraOAdulto": "Faites traverser la balle. Marquez une pause avant de proposer le retour. Votre enfant peut inventer une autre direction.",
       "convite": "Faites rouler la balle",
       "ideiaParaDepois": "Assoyez-vous au sol et faites rouler une balle souple entre vous.",
+      "palavrasDoQuadro": ["De ce côté", "De l’autre côté"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -66,6 +70,7 @@
       "paraOAdulto": "Cachez le renard et demandez « où est-il ? ». Attendez un peu. Laissez-le visible si votre enfant préfère.",
       "convite": "Cachez et retrouvez le renard",
       "ideiaParaDepois": "Cachez votre visage dans vos mains et réapparaissez doucement si votre enfant en a envie.",
+      "palavrasDoQuadro": ["Le voilà", "Où est-il ?"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -80,6 +85,7 @@
       "paraOAdulto": "Touchez une fois et attendez. Imitez le rythme de votre enfant. Vous pouvez aussi jouer en silence.",
       "convite": "Touchez le tambour",
       "ideiaParaDepois": "Inventez un rythme doux avec les doigts sur la table ou sur vos genoux.",
+      "palavrasDoQuadro": ["En silence", "Boum", "Toc"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -94,6 +100,7 @@
       "paraOAdulto": "Montrez les deux images. Observez un regard, un son ou un geste et nommez ce qui attire son attention. Votre enfant peut aussi ne rien choisir.",
       "convite": "Choisissez une image",
       "ideiaParaDepois": "Proposez deux objets familiers. Si votre enfant en choisit un, explorez-le ensemble.",
+      "palavrasDoQuadro": ["Balle", "Livre"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -108,6 +115,7 @@
       "paraOAdulto": "Inventez un geste pour le soleil et un autre pour la pluie. Imitez le geste de votre enfant et voyez ce qui suit.",
       "convite": "Changez le temps",
       "ideiaParaDepois": "Regardez par la fenêtre. Faites un geste qui évoque le ciel du jour.",
+      "palavrasDoQuadro": ["Soleil", "Pluie"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -122,6 +130,7 @@
       "paraOAdulto": "À chaque toucher, mimez la croissance de la plante avec la main. Faites une pause pour voir si votre enfant veut essayer.",
       "convite": "Faites pousser le jardin",
       "ideiaParaDepois": "Faites semblant d’être de petites graines et étirez-vous comme des arbres.",
+      "palavrasDoQuadro": ["Une pousse", "Ça pousse", "Une plante"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -136,6 +145,7 @@
       "paraOAdulto": "Suivez le cerf-volant avec la main. Dites « en haut » et « en bas » au fil du jeu. Suivez les idées de votre enfant.",
       "convite": "Faites voler le cerf-volant",
       "ideiaParaDepois": "Faites de votre main un cerf-volant et parcourez un ciel imaginaire.",
+      "palavrasDoQuadro": ["En bas", "En haut"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -150,6 +160,7 @@
       "paraOAdulto": "Fredonnez un petit air familier ou faites les gestes. Laissez à votre enfant le temps de continuer, de changer ou d’arrêter.",
       "convite": "Touchez la note",
       "ideiaParaDepois": "Choisissez une chanson et faites une pause au milieu d’un geste.",
+      "palavrasDoQuadro": ["Une pause", "Un son"],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null
@@ -164,6 +175,10 @@
       "paraOAdulto": "Regardez les images dans l’ordre. Inventez une histoire, comme « d’abord la collation, puis le livre ». Vous pouvez les inverser.",
       "convite": "Inversez les images",
       "ideiaParaDepois": "Choisissez deux choses à faire maintenant. Nommez ce qui vient en premier et ce qui suit.",
+      "palavrasDoQuadro": [
+        "D’abord la collation, puis le livre",
+        "D’abord le livre, puis la collation"
+      ],
       "revisoes": {
         "profissional": null,
         "pessoaAutista": null

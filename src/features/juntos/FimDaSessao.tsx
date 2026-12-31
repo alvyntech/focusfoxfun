@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router'
 import House from 'lucide-react-native/icons/house'
-import { ScrollView, StyleSheet } from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { Botao } from '@/design-system/Botao'
@@ -38,9 +38,11 @@ export function FimDaSessao({ ideiaDe }: Props) {
         <Ceu>
           <Cenario />
         </Ceu>
-        <Texto variante="titulo" cabecalho>
-          {fim.titulo}
-        </Texto>
+        <View accessibilityLiveRegion="polite">
+          <Texto variante="titulo" cabecalho>
+            {fim.titulo}
+          </Texto>
+        </View>
         <Texto cor="textoSecundario">{fim.descricao}</Texto>
         {brincadeira && (
           <Cartao>

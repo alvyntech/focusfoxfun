@@ -1,0 +1,30 @@
+# Terceiro roteiro, parte 2: na versão nova, instalada por cima, tudo o que a parte 1 criou continua.
+appId: com.alvyntech.pipali
+name: Atualização, depois
+---
+- launchApp
+# Sem boas-vindas e em português: o perfil e as preferências continuam.
+- extendedWaitUntil:
+    visible: Olá, família!
+    timeout: 60000
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Continuar a sessão } }
+- assertVisible: Brincadeira 2 de 3
+- tapOn: Encerrar a sessão
+- runFlow: { file: partes/tocar.yaml, env: { ALVO: Voltar ao início } }
+- tapOn: Diário(, aba .*)?
+- scrollUntilVisible:
+    element: .*Riu com a pipa.*
+- tapOn: Resumo(, aba .*)?
+- scrollUntilVisible:
+    element: Prévia
+- scrollUntilVisible:
+    element: .*Appointment summary.*
+- scrollUntilVisible:
+    element: .*Quem pode nos orientar.*
+- scrollUntilVisible:
+    element: .*Riu com a pipa.*
+# E a versão nova continua guardando.
+- tapOn: Início(, aba .*)?
+- runFlow:
+    file: partes/anotar-momento-bom.yaml
+    env: { NOTA: Dormiu depois da historia }

@@ -50,6 +50,8 @@ export type Brincadeira = ItemDeConteudo & {
   paraOAdulto: string
   convite: string
   ideiaParaDepois: string
+  /** O que aparece ou é lido a cada toque, na ordem das cenas. Veja `Brincar.tsx`. */
+  palavrasDoQuadro: string[]
 }
 
 export type Microaula = ItemDeConteudo & {
@@ -68,7 +70,7 @@ export type CalcularImpressao = (texto: string) => string
 export const MINIMO_DE_ITENS: Record<TipoDeConteudo, number> = { brincadeiras: 6, microaulas: 5 }
 
 const CAMPOS: Record<TipoDeConteudo, string[]> = {
-  brincadeiras: ['titulo', 'paraOAdulto', 'convite', 'ideiaParaDepois'],
+  brincadeiras: ['titulo', 'paraOAdulto', 'convite', 'ideiaParaDepois', 'palavrasDoQuadro'],
   microaulas: ['titulo', 'passos', 'ideia'],
 }
 const CAMPOS_COMUNS = ['id', 'versao', 'arte', 'faixas', 'revisoes']
@@ -192,7 +194,7 @@ function problemasDeEstrutura(catalogo: Catalogo): string[] {
         (tipo) => semTexto(catalogo, idioma, tipo) !== semTexto(catalogo, 'pt-BR', tipo),
       ).map(
         (tipo) =>
-          `${tipo}.${idioma}: os itens, a ordem, as faixas ou as artes não são os mesmos de pt-BR`,
+          `${tipo}.${idioma}: os itens, a ordem, as faixas, as artes ou o número de palavras do quadro não são os mesmos de pt-BR`,
       ),
     ),
   ]
@@ -205,10 +207,11 @@ function itensDe(catalogo: Catalogo, idioma: IdiomaDoConteudo, tipo: TipoDeConte
 /** O que precisa ser igual em todos os idiomas. */
 function semTexto(catalogo: Catalogo, idioma: IdiomaDoConteudo, tipo: TipoDeConteudo): string {
   return JSON.stringify(
-    itensDe(catalogo, idioma, tipo).map(({ id, arte, faixas }) => [
+    itensDe(catalogo, idioma, tipo).map(({ id, arte, faixas, palavrasDoQuadro }) => [
       id,
       arte,
       [...(faixas as string[])].sort(),
+      (palavrasDoQuadro as string[] | undefined)?.length,
     ]),
   )
 }
@@ -255,6 +258,10 @@ function problemasDoItem(tipo: TipoDeConteudo, item: Objeto): string[] {
     if (campo === 'passos') {
       if (!Array.isArray(valor) || valor.length !== 3 || !valor.every(ehTexto)) {
         problemas.push('“passos” precisa ter três textos')
+      }
+    } else if (campo === 'palavrasDoQuadro') {
+      if (!Array.isArray(valor) || valor.length === 0 || !valor.every(ehTexto)) {
+        problemas.push('“palavrasDoQuadro” precisa ter ao menos um texto')
       }
     } else if (!ehTexto(valor)) {
       problemas.push(`“${campo}” está vazio ou tem espaço sobrando`)
