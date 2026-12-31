@@ -6,6 +6,7 @@ import { peca } from './peca'
 export const View = peca('View')
 export const Text = peca('Text')
 export const ScrollView = peca('ScrollView')
+export const Pressable = peca('Pressable')
 
 export const StyleSheet = { create: <T>(estilos: T) => estilos }
 
