@@ -1,0 +1,18 @@
+export const inicio = {
+  titulo: 'Olá, família!',
+  microaula: {
+    titulo: 'Microaula do dia',
+    descricao: '3 minutos de leitura e uma ideia para experimentar longe da tela.',
+    abrir: 'Ver microaulas',
+  },
+  diario: {
+    titulo: 'Diário rápido',
+    descricao: 'Anote um momento do dia em poucos toques.',
+    abrir: 'Ver diário',
+  },
+  juntos: {
+    titulo: 'Juntos',
+    descricao: 'Três brincadeiras curtas para fazer em dupla, no ritmo de vocês.',
+    abrir: 'Ver brincadeiras',
+  },
+}
