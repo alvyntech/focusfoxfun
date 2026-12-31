@@ -10,7 +10,6 @@ import { BotaoDeIcone } from '@/design-system/BotaoDeIcone'
 import { Cartao } from '@/design-system/Cartao'
 import { Dialogo } from '@/design-system/Dialogo'
 import { Ceu } from '@/design-system/ilustracoes/Ceu'
-import { Figura } from '@/design-system/ilustracoes/Figura'
 import { MensagemDeErro } from '@/design-system/MensagemDeErro'
 import { Texto } from '@/design-system/Texto'
 import { ESPACO } from '@/design-system/tokens'
@@ -21,6 +20,7 @@ import { useBrincadeiras } from '@/features/idioma/useConteudo'
 import { useTextos } from '@/features/idioma/useTextos'
 import { LETRA_GRANDE } from '@/features/navegacao/TelaDeAba'
 import { usePerfil } from '@/features/perfil/usePerfil'
+import { Brincar } from './brincadeiras/Brincar'
 import { useVoltarDoAndroid } from './useVoltarDoAndroid'
 
 type Props = {
@@ -114,14 +114,14 @@ export function BrincadeiraDaVez({ sessao: aberta, aoMarcar, aoEncerrar }: Props
               />
             </>
           )}
-          <Texto variante="titulo" cabecalho estilo={estilos.convite}>
+          <Texto variante={letraGrande ? 'secao' : 'titulo'} cabecalho estilo={estilos.convite}>
             {convite}
           </Texto>
           {brincadeira && (
             <>
               <Ceu>
                 <View style={estilos.quadro}>
-                  <Figura nome={brincadeira.arte} tamanho={140} />
+                  <Brincar brincadeira={brincadeira} />
                 </View>
               </Ceu>
               <Cartao>
@@ -172,7 +172,12 @@ const estilos = StyleSheet.create({
   encerrar: { flexShrink: 1 },
   conteudo: { padding: ESPACO.g, paddingTop: ESPACO.p, gap: ESPACO.g },
   convite: { textAlign: 'center' },
-  quadro: { minHeight: 232, alignItems: 'center', justifyContent: 'center' },
+  quadro: {
+    minHeight: 248,
+    padding: ESPACO.p,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   rodape: {
     flexDirection: 'row',
     alignItems: 'center',
