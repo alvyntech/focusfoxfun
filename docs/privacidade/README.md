@@ -6,6 +6,7 @@ O que as regras pedem ao Pipali e o que ainda precisa de advogado.
 |---|---|
 | [Obrigações e enquadramento](obrigacoes.md) | Regras do Canadá, de Ontário, do Québec e das lojas, com fonte e data |
 | [Dúvidas para o advogado](duvidas-juridicas.md) | O que não conseguimos responder, com responsável e situação |
+| [Permissões do Android](permissoes-do-android.md) | O que o app pede ao sistema, o que foi retirado e por quê |
 | Política de privacidade: [pt-BR](politica-de-privacidade.md), [en-CA](privacy-policy.en-CA.md), [fr-CA](politique-de-confidentialite.fr-CA.md) | O texto para as famílias. **Rascunho, não publicado** |
 | Termo do piloto: [pt-BR](termo-do-piloto.md), [en-CA](pilot-agreement.en-CA.md) | O que o piloto pergunta, o que não recolhe e como sair. **Rascunho, não use** |
 | [ADR 0003](../adr/0003-registrar-sem-interpretar.md) | Por que o app registra e não interpreta |
@@ -30,6 +31,6 @@ O que a política diz do TestFlight e do teste do Google Play vem da [página do
 - [ ] Revisão nativa em inglês e em francês
 - [ ] Conferir em aparelho o que “Só na versão do piloto” e o termo dizem do lembrete, inclusive o cancelamento em **Apagar tudo**. Os textos já seguem o código da [#49](https://github.com/alvyntech/pipali/issues/49)
 - [ ] Conferir em aparelho o que os textos dizem de backup, arquivos temporários, lista de recentes e apagar tudo
-- [ ] Conferir as permissões do Android no pacote final. O projeto gerado declara algumas que o app não pede nem usa, e a loja pode mostrá-las
+- [ ] Conferir as permissões do Android no pacote final: só devem ficar as de [Permissões do Android](permissoes-do-android.md)
 - [ ] Fazer a avaliação de impacto
 - [ ] Tirar os avisos de rascunho, publicar em uma página que abra antes da instalação e pôr o endereço nas fichas das lojas ([#45](https://github.com/alvyntech/pipali/issues/45)) e no app

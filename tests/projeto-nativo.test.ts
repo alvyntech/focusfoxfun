@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { IDIOMAS_LIBERADOS } from '@/domain/conteudo'
+import { pedidas, retiradasDoRelease } from './apoio/permissoes'
 import { copiarProjeto, raiz } from './apoio/projeto'
 
 // Gera os projetos nativos como o build faz, em uma cópia, e lê o resultado. É aqui que aparece um
@@ -81,6 +82,29 @@ describe('backup do sistema', () => {
     expect(marcacao).toBeGreaterThan(-1)
     expect(marcacao).toBeLessThan(inicio.indexOf('let delegate = ReactNativeDelegate()'))
     expect(inicio).toContain('.appendingPathComponent("SQLite", isDirectory: true)')
+  })
+})
+
+describe('permissões do Android', () => {
+  // As que ficam em cada pacote estão em pacotes.test.ts.
+  it('o release tira a biometria, que vem de uma biblioteca baixada pelo Gradle', () => {
+    expect(retiradasDoRelease(projeto)).toEqual(
+      expect.arrayContaining([
+        'android.permission.USE_BIOMETRIC',
+        'android.permission.USE_FINGERPRINT',
+      ]),
+    )
+  })
+
+  it('o build de desenvolvimento continua com internet, para falar com o Metro', () => {
+    expect(pedidas(ler('android/app/src/main/AndroidManifest.xml'))).toContain(
+      'android.permission.INTERNET',
+    )
+    for (const tipo of ['main', 'debug', 'debugOptimized']) {
+      expect(ler(`android/app/src/${tipo}/AndroidManifest.xml`)).not.toMatch(
+        /<uses-permission[^>]*node="remove"/,
+      )
+    }
   })
 })
 

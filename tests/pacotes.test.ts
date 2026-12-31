@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { exigirEnderecoDoPiloto } from '../scripts/piloto/endereco'
 import { TEXTOS_DO_PILOTO } from '../src/locales/piloto/index.piloto'
 import { catalogoAprovado } from './apoio/catalogo-aprovado'
+import { dasBibliotecas, pedidas, retiradasDoRelease } from './apoio/permissoes'
 import { copiarProjeto, raiz } from './apoio/projeto'
 
 // Gera o JavaScript e os projetos nativos dos dois pacotes, em cópias com aprovações fictícias, e procura
@@ -140,6 +141,39 @@ describe('os projetos nativos', () => {
     )
     expect(ler('piloto', 'android/app/proguard-rules.pro')).toContain(
       '-dontwarn com.google.firebase.**',
+    )
+  })
+})
+
+// Se falhar depois de instalar algo, decida se o app usa a permissão. Se não usa, ela entra em
+// plugins/permissoes-do-android.js. Se usa, entra na lista daqui, com o motivo em
+// docs/privacidade/permissoes-do-android.md.
+describe('as permissões que ficam no release do Android', () => {
+  it.each<[Pacote, string[]]>([
+    ['publico', []],
+    [
+      'piloto',
+      ['android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED'],
+    ],
+  ])('no %s, só as decididas', (pacote, decididas) => {
+    const projeto = copias[pacote]!
+    const pedidos = [
+      ...pedidas(ler(pacote, 'android/app/src/main/AndroidManifest.xml')),
+      ...dasBibliotecas(projeto),
+    ]
+    expect(pedidos).toContain('android.permission.INTERNET')
+    const retiradas = retiradasDoRelease(projeto)
+    const ficam = new Set(pedidos.filter((nome) => !retiradas.includes(nome)))
+    expect([...ficam].sort()).toEqual(decididas)
+  })
+
+  // Vêm do ShortcutBadger, que o Gradle baixa pronto: o teste acima não as vê.
+  it('o piloto não pede para mexer no número do ícone', () => {
+    expect(retiradasDoRelease(copias.piloto!)).toEqual(
+      expect.arrayContaining([
+        'android.permission.READ_APP_BADGE',
+        'com.sec.android.provider.badge.permission.WRITE',
+      ]),
     )
   })
 })
