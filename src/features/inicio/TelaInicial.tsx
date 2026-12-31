@@ -13,7 +13,6 @@ import { ESPACO } from '@/design-system/tokens'
 import type { Data } from '@/domain/data'
 import { microaulaDoDia } from '@/domain/microaula-do-dia'
 import { temJuntos } from '@/domain/perfil'
-import { TEMAS_DO_DIARIO } from '@/domain/registro'
 import { FalhaAoLer } from '@/features/banco/FalhaAoLer'
 import { useLeitura } from '@/features/banco/useLeitura'
 import { useMicroaulas } from '@/features/idioma/useConteudo'
@@ -44,7 +43,7 @@ async function lerInicio({ microaulas, sessoes }: Repositorios, hoje: Data) {
  */
 export function TelaInicial() {
   const router = useRouter()
-  const { inicio, perfil: textosDoPerfil, sessao: textosDaSessao, registro } = useTextos()
+  const { inicio, perfil: textosDoPerfil, sessao: textosDaSessao } = useTextos()
   const { faixa } = usePerfil().perfil
   const microaulas = useMicroaulas(faixa)
   const hoje = useHoje()
@@ -123,18 +122,8 @@ export function TelaInicial() {
           {inicio.diario.titulo}
         </Texto>
         <Texto cor="textoSecundario">{inicio.diario.descricao}</Texto>
-        <View style={estilos.temas}>
-          {TEMAS_DO_DIARIO.map((tema) => (
-            <Botao
-              key={tema}
-              tipo="secundario"
-              rotulo={registro.temas[tema]}
-              aoTocar={() => router.navigate({ pathname: '/novo-registro', params: { tema } })}
-            />
-          ))}
-        </View>
         <Botao
-          tipo="texto"
+          tipo="secundario"
           rotulo={inicio.diario.abrir}
           aoTocar={() => router.navigate('/diario')}
         />
@@ -179,5 +168,4 @@ export function TelaInicial() {
 const estilos = StyleSheet.create({
   doDia: { flexDirection: 'row', alignItems: 'center', gap: ESPACO.m },
   titulo: { flex: 1 },
-  temas: { flexDirection: 'row', flexWrap: 'wrap', gap: ESPACO.p },
 })

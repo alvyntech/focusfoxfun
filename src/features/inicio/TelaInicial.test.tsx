@@ -191,8 +191,6 @@ const TRES = listarBrincadeiras('2_a_3', 'pt-BR')
 describe('os caminhos', () => {
   it.each([
     ['Ler a microaula', { pathname: '/microaula/[id]', params: { id: primeira.id } }],
-    ['Sono', { pathname: '/novo-registro', params: { tema: 'sono' } }],
-    ['Momento difícil', { pathname: '/novo-registro', params: { tema: 'momento_dificil' } }],
     ['Ver diário', '/diario'],
     ['Ver brincadeiras', '/juntos'],
     ['Ver resumo', '/resumo'],
@@ -213,7 +211,7 @@ describe('os caminhos', () => {
     vi.spyOn(repositorios.microaulas, 'leituras').mockRejectedValue(new Error('disco'))
     const tela = await abrir()
     expect(textoDe(tela)).toContain('Nada foi apagado.')
-    expect(botoes(tela)).toEqual(expect.arrayContaining(['Ler a microaula', 'Sono']))
+    expect(botoes(tela)).toEqual(expect.arrayContaining(['Ler a microaula', 'Ver diário']))
   })
 })
 
@@ -241,7 +239,7 @@ it('abaixo de 2 anos, nada convida a criança, nem uma sessão que ficou aberta'
   expect(inicio).not.toMatch(/Juntos|brincadeira(s)? curta|Sessão|Brincadeira/)
   expect(inicio).toContain('Nesta idade, só o adulto usa o app.')
   expect(botoes(tela)).toEqual(
-    expect.arrayContaining(['Ler a microaula', 'Sono', 'Ver diário', 'Ver resumo']),
+    expect.arrayContaining(['Ler a microaula', 'Ver diário', 'Ver resumo']),
   )
 })
 
