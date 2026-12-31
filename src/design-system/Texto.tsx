@@ -13,6 +13,8 @@ type Props = {
   estilo?: StyleProp<TextStyle>
   /** Para o Android ligar este texto ao campo que ele nomeia. */
   id?: string
+  /** Para a pessoa copiar, como um telefone ou um endereço. */
+  selecionavel?: boolean
 }
 
 export function Texto({
@@ -22,12 +24,14 @@ export function Texto({
   cabecalho = false,
   estilo,
   id,
+  selecionavel,
 }: Props) {
   const cores = useCores()
 
   return (
     <Text
       nativeID={id}
+      selectable={selecionavel}
       accessibilityRole={cabecalho ? 'header' : undefined}
       style={[TEXTO[variante], { color: cores[cor] }, estilo]}
     >
