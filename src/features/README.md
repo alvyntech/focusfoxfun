@@ -15,7 +15,7 @@ Os endereços valem por toque e por link, como `pipali://diario`. Uma rota nova 
 | Endereço | Tela |
 |---|---|
 | `/`, `/juntos`, `/microaulas`, `/diario`, `/resumo` | As abas, em `app/(abas)/`. Usam a moldura `TelaDeAba`, que traz o menu |
-| `/ajustes`, `/seguranca` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
+| `/ajustes`, `/seguranca`, `/exportar` | Abrem por cima das abas. Usam a moldura `TelaEmpilhada`, que traz o voltar |
 | `/sessao` | A sessão de Juntos. Fica fora de `(abas)` para as abas sumirem enquanto ela dura |
 
 As duas molduras rolam e abrem espaço para o teclado, por meio de `RolagemComTeclado`. Um campo pode ficar direto na tela.
@@ -49,6 +49,12 @@ As boas-vindas não são uma rota, e nelas não há `useRouter`, `useLeitura` ne
 Os telefones, as páginas e as datas ficam em [`src/domain/contatos.ts`](../domain/contatos.ts), um conjunto por região, e vão dentro do app. Confira cada um na página oficial antes de cada distribuição. A região é uma escolha do adulto: não siga o idioma nem o diário.
 
 `<AcaoExterna>`, de `seguranca/`, liga ou abre uma página. Se o aparelho não abrir, mostra o número ou o endereço para copiar.
+
+## Exportar
+
+`/exportar` gera um JSON com tudo, no idioma do app, e abre a folha de compartilhamento. O arquivo pode ser lido por qualquer pessoa e não serve para restaurar. Ele tem `versao`: suba `VERSAO_DA_EXPORTACAO` quando a forma mudar.
+
+`apagarExportados()`, de `exportar/arquivo.ts`, tira o arquivo temporário. Roda depois de compartilhar, antes do próximo e quando o app abre.
 
 ## Ler e guardar no banco
 

@@ -1,3 +1,7 @@
+import { useRouter } from 'expo-router'
+import Share from 'lucide-react-native/icons/share-2'
+
+import { Botao } from '@/design-system/Botao'
 import { Cartao } from '@/design-system/Cartao'
 import { Texto } from '@/design-system/Texto'
 import { CartaoDoIdioma } from '@/features/idioma/CartaoDoIdioma'
@@ -7,7 +11,8 @@ import { CartaoDoPerfil } from '@/features/perfil/CartaoDoPerfil'
 import { CartaoDoConforto } from './CartaoDoConforto'
 
 export function TelaAjustes() {
-  const { ajustes, privacidade } = useTextos()
+  const router = useRouter()
+  const { ajustes, exportar, privacidade } = useTextos()
 
   return (
     <TelaEmpilhada titulo={ajustes.titulo}>
@@ -21,6 +26,12 @@ export function TelaAjustes() {
         {privacidade.paragrafos.map((paragrafo) => (
           <Texto key={paragrafo}>{paragrafo}</Texto>
         ))}
+        <Botao
+          tipo="secundario"
+          icone={Share}
+          rotulo={exportar.titulo}
+          aoTocar={() => router.navigate('/exportar')}
+        />
       </Cartao>
     </TelaEmpilhada>
   )
