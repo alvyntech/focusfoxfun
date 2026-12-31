@@ -35,6 +35,8 @@ export function Fichas<Valor extends string | null>({
             <Pressable
               key={opcao.valor}
               accessibilityRole="button"
+              // O grupo entra no nome: no Diário, “Sono” sozinho também é o botão que cria um registro.
+              accessibilityLabel={`${opcao.rotulo}, ${rotulo}`}
               accessibilityState={{ selected: marcada }}
               onPress={() => aoTocar(opcao.valor)}
               style={({ pressed }) => [

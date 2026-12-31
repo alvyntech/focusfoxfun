@@ -18,7 +18,7 @@ const TEXTOS: [Cor, Cor[]][] = [
   ['textoSecundario', ['fundo', 'cartao', 'suave', 'destaqueSuave']],
   ['destaque', ['fundo', 'cartao', 'suave', 'destaqueSuave']],
   ['textoSobreAcao', ['acao', 'acaoPressionada', 'acaoPerigo', 'acaoPerigoPressionada']],
-  ['positivo', ['positivoSuave', 'cartao']],
+  ['positivo', ['positivoSuave', 'cartao', 'fundo']],
   ['atencao', ['atencaoSuave', 'cartao']],
   ['perigo', ['fundo', 'cartao', 'suave']],
   ['texto', ['ceu', 'ceuFim']],

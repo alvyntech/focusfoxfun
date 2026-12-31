@@ -33,11 +33,11 @@ export function CartaoDasPerguntas({ perguntas, escrever }: Props) {
   const [aberto, setAberto] = useState<{ acao: 'editar' | 'apagar'; pergunta: Pergunta } | null>(
     null,
   )
-  const [apagou, setApagou] = useState(false)
-  useAnuncioNoIOS(apagou ? textos.apagada : undefined)
+  const [aviso, setAviso] = useState<'adicionada' | 'atualizada' | 'apagada' | null>(null)
+  useAnuncioNoIOS(aviso ? textos[aviso] : undefined)
 
   const abrir = (acao: 'editar' | 'apagar', pergunta: Pergunta) => {
-    setApagou(false)
+    setAviso(null)
     setAberto({ acao, pergunta })
   }
   const fechar = () => setAberto(null)
@@ -68,10 +68,10 @@ export function CartaoDasPerguntas({ perguntas, escrever }: Props) {
           </View>
         </View>
       ))}
-      {apagou && (
+      {aviso && (
         <View accessibilityLiveRegion="polite">
           <Texto variante="apoio" cor="positivo">
-            {textos.apagada}
+            {textos[aviso]}
           </Texto>
         </View>
       )}
@@ -81,8 +81,9 @@ export function CartaoDasPerguntas({ perguntas, escrever }: Props) {
         tipoDoBotao="secundario"
         icone={Plus}
         aoGuardar={async (texto) => {
-          setApagou(false)
+          setAviso(null)
           await escrever((repositorios) => repositorios.perguntas.criar(texto))
+          setAviso('adicionada')
         }}
       />
 
@@ -96,6 +97,7 @@ export function CartaoDasPerguntas({ perguntas, escrever }: Props) {
               const { id } = aberto.pergunta
               await escrever((repositorios) => repositorios.perguntas.editar(id, texto))
               fechar()
+              setAviso('atualizada')
             }}
           />
         </Dialogo>
@@ -109,7 +111,7 @@ export function CartaoDasPerguntas({ perguntas, escrever }: Props) {
             const { id } = aberto.pergunta
             await escrever((repositorios) => repositorios.perguntas.apagar(id))
             fechar()
-            setApagou(true)
+            setAviso('apagada')
           }}
         />
       )}
