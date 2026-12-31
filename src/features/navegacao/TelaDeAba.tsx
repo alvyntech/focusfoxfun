@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router'
 import LifeBuoy from 'lucide-react-native/icons/life-buoy'
 import Menu from 'lucide-react-native/icons/menu'
 import Settings from 'lucide-react-native/icons/settings'
-import { useState, type ReactNode } from 'react'
+import { useState, type ReactElement, type ReactNode } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -18,10 +18,14 @@ import { RolagemComTeclado } from './RolagemComTeclado'
 /** A partir daqui, o menu rola com a tela: preso no topo, deixaria pouco espaço entre ele e as abas. */
 const LETRA_GRANDE = 1.5
 
-type Props = { titulo: string; children: ReactNode }
+type Props = { titulo: string } & (
+  | { children: ReactNode; lista?: undefined }
+  /** Para uma lista longa, que rola sozinha. Ela recebe o título para pôr no começo. */
+  | { lista: (titulo: ReactElement) => ReactNode; children?: undefined }
+)
 
 /** A moldura das cinco abas: menu no topo, título e conteúdo que rola e abre espaço para o teclado. */
-export function TelaDeAba({ titulo, children }: Props) {
+export function TelaDeAba({ titulo, children, lista }: Props) {
   const cores = useCores()
   const router = useRouter()
   const { navegacao } = useTextos()
@@ -42,17 +46,29 @@ export function TelaDeAba({ titulo, children }: Props) {
     </View>
   )
 
+  const cabecalho = (
+    <>
+      {topoRola && topo}
+      <Texto variante="titulo" cabecalho>
+        {titulo}
+      </Texto>
+    </>
+  )
+
   return (
     <SafeAreaView
       edges={['top', 'left', 'right']}
       style={[estilos.tela, { backgroundColor: cores.fundo }]}
     >
-      <RolagemComTeclado topo={!topoRola && topo}>
-        {topoRola && topo}
-        <Texto variante="titulo" cabecalho>
-          {titulo}
-        </Texto>
-        {children}
+      <RolagemComTeclado topo={!topoRola && topo} rolaSozinho={lista !== undefined}>
+        {lista ? (
+          lista(cabecalho)
+        ) : (
+          <>
+            {cabecalho}
+            {children}
+          </>
+        )}
       </RolagemComTeclado>
 
       <Dialogo

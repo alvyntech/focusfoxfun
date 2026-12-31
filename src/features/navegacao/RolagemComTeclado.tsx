@@ -10,14 +10,28 @@ type Props = {
   rodape?: ReactNode
   /** O gesto de voltar do VoiceOver, um Z com dois dedos. */
   aoVoltar?: () => void
+  /** O conteúdo já rola sozinho, como uma lista longa. */
+  rolaSozinho?: boolean
   children: ReactNode
 }
+
+/** Uma lista longa, que rola sozinha, também precisa destas propriedades. */
+export const ROLAGEM = {
+  automaticallyAdjustKeyboardInsets: true,
+  keyboardShouldPersistTaps: 'handled',
+} as const
 
 /**
  * O corpo de uma tela: rola e abre espaço para o teclado, para o campo não ficar escondido atrás dele. Ponha
  * direto dentro do `SafeAreaView`, porque a conta do teclado usa a posição em relação a quem está em volta.
  */
-export function RolagemComTeclado({ topo, rodape, aoVoltar, children }: Props) {
+export function RolagemComTeclado({
+  topo,
+  rodape,
+  aoVoltar,
+  rolaSozinho = false,
+  children,
+}: Props) {
   return (
     // No iPhone, quem abre espaço para o teclado é a própria ScrollView.
     <KeyboardAvoidingView
@@ -29,13 +43,13 @@ export function RolagemComTeclado({ topo, rodape, aoVoltar, children }: Props) {
       style={estilos.tudo}
     >
       {topo}
-      <ScrollView
-        automaticallyAdjustKeyboardInsets
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={estilos.conteudo}
-      >
-        {children}
-      </ScrollView>
+      {rolaSozinho ? (
+        children
+      ) : (
+        <ScrollView {...ROLAGEM} contentContainerStyle={estilos.conteudo}>
+          {children}
+        </ScrollView>
+      )}
       {rodape}
     </KeyboardAvoidingView>
   )
