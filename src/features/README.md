@@ -24,4 +24,4 @@ O início abre com a microaula (tela B). É o desempate do PRD, e [a decisão](.
 
 ## Preferências
 
-`usePreferencias()`, de `preferencias/PreferenciasProvider.tsx`, lê e muda o idioma, o tema, o movimento e o texto maior. Vale na hora e antes de o banco abrir. Nos testes de telas, troque o arquivo do aparelho pelo de `tests/apoio/preferencias.ts`.
+`usePreferencias()`, de `preferencias/PreferenciasProvider.tsx`, lê e muda o idioma, o tema, o movimento e o texto maior. Vale na hora e antes de o banco abrir. Para o idioma, use `useIdioma()` e `useTextos()`, de `idioma/`. Nos testes de telas, troque o arquivo do aparelho pelo de `tests/apoio/preferencias.ts`.

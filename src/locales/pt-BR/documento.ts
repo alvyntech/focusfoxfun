@@ -1,0 +1,12 @@
+/** O resumo impresso. Use o idioma do documento, que pode não ser o do app. */
+export const documento = {
+  titulo: 'Resumo para a consulta',
+  perguntas: 'Perguntas da família',
+  semPerguntas: 'Nenhuma pergunta registrada.',
+  contagens: 'Registros por tema',
+  registros: 'Observações em ordem de data',
+  semRegistros: 'Nenhum registro no período.',
+  outrosItens: (quantos: number) =>
+    quantos === 1 ? '+ 1 item no texto completo.' : `+ ${quantos} itens no texto completo.`,
+  origem: 'Anotações da família. Sem avaliação clínica.',
+}

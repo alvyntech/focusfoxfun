@@ -26,6 +26,7 @@
       "expo-system-ui",
       ["expo-sqlite", { "useSQLCipher": true }],
       ["expo-secure-store", { "configureAndroidBackup": false, "faceIDPermission": false }],
+      ["expo-localization", { "supportedLocales": { "ios": ["pt-BR", "en-CA"] } }],
       "./plugins/banco-fora-do-backup",
       "./plugins/cobrir-nos-recentes",
       [

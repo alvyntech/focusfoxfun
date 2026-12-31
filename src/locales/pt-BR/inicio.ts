@@ -15,4 +15,15 @@ export const inicio = {
     descricao: 'Três brincadeiras curtas para fazer em dupla, no ritmo de vocês.',
     abrir: 'Ver brincadeiras',
   },
+  ideiaDeHoje: {
+    titulo: 'Ideia de hoje',
+    fizemos: 'Fizemos',
+    tirar: 'Tirar de hoje',
+    saiu: 'A ideia saiu da tela inicial.',
+  },
+  resumo: {
+    titulo: 'Para a próxima consulta',
+    descricao: 'Registros dos últimos 14 dias e perguntas da família.',
+    abrir: 'Ver resumo',
+  },
 }

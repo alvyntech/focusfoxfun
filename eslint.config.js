@@ -15,6 +15,14 @@ const pacotesProibidos = (permitidos) => [
 const SO_OS_DADOS =
   'Só src/data/ toca no banco e no cofre. Nas telas, use useRepositorios(), de src/features/banco/.'
 
+const SO_EM_LOCALES =
+  'O texto da interface fica em src/locales/, nos três idiomas. Na tela, leia com useTextos().'
+
+const TEM_LETRA = 'value=/[A-Za-zÀ-ÿ]/'
+const PROPS_COM_TEXTO =
+  'JSXAttribute[name.name=/^(rotulo|titulo|ajuda|dica|erro|exemplo|texto|textoFechar|nomeAcessivel|accessibilityLabel|accessibilityHint|placeholder)$/]'
+const MOLDE_COM_LETRA = 'TemplateLiteral:has(TemplateElement[value.raw=/[A-Za-zÀ-ÿ]/])'
+
 module.exports = defineConfig([
   globalIgnores([
     '.claude/**',
@@ -37,6 +45,24 @@ module.exports = defineConfig([
       'no-restricted-imports': [
         'error',
         { patterns: [{ regex: '^expo-(sqlite|secure-store)(/|$)', message: SO_OS_DADOS }] },
+      ],
+    },
+  },
+  {
+    files: ['app/**/*.tsx', 'src/**/*.tsx'],
+    // A tela interna não chega às famílias.
+    ignores: ['**/*.test.tsx', 'src/domain/**', 'src/features/componentes/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...[
+          `JSXText[${TEM_LETRA}]`,
+          `:matches(JSXElement, JSXFragment) > JSXExpressionContainer > Literal[${TEM_LETRA}]`,
+          `:matches(JSXElement, JSXFragment) > JSXExpressionContainer > ${MOLDE_COM_LETRA}`,
+          `:matches(JSXElement, JSXFragment) > JSXExpressionContainer > :matches(ConditionalExpression, LogicalExpression) > Literal[${TEM_LETRA}]`,
+          `${PROPS_COM_TEXTO} Literal[${TEM_LETRA}]`,
+          `${PROPS_COM_TEXTO} ${MOLDE_COM_LETRA}`,
+        ].map((selector) => ({ selector, message: SO_EM_LOCALES })),
       ],
     },
   },
