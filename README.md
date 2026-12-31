@@ -84,7 +84,7 @@ Sem os comandos acima, o Metro usa o pacote público e para, porque nenhum texto
 
 Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
 
-Cada pull request passa por essas verificações e pelo bundle de iOS e Android no [GitHub Actions](.github/workflows/verificar.yml).
+Cada pull request passa por essas verificações e pelo bundle de iOS e Android no [GitHub Actions](.github/workflows/verificar.yml). Os [roteiros em aparelho](.maestro/README.md) rodam à parte, só a pedido.
 
 ### Pastas
 
@@ -99,6 +99,7 @@ Cada pull request passa por essas verificações e pelo bundle de iOS e Android 
 | [`src/design-system/`](src/design-system/README.md) | Cores, textos, componentes e ilustrações que todas as telas usam |
 | [`src/conteudo/`](src/conteudo/README.md) | As brincadeiras e microaulas, por idioma, e as revisões de cada uma |
 | `tests/` | Testes do projeto como um todo. Os das telas e das regras ficam ao lado delas |
+| [`.maestro/`](.maestro/README.md) | Os roteiros para emulador e simulador, com os dois caminhos do PRD e a atualização. Ainda não rodaram em aparelho |
 
 ### Identificador provisório
 
