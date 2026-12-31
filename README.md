@@ -69,7 +69,8 @@ O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o ser
 
 | Comando | O que faz |
 |---|---|
-| `npm run check` | Tipos, lint, formatação e testes. Rode antes de abrir um pull request |
+| `npm run check` | Dependências, tipos, lint, formatação e testes. Rode antes de abrir um pull request |
+| `npm run dependencias` | Barra bibliotecas de anúncios, análise e telemetria, inclusive as que entram por meio de outra |
 | `npm run typecheck` | Confere os tipos |
 | `npm run lint` | Roda o ESLint |
 | `npm run format:check` | Confere a formatação. `npm run format` corrige |
@@ -77,6 +78,8 @@ O comando gera a pasta `android/` ou `ios/`, compila, instala o app e abre o ser
 | `npm run icones` | Refaz os ícones do app a partir de `docs/prototype/marca/` |
 
 Para instalar uma biblioteca nativa, use `npx expo install <pacote>`.
+
+Cada pull request passa por essas verificações e pelo bundle de iOS e Android no [GitHub Actions](.github/workflows/verificar.yml).
 
 ### Pastas
 
