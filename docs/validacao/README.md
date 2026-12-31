@@ -7,6 +7,8 @@
 | [Termo em português](termo-de-participacao.md) e [em inglês](participation-agreement.en-CA.md) | Ler e aceitar antes da conversa. Pendentes de revisão jurídica |
 | [Roteiro das famílias](roteiro-familias.md) | Conversa de 45 minutos |
 | [Roteiro dos profissionais](roteiro-profissionais.md) | Conversa de 20 minutos |
+| [Comparação das telas](comparacao-das-telas.md) | Rodízio, folha de anotação e regra de decisão para A, B e C |
+| [Decisão da tela inicial](decisao-tela-inicial.md) | B provisória, sem amostra |
 | [Achados](achados.md) | Modelo vazio, com a lista do que muda no PRD |
 
 ## Quem ouvir
